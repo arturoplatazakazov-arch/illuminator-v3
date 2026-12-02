@@ -77,6 +77,10 @@ document.addEventListener('DOMContentLoaded',function(){fix(document);});})();
   /* В карусели ширина задаётся через flex-basis, а на сайте нет глобального border-box:
      без него паддинг и рамка добавлялись к 100% и карточка вылезала за правый край. */
   .mcard,.ccard{box-sizing:border-box;}
+  /* Стрелки каруселей механик и вакансий */
+  .carr{width:46px;height:46px;flex:none;display:flex;align-items:center;justify-content:center;border:1px solid #4A3A55;background:rgba(11,7,16,.4);color:#FFFFFF;font-size:18px;line-height:1;cursor:pointer;border-radius:999px;transition:border-color .25s,color .25s,background .25s,transform .15s;}
+  .carr:hover{border-color:#F21C7C;color:#F21C7C;background:rgba(242,28,124,.08);}
+  .carr:active{transform:scale(.94);}
   .cfx{position:absolute;inset:0;z-index:-1;opacity:.17;transition:opacity .5s ease;pointer-events:none;overflow:hidden;}
   .cfx svg{position:absolute;inset:0;width:100%;height:100%;}
   .ccard:hover .cfx{opacity:.42;}
@@ -402,7 +406,13 @@ document.addEventListener('DOMContentLoaded',function(){fix(document);});})();
     <div style="max-width:1320px;margin:0 auto;padding:88px clamp(18px,4vw,40px);">
       <div style="display:flex;align-items:center;gap:12px;font-family:'Geologica';font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#A8949F;"><span style="width:7px;height:7px;background:#F21C7C;transform:rotate(45deg);"></span>Фирменные механики</div>
       <h2 style="font-family:'Geologica';font-style:normal;font-weight:300;text-transform:none;letter-spacing:-.015em;font-size:clamp(36px,4.4vw,60px);line-height:1.04;margin:14px 0 0;color:#FFFFFF;">Пять источников света</h2>
-      <p style="font-size:15px;color:#A8949F;margin:14px 0 0;">Нажмите на механику — покажем все игры на ней.</p>
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin:14px 0 0;">
+        <p style="font-size:15px;color:#A8949F;margin:0;">Нажмите на механику — покажем все игры на ней.</p>
+        <div style="display:flex;gap:10px;flex:none;">
+          <button onClick="{{ mechPrev }}" class="carr" aria-label="Предыдущая механика">←</button>
+          <button onClick="{{ mechNext }}" class="carr" aria-label="Следующая механика">→</button>
+        </div>
+      </div>
       <div onMouseEnter="{{ mechEnter }}" onMouseLeave="{{ mechLeave }}" style="overflow:hidden;padding:9px 0;margin:27px 0 -9px;">
        <div style="display:flex;gap:20px;align-items:stretch;transform:{{ mechTx }};transition:{{ mechTr }};will-change:transform;">
         <sc-for list="{{ mechanics }}" as="m" hint-placeholder-count="6">
@@ -585,7 +595,11 @@ document.addEventListener('DOMContentLoaded',function(){fix(document);});})();
           <div style="display:flex;align-items:center;gap:12px;font-family:'Geologica';font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#A8949F;"><span style="width:7px;height:7px;background:#F21C7C;transform:rotate(45deg);"></span>Карьера</div>
           <h2 style="font-family:'Geologica';font-style:normal;font-weight:300;text-transform:none;letter-spacing:-.015em;font-size:clamp(36px,4.4vw,60px);line-height:1.04;margin:14px 0 0;color:#FFFFFF;max-width:16ch;text-wrap:pretty;">Делаем игры, которые зажигают</h2>
         </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <button onClick="{{ carPrev }}" class="carr" aria-label="Предыдущее направление">←</button>
+          <button onClick="{{ carNext }}" class="carr" aria-label="Следующее направление">→</button>
         <a href="career.html" style="display:flex;align-items:center;gap:10px;padding:14px 22px;border:1px solid #F21C7C;color:#F21C7C;font-family:'Geologica';font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;" style-hover="background:#D8126E;color:#FFFFFF;">Все направления <span>→</span></a>
+        </div>
       </div>
       <div onMouseEnter="{{ carEnter }}" onMouseLeave="{{ carLeave }}" style="overflow:hidden;padding:9px 0;margin:27px 0 -9px;">
        <div style="display:flex;gap:20px;align-items:stretch;transform:{{ carTx }};transition:{{ carTr }};will-change:transform;">
@@ -868,27 +882,8 @@ class Component extends DCLogic {
     window.addEventListener('scroll', this._sc, { passive: true });
     window.addEventListener('keydown', this._key);
     this._heroT = setInterval(() => { if (window.innerWidth < 760 && !this.state.openId && this.state.stage === 'done' && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) this.setState(st => ({ heroIdx: (st.heroIdx + 1) % 3 })); }, 4500);
-    /* Карусель механик: шаг раз в 4.2 с; дойдя до клона первой карточки,
-       мгновенно снапимся в начало — визуально лента бесшовная. */
-    this._mechT = setInterval(() => {
-      if (this._mechHold || document.hidden || this.state.openId) return;
-      const n = this.state.mechIdx + 1;
-      this.setState({ mechIdx: n, mechSnap: false });
-      if (n >= MECHS.length) this._mechSnapT = setTimeout(() => {
-        this.setState({ mechIdx: 0, mechSnap: true });
-        this._mechSnapT2 = setTimeout(() => this.setState({ mechSnap: false }), 60);
-      }, 960);
-    }, 4200);
-    /* Карусель вакансий — тот же бесшовный шаг, что и у механик */
-    this._carT = setInterval(() => {
-      if (this._carHold || document.hidden || this.state.openId) return;
-      const n = this.state.carIdx + 1;
-      this.setState({ carIdx: n, carSnap: false });
-      if (n >= CAREER_N) this._carSnapT = setTimeout(() => {
-        this.setState({ carIdx: 0, carSnap: true });
-        this._carSnapT2 = setTimeout(() => this.setState({ carSnap: false }), 60);
-      }, 960);
-    }, 4600);
+    this.ringTimer('mech', MECHS.length, 4200);
+    this.ringTimer('car', CAREER_N, 4600);
     this._clock = setInterval(() => this.setState({ now: Date.now() }), 1000);
     const mm = window.matchMedia;
     if (mm && mm('(hover: hover) and (pointer: fine)').matches && !mm('(prefers-reduced-motion: reduce)').matches) { this.initTrail(); this.initStar(); }
@@ -995,6 +990,46 @@ class Component extends DCLogic {
     if (this._trailSize) window.removeEventListener('resize', this._trailSize);
     window.removeEventListener('resize', this.measureGlow); window.removeEventListener('load', this.measureGlow); (this._glowT || []).forEach(clearTimeout);
     document.body.style.overflow = '';
+  }
+
+  /* Лента каруселей продублирована, поэтому индекс n показывает ровно то же,
+     что и 0. Вперёд: доезжаем до клона и мгновенно снапимся в начало. Назад из
+     нуля: сперва без анимации прыгаем в клон, затем едем к n-1. Шва не видно
+     ни в ту, ни в другую сторону. */
+  ringStep(key, n, d) {
+    const iK = key + 'Idx', sK = key + 'Snap';
+    clearTimeout(this['_' + key + 'SnapT']); clearTimeout(this['_' + key + 'SnapT2']);
+    const cur = this.state[iK];
+    if (d > 0) {
+      const nx = cur + 1;
+      this.setState({ [iK]: nx, [sK]: false });
+      if (nx >= n) this['_' + key + 'SnapT'] = setTimeout(() => {
+        this.setState({ [iK]: 0, [sK]: true });
+        this['_' + key + 'SnapT2'] = setTimeout(() => this.setState({ [sK]: false }), 60);
+      }, 960);
+    } else if (cur > 0) {
+      this.setState({ [iK]: cur - 1, [sK]: false });
+    } else {
+      this.setState({ [iK]: n, [sK]: true });
+      this['_' + key + 'SnapT'] = setTimeout(() => this.setState({ [iK]: n - 1, [sK]: false }), 50);
+    }
+  }
+  /* Автопрокрутка: стоит при наведении, в фоновой вкладке и при открытой карточке. */
+  ringTimer(key, n, ms) {
+    clearInterval(this['_' + key + 'T']);
+    this['_' + key + 'T'] = setInterval(() => {
+      if (this['_' + key + 'Hold'] || document.hidden || this.state.openId) return;
+      this.ringStep(key, n, 1);
+    }, ms);
+  }
+  /* Клик по стрелке: шаг и перезапуск таймера, иначе лента дёрнется сразу после
+     нажатия. Пока едет предыдущий шаг, новые клики игнорируем. */
+  ringGo(key, n, ms, d) {
+    const now = Date.now(), lk = '_' + key + 'Lock';
+    if (now < (this[lk] || 0)) return;
+    this[lk] = now + 420;
+    this.ringStep(key, n, d);
+    this.ringTimer(key, n, ms);
   }
 
   _igT = [];
@@ -1390,9 +1425,11 @@ class Component extends DCLogic {
       carTx: `translateX(calc(${-s.carIdx} * (100% + 20px) / ${mechVis}))`,
       carTr: s.carSnap ? 'none' : 'transform .9s cubic-bezier(.65,0,.35,1)',
       carEnter: () => { this._carHold = true; }, carLeave: () => { this._carHold = false; },
+      carPrev: () => this.ringGo('car', CAREER_N, 4600, -1), carNext: () => this.ringGo('car', CAREER_N, 4600, 1),
       mechanics: mechCards, mechTx: `translateX(calc(${-s.mechIdx} * (100% + 20px) / ${mechVis}))`,
       mechTr: s.mechSnap ? 'none' : 'transform .9s cubic-bezier(.65,0,.35,1)',
       mechEnter: () => { this._mechHold = true; }, mechLeave: () => { this._mechHold = false; },
+      mechPrev: () => this.ringGo('mech', MECHS.length, 4200, -1), mechNext: () => this.ringGo('mech', MECHS.length, 4200, 1),
       catTitle: s.mech === 'all' ? 'Все игры' : 'Игры на ' + (MECH_SHORT[s.mech] || s.mech),
       query: s.query, onSearch: e => this.setState({ query: e.target.value }),
       filters, mechFilters, catalog, catalogEmpty: catalog.length === 0,
