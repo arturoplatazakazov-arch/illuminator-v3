@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Illuminator — админка</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0710; --panel:#130C19; --line:#2B1F35; --line2:#3A2B46;
+    --ink:#F6ECE6; --mute:#9A8692; --acc:#F21C7C; --acc2:#D8126E;
+    --ok:#3FBF7F; --warn:#FBC662;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Geologica',system-ui,sans-serif;font-size:14px}
+  a{color:var(--acc)}
+  button{font-family:inherit}
+  .media-pv{margin-top:10px}
+  .media-pv img,.media-pv video{max-width:280px;max-height:160px;display:block;border:1px solid var(--line2);border-radius:10px;background:#0B0710}
+  label.btn{display:inline-flex;align-items:center}
+  .btn{border:1px solid var(--line2);background:rgba(11,7,16,.4);color:var(--ink);padding:9px 16px;border-radius:999px;cursor:pointer;font-size:13px;transition:.2s}
+  .btn:hover{border-color:var(--acc);color:var(--acc)}
+  .btn-main{background:var(--acc2);border-color:var(--acc);color:#fff}
+  .btn-main:hover{background:#fff;color:var(--acc2)}
+  .btn-sm{padding:5px 11px;font-size:12px}
+  .btn-danger:hover{border-color:#FF6B6B;color:#FF6B6B}
+  input,textarea,select{width:100%;background:#0E0813;border:1px solid var(--line);color:var(--ink);
+    padding:10px 12px;border-radius:10px;font-size:14px;font-family:inherit;outline:none}
+  input:focus,textarea:focus,select:focus{border-color:var(--acc)}
+  label{display:block;font-size:12px;color:var(--mute);margin:0 0 5px}
+  .field{margin:0 0 12px}
+  .row{display:grid;gap:12px}
+  @media(min-width:720px){.row-2{grid-template-columns:1fr 1fr}.row-3{grid-template-columns:repeat(3,1fr)}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .muted{color:var(--mute)}
+  .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;border:1px solid var(--line2)}
+  .pill-new{border-color:var(--acc);color:var(--acc)}
+  .pill-ok{border-color:var(--ok);color:var(--ok)}
+  .pill-warn{border-color:var(--warn);color:var(--warn)}
+  table{width:100%;border-collapse:collapse}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:500}
+  .shell{display:grid;min-height:100vh;grid-template-columns:230px 1fr}
+  @media(max-width:860px){.shell{grid-template-columns:1fr}.side{position:static!important;height:auto!important}}
+  .side{background:#0E0813;border-right:1px solid var(--line);padding:22px 16px;position:sticky;top:0;height:100vh}
+  .nav a{display:block;padding:9px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:13px;cursor:pointer}
+  .nav a:hover{background:rgba(242,28,124,.08)}
+  .nav a.on{background:rgba(242,28,124,.14);color:var(--acc)}
+  .main{padding:26px clamp(14px,3vw,34px)}
+  h1{font-size:28px;font-weight:300;margin:0 0 4px}
+  h2{font-size:18px;font-weight:500;margin:26px 0 12px}
+  .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
+  .stat{display:flex;gap:14px;flex-wrap:wrap}
+  .stat .card{min-width:140px}
+  .stat b{display:block;font-size:30px;font-weight:600;line-height:1.1}
+  .toast{position:fixed;right:18px;bottom:18px;background:var(--panel);border:1px solid var(--acc);
+    padding:12px 18px;border-radius:12px;max-width:340px;z-index:50;box-shadow:0 20px 40px -20px #000}
+  .login{max-width:380px;margin:12vh auto;padding:0 18px}
+  .hidden{display:none}
+  code{background:#0E0813;border:1px solid var(--line);padding:2px 6px;border-radius:6px;font-size:12px}
+</style>
+</head>
+<body>
+
+<div id="login" class="login hidden">
+  <div class="card">
+    <h1>Админка</h1>
+    <p class="muted" style="margin:0 0 18px">Войдите, чтобы править сайт и смотреть заявки.</p>
+    <div class="field"><label>Почта</label><input id="l-email" type="email" autocomplete="username"></div>
+    <div class="field"><label>Пароль</label><input id="l-pass" type="password" autocomplete="current-password"></div>
+    <button class="btn btn-main" style="width:100%" onclick="doLogin()">Войти</button>
+    <p id="l-err" class="muted" style="margin:12px 0 0;color:#FF6B6B"></p>
+  </div>
+</div>
+
+<div id="shell" class="shell hidden">
+  <aside class="side">
+    <div style="font-weight:600;letter-spacing:.04em;margin:0 0 18px">ILLUMINATOR</div>
+    <nav class="nav" id="nav"></nav>
+    <div style="margin-top:22px;border-top:1px solid var(--line);padding-top:14px">
+      <div class="muted" id="who" style="font-size:12px;margin:0 0 10px"></div>
+      <button class="btn btn-sm" onclick="logout()">Выйти</button>
+    </div>
+  </aside>
+  <main class="main" id="view"></main>
+</div>
+
+<script>
+/* Админка — одна страница без сборки: правится в любом редакторе и едет на сервер как есть. */
+const API = location.origin + '/api/v1';
+const TK = 'illu_admin_token';
+let token = localStorage.getItem(TK) || '';
+let page = location.hash.slice(1) || 'dash';
+
+const PAGES = [
+  ['dash', 'Сводка'], ['leads', 'Заявки'], ['games', 'Игры'], ['mechanics', 'Механики'],
+  ['careers', 'Вакансии'], ['files', 'Файлы'], ['partners', 'Партнёры'], ['settings', 'Настройки'],
+];
+const KINDS = { demo: 'Демо', subscribe: 'Подписка', contact: 'Контакты', job: 'Вакансия', operator: 'Оператор' };
+const STATUSES = { new: 'Новая', in_progress: 'В работе', done: 'Закрыта', spam: 'Спам' };
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const el = id => document.getElementById(id);
+
+function toast(text, bad) {
+  const t = document.createElement('div');
+  t.className = 'toast';
+  if (bad) t.style.borderColor = '#FF6B6B';
+  t.textContent = text;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3800);
+}
+
+async function api(path, opts = {}) {
+  const o = { headers: {}, ...opts };
+  if (token) o.headers.Authorization = 'Bearer ' + token;
+  if (o.body && !(o.body instanceof FormData)) {
+    o.headers['Content-Type'] = 'application/json';
+    o.body = JSON.stringify(o.body);
+  }
+  const r = await fetch(API + path, o);
+  if (r.status === 401) { logout(); throw new Error('Нужен вход'); }
+  if (r.status === 204) return null;
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.detail || ('Ошибка ' + r.status));
+  return data;
+}
+
+/* ------------------------------------------------------------------ вход */
+
+async function doLogin() {
+  el('l-err').textContent = '';
+  try {
+    const d = await api('/admin/login', { method: 'POST', body: { email: el('l-email').value.trim(), password: el('l-pass').value } });
+    token = d.token;
+    localStorage.setItem(TK, token);
+    el('who').textContent = d.email;
+    boot();
+  } catch (e) { el('l-err').textContent = e.message; }
+}
+
+function logout() {
+  token = '';
+  localStorage.removeItem(TK);
+  el('shell').classList.add('hidden');
+  el('login').classList.remove('hidden');
+}
+
+async function boot() {
+  try {
+    const me = await api('/admin/me');
+    el('who').textContent = me.email;
+    el('login').classList.add('hidden');
+    el('shell').classList.remove('hidden');
+    renderNav();
+    render();
+  } catch { logout(); }
+}
+
+function renderNav() {
+  el('nav').innerHTML = PAGES.map(([id, name]) =>
+    `<a class="${id === page ? 'on' : ''}" href="#${id}">${name}</a>`).join('');
+}
+
+window.addEventListener('hashchange', () => { page = location.hash.slice(1) || 'dash'; renderNav(); render(); });
+
+/* ------------------------------------------------------------------ страницы */
+
+async function render() {
+  const v = el('view');
+  v.innerHTML = '<p class="muted">Загружаю…</p>';
+  try { await ({ dash, leads, games, mechanics, careers, files, partners, settings }[page] || dash)(v); }
+  catch (e) { v.innerHTML = `<p style="color:#FF6B6B">${esc(e.message)}</p>`; }
+}
+
+async function dash(v) {
+  const s = await api('/admin/stats');
+  const kinds = Object.entries(s.by_kind).map(([k, n]) =>
+    `<div class="card"><b>${n}</b><span class="muted">${KINDS[k] || k}</span></div>`).join('');
+  v.innerHTML = `<h1>Сводка</h1><p class="muted">Что происходит на сайте прямо сейчас.</p>
+    <div class="stat" style="margin:18px 0 0">
+      <div class="card"><b>${s.leads_new}</b><span class="muted">новых заявок</span></div>
+      <div class="card"><b>${s.leads_total}</b><span class="muted">всего заявок</span></div>
+      <div class="card"><b>${s.partners_pending}</b><span class="muted">партнёров ждут доступ</span></div>
+      <div class="card"><b>${s.games}</b><span class="muted">игр в каталоге</span></div>
+    </div>
+    <h2>По типам форм</h2><div class="stat">${kinds || '<p class="muted">Заявок пока нет.</p>'}</div>`;
+}
+
+async function leads(v) {
+  const kindSel = new URLSearchParams(location.search).get('kind') || '';
+  const rows = await api('/admin/leads' + (kindSel ? '?kind=' + kindSel : ''));
+  const opts = ['', ...Object.keys(KINDS)].map(k =>
+    `<option value="${k}" ${k === kindSel ? 'selected' : ''}>${k ? KINDS[k] : 'Все типы'}</option>`).join('');
+  v.innerHTML = `<h1>Заявки</h1>
+    <div class="bar"><select style="max-width:200px" onchange="location.search='?kind='+this.value">${opts}</select>
+      <button class="btn btn-sm" onclick="render()">Обновить</button></div>
+    <div class="card" style="padding:0;overflow:auto">
+    <table><thead><tr><th>Когда</th><th>Тип</th><th>Кто</th><th>Сообщение</th><th>Статус</th><th></th></tr></thead>
+    <tbody>${rows.map(leadRow).join('') || '<tr><td colspan="6" class="muted">Пока пусто.</td></tr>'}</tbody></table></div>`;
+}
+
+const FIELD_RU = {
+  contact: 'Связь', city: 'Город', role: 'Направление', level: 'Уровень',
+  experience: 'Опыт', formats: 'Формат работы', link: 'Портфолио', salary: 'Ожидания',
+  resume_name: 'Файл резюме', game: 'Игра', platform: 'Платформа', volume: 'Объём',
+  topic: 'Кому адресовано',
+};
+
+function leadRow(r) {
+  const extra = Object.entries(r.payload || {}).filter(([, val]) => val && String(val).length)
+    .map(([k, val]) => `${esc(FIELD_RU[k] || k)}: ${esc(Array.isArray(val) ? val.join(', ') : val)}`).join('<br>');
+  const statusOpts = Object.entries(STATUSES).map(([k, n]) =>
+    `<option value="${k}" ${k === r.status ? 'selected' : ''}>${n}</option>`).join('');
+  return `<tr>
+    <td class="muted" style="white-space:nowrap">${new Date(r.created_at).toLocaleString('ru-RU')}</td>
+    <td><span class="pill ${r.status === 'new' ? 'pill-new' : ''}">${KINDS[r.kind] || r.kind}</span>
+        ${r.game_slug ? `<div class="muted" style="margin-top:4px">${esc(r.game_slug)}</div>` : ''}</td>
+    <td>${esc(r.name) || '<span class="muted">—</span>'}<br><a href="mailto:${esc(r.email)}">${esc(r.email)}</a>
+        ${r.company ? `<div class="muted">${esc(r.company)}</div>` : ''}</td>
+    <td style="max-width:340px">${esc(r.message).replace(/\n/g, '<br>')}${extra ? `<div class="muted" style="margin-top:6px">${extra}</div>` : ''}</td>
+    <td><select class="btn-sm" onchange="setLead(${r.id}, this.value)">${statusOpts}</select></td>
+    <td style="white-space:nowrap">
+      ${r.resume_file ? `<button class="btn btn-sm" onclick="getResume(${r.id})">Резюме</button>` : ''}
+      <button class="btn btn-sm btn-danger" onclick="delLead(${r.id})">Удалить</button></td></tr>`;
+}
+
+async function setLead(id, status) {
+  await api('/admin/leads/' + id, { method: 'PATCH', body: { status } });
+  toast('Статус сохранён');
+}
+
+/* Резюме отдаётся только по токену в заголовке, поэтому тянем файл запросом,
+   а не простой ссылкой, и отдаём браузеру уже готовый blob. */
+async function getResume(id) {
+  try {
+    const r = await fetch(`${API}/admin/leads/${id}/resume`, { headers: { Authorization: 'Bearer ' + token } });
+    if (!r.ok) throw new Error('Файл не найден');
+    const name = (r.headers.get('content-disposition') || '').match(/filename="?([^";]+)/)?.[1] || `resume-${id}`;
+    const url = URL.createObjectURL(await r.blob());
+    const a = document.createElement('a');
+    a.href = url; a.download = decodeURIComponent(name);
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  } catch (e) { toast(e.message, true); }
+}
+
+async function delLead(id) {
+  if (!confirm('Удалить заявку? Это навсегда, вместе с резюме.')) return;
+  await api('/admin/leads/' + id, { method: 'DELETE' });
+  toast('Удалено');
+  render();
+}
+
+/* --- картинки и видео: выбор из загруженных, загрузка на месте, превью --- */
+
+let MEDIA = { image: [], video: [] };
+let SITE_URL = '';
+
+async function loadMedia() {
+  try {
+    const [rows, cfg] = await Promise.all([api('/admin/uploads'), api('/admin/settings')]);
+    MEDIA = {
+      image: rows.filter(u => u.content_type.startsWith('image/')),
+      video: rows.filter(u => u.content_type.startsWith('video/')),
+    };
+    SITE_URL = (cfg.site_url || '').replace(/\/$/, '');
+  } catch { MEDIA = { image: [], video: [] }; }
+}
+
+/* Загруженные файлы лежат на домене бэкенда (/api/v1/files/...), а картинки
+   из репозитория сайта — на домене сайта, который задан в настройке site_url. */
+const mediaSrc = u => {
+  if (!u) return u;
+  if (/^(https?:|data:)/.test(u)) return u;
+  if (u.startsWith('/')) return location.origin + u;
+  return SITE_URL ? SITE_URL + '/' + u : u;
+};
+
+function mediaPreview(k) {
+  const box = el('pv-' + k), node = el('f-' + k);
+  if (!box || !node) return;
+  const v = node.value.trim();
+  if (!v) { box.innerHTML = ''; return; }
+  box.innerHTML = /\.(mp4|webm)$/i.test(v)
+    ? `<video src="${esc(mediaSrc(v))}" muted loop autoplay playsinline></video>`
+    : `<img src="${esc(mediaSrc(v))}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'muted',textContent:${
+        v.startsWith('/') ? "'По этому пути файла нет'" : "'Файл из репозитория сайта — превью покажем, если заполнить настройку site_url'"}}))">`;
+}
+
+function mediaPick(k, url) {
+  if (!url) return;
+  el('f-' + k).value = url;
+  mediaPreview(k);
+}
+
+async function mediaUpload(k, input) {
+  const f = input.files[0];
+  if (!f) return;
+  const fd = new FormData();
+  fd.append('file', f);
+  fd.append('title', f.name);
+  fd.append('kind', f.type.startsWith('video/') ? 'video' : 'image');
+  fd.append('partners_only', 'false');
+  toast('Загружаю ' + f.name + '…');
+  try {
+    const u = await api('/admin/uploads', { method: 'POST', body: fd });
+    (u.content_type.startsWith('video/') ? MEDIA.video : MEDIA.image).unshift(u);
+    el('f-' + k).value = u.url;
+    mediaPreview(k);
+    toast('Загружено');
+  } catch (e) { toast(e.message, true); }
+  input.value = '';
+}
+
+/* --- общий редактор справочников: поля описываются один раз, форма строится сама --- */
+
+function editor(name, title, fields, rows, extraRender) {
+  const form = (r = {}) => fields.map(f => {
+    const val = r[f.k] ?? f.def ?? '';
+    const common = `id="f-${f.k}"`;
+    if (f.type === 'textarea') return `<div class="field"><label>${f.label}</label><textarea ${common} rows="3">${esc(val)}</textarea></div>`;
+    if (f.type === 'select') return `<div class="field"><label>${f.label}</label><select ${common}>${f.options.map(o =>
+      `<option value="${esc(o.v)}" ${String(o.v) === String(val) ? 'selected' : ''}>${esc(o.t)}</option>`).join('')}</select></div>`;
+    if (f.type === 'bool') return `<div class="field"><label>${f.label}</label><select ${common}>
+      <option value="1" ${val ? 'selected' : ''}>Показывать</option><option value="0" ${val ? '' : 'selected'}>Скрыть</option></select></div>`;
+    if (f.type === 'media') return `<div class="field"><label>${f.label}</label>
+      <input ${common} type="text" value="${esc(val)}" oninput="mediaPreview('${f.k}')" placeholder="assets/games/..., или выберите файл">
+      <div class="bar" style="margin:8px 0 0">
+        <select style="max-width:260px" onchange="mediaPick('${f.k}', this.value)">
+          <option value="">— из загруженных —</option>
+          ${(MEDIA[f.media] || []).map(u => `<option value="${esc(u.url)}">${esc(u.title || u.original_name)}</option>`).join('')}
+        </select>
+        <label class="btn btn-sm">Загрузить файл<input type="file" accept="${f.media === 'video' ? 'video/mp4,video/webm' : 'image/*'}" style="display:none" onchange="mediaUpload('${f.k}', this)"></label>
+      </div>
+      <div id="pv-${f.k}" class="media-pv"></div></div>`;
+    return `<div class="field"><label>${f.label}</label><input ${common} type="${f.type || 'text'}" value="${esc(val)}"></div>`;
+  }).join('');
+
+  window['open_' + name] = (id) => {
+    const r = id ? rows.find(x => x.id === id) || {} : {};
+    el('view').innerHTML = `<h1>${title}</h1>
+      <div class="card" style="max-width:720px"><div class="row row-2">${form(r)}</div>
+      <div class="bar" style="margin:14px 0 0">
+        <button class="btn btn-main" onclick="save_${name}(${id || 0})">Сохранить</button>
+        <button class="btn" onclick="render()">Отмена</button></div></div>`;
+    for (const f of fields) if (f.type === 'media') mediaPreview(f.k);
+  };
+
+  window['save_' + name] = async (id) => {
+    const body = {};
+    for (const f of fields) {
+      const node = el('f-' + f.k);
+      let val = node.value;
+      if (f.type === 'bool') val = val === '1';
+      else if (f.type === 'number') val = parseInt(val || '0', 10);
+      else if (f.type === 'tags') val = val.split(',').map(s => s.trim()).filter(Boolean);
+      else if (f.type === 'select' && f.numeric) val = val ? parseInt(val, 10) : null;
+      body[f.k] = val;
+    }
+    try {
+      await api(`/admin/${name}` + (id ? '/' + id : ''), { method: id ? 'PUT' : 'POST', body });
+      toast('Сохранено');
+      render();
+    } catch (e) { toast(e.message, true); }
+  };
+
+  window['del_' + name] = async (id) => {
+    if (!confirm('Удалить запись?')) return;
+    await api(`/admin/${name}/${id}`, { method: 'DELETE' });
+    toast('Удалено');
+    render();
+  };
+
+  return `<h1>${title}</h1>
+    <div class="bar"><button class="btn btn-main" onclick="open_${name}(0)">Добавить</button></div>
+    <div class="card" style="padding:0;overflow:auto">${extraRender(rows, name)}</div>`;
+}
+
+async function games(v) {
+  const [rows, mechs] = await Promise.all([api('/admin/games'), api('/admin/mechanics'), loadMedia()]);
+  const fields = [
+    { k: 'slug', label: 'Код (в адресах и именах файлов)' },
+    { k: 'name', label: 'Название' },
+    { k: 'mechanic_id', label: 'Механика', type: 'select', numeric: true,
+      options: [{ v: '', t: '— не выбрана —' }, ...mechs.map(m => ({ v: m.id, t: m.name }))] },
+    { k: 'rtp', label: 'RTP' }, { k: 'max_win', label: 'Максимальный выигрыш' },
+    { k: 'volatility', label: 'Волатильность, 1–5', type: 'number', def: 3 },
+    { k: 'grid', label: 'Сетка' }, { k: 'release', label: 'Релиз' },
+    { k: 'tags', label: 'Метки через запятую: new, soon, high', type: 'tags' },
+    { k: 'cover_landscape', label: 'Обложка горизонтальная, 16:9', type: 'media', media: 'image' },
+    { k: 'cover_portrait', label: 'Обложка вертикальная, 3:4', type: 'media', media: 'image' },
+    { k: 'video', label: 'Видео-превью, MP4 или WebM', type: 'media', media: 'video' },
+    { k: 'play_url', label: 'Ссылка на демо' },
+    { k: 'position', label: 'Порядок', type: 'number' },
+    { k: 'published', label: 'Видимость', type: 'bool', def: true },
+    { k: 'description', label: 'Описание', type: 'textarea' },
+  ];
+  v.innerHTML = editor('games', 'Игры', fields, rows, (list) => `<table>
+    <thead><tr><th>#</th><th>Название</th><th>Механика</th><th>RTP</th><th>Метки</th><th></th></tr></thead>
+    <tbody>${list.map(r => `<tr><td class="muted">${r.position}</td>
+      <td><b>${esc(r.name)}</b><div class="muted">${esc(r.slug)}</div></td>
+      <td>${esc(r.mech)}</td><td>${esc(r.rtp)}</td>
+      <td>${(r.tags || []).map(t => `<span class="pill">${esc(t)}</span>`).join(' ')}</td>
+      <td style="white-space:nowrap"><button class="btn btn-sm" onclick="open_games(${r.id})">Править</button>
+      <button class="btn btn-sm btn-danger" onclick="del_games(${r.id})">Удалить</button></td></tr>`).join('')}</tbody></table>`);
+}
+
+async function mechanics(v) {
+  const rows = await api('/admin/mechanics');
+  const fields = [
+    { k: 'slug', label: 'Код' }, { k: 'num', label: 'Номер на карточке' },
+    { k: 'name', label: 'Название' }, { k: 'short_name', label: 'Короткое имя для фильтров' },
+    { k: 'kind', label: 'Анимация', type: 'select', options: [
+      { v: 'coin', t: 'Монеты и коллектор' }, { v: 'hwfs', t: 'Hold & Win во фриспинах' },
+      { v: 'pots', t: 'Горшки с джекпотами' }, { v: 'smash', t: 'Лестница множителей' },
+      { v: 'shake', t: 'Встряска поля' }] },
+    { k: 'position', label: 'Порядок', type: 'number' },
+    { k: 'published', label: 'Видимость', type: 'bool', def: true },
+    { k: 'description', label: 'Описание', type: 'textarea' },
+  ];
+  v.innerHTML = editor('mechanics', 'Механики', fields, rows, (list) => `<table>
+    <thead><tr><th>#</th><th>Название</th><th>Анимация</th><th></th></tr></thead>
+    <tbody>${list.map(r => `<tr><td class="muted">${r.num || r.position}</td>
+      <td><b>${esc(r.name)}</b><div class="muted">${esc(r.description).slice(0, 90)}…</div></td>
+      <td>${esc(r.kind)}</td>
+      <td style="white-space:nowrap"><button class="btn btn-sm" onclick="open_mechanics(${r.id})">Править</button>
+      <button class="btn btn-sm btn-danger" onclick="del_mechanics(${r.id})">Удалить</button></td></tr>`).join('')}</tbody></table>`);
+}
+
+async function careers(v) {
+  const rows = await api('/admin/careers');
+  const fields = [
+    { k: 'num', label: 'Номер' }, { k: 'title', label: 'Направление' },
+    { k: 'fx_kind', label: 'Рисунок на карточке', type: 'select', options: [
+      { v: 'chart', t: 'График и столбики — математика' },
+      { v: 'mesh', t: 'Сетка и кривые — арт' },
+      { v: 'code', t: 'Строки кода и галочка — разработка' },
+      { v: 'road', t: 'Роадмап с вехами — продюсирование' },
+      { v: 'eq', t: 'Эквалайзер и волна — звук' }] },
+    { k: 'position', label: 'Порядок', type: 'number' },
+    { k: 'published', label: 'Видимость', type: 'bool', def: true },
+    { k: 'description', label: 'Описание', type: 'textarea' },
+  ];
+  v.innerHTML = editor('careers', 'Вакансии', fields, rows, (list) => `<table>
+    <thead><tr><th>#</th><th>Направление</th><th>Рисунок</th><th></th></tr></thead>
+    <tbody>${list.map(r => `<tr><td class="muted">${r.num}</td>
+      <td><b>${esc(r.title)}</b><div class="muted">${esc(r.description)}</div></td><td>${esc(r.fx_kind)}</td>
+      <td style="white-space:nowrap"><button class="btn btn-sm" onclick="open_careers(${r.id})">Править</button>
+      <button class="btn btn-sm btn-danger" onclick="del_careers(${r.id})">Удалить</button></td></tr>`).join('')}</tbody></table>`);
+}
+
+async function files(v) {
+  const rows = await api('/admin/uploads');
+  v.innerHTML = `<h1>Файлы</h1>
+    <p class="muted">Обложки, арт и пакеты для операторов. Ссылку можно вставить в карточку игры.</p>
+    <div class="card" style="max-width:620px;margin:16px 0">
+      <div class="row row-2">
+        <div class="field"><label>Файл</label><input id="u-file" type="file"></div>
+        <div class="field"><label>Подпись</label><input id="u-title" placeholder="Например: обложка Volt Coins"></div>
+      </div>
+      <div class="field"><label>Кому видно</label><select id="u-priv">
+        <option value="0">Всем</option><option value="1">Только партнёрам</option></select></div>
+      <button class="btn btn-main" onclick="upload()">Загрузить</button>
+    </div>
+    <div class="card" style="padding:0;overflow:auto"><table>
+    <thead><tr><th>Файл</th><th>Размер</th><th>Ссылка</th><th></th></tr></thead>
+    <tbody>${rows.map(u => `<tr>
+      <td>${u.content_type.startsWith('image/') ? `<img src="${u.url}" alt="" style="height:38px;border-radius:6px;vertical-align:middle;margin-right:8px">` : ''}
+          <b>${esc(u.title || u.original_name)}</b>
+          <div class="muted">${esc(u.original_name)}${u.width ? ` · ${u.width}×${u.height}` : ''}${u.partners_only ? ' · только партнёрам' : ''}</div></td>
+      <td class="muted">${(u.size / 1024).toFixed(0)} КБ</td>
+      <td><code>${esc(u.url)}</code></td>
+      <td style="white-space:nowrap"><button class="btn btn-sm" onclick="navigator.clipboard.writeText(location.origin+'${u.url}');toast('Ссылка скопирована')">Копировать</button>
+      <button class="btn btn-sm btn-danger" onclick="delFile(${u.id})">Удалить</button></td></tr>`).join('')
+      || '<tr><td colspan="4" class="muted">Пока ничего не загружено.</td></tr>'}</tbody></table></div>`;
+}
+
+async function upload() {
+  const f = el('u-file').files[0];
+  if (!f) return toast('Выберите файл', true);
+  const fd = new FormData();
+  fd.append('file', f);
+  fd.append('title', el('u-title').value);
+  fd.append('partners_only', el('u-priv').value === '1' ? 'true' : 'false');
+  try { await api('/admin/uploads', { method: 'POST', body: fd }); toast('Загружено'); render(); }
+  catch (e) { toast(e.message, true); }
+}
+
+async function delFile(id) {
+  if (!confirm('Удалить файл?')) return;
+  await api('/admin/uploads/' + id, { method: 'DELETE' });
+  toast('Удалено');
+  render();
+}
+
+async function partners(v) {
+  const rows = await api('/admin/partners');
+  const pill = s => s === 'active' ? 'pill-ok' : s === 'pending' ? 'pill-warn' : '';
+  const label = { pending: 'Ждёт доступ', active: 'Доступ открыт', blocked: 'Закрыт' };
+  v.innerHTML = `<h1>Партнёры</h1><p class="muted">Регистрация доступа не даёт — открываете его здесь.</p>
+    <div class="card" style="padding:0;overflow:auto;margin-top:16px"><table>
+    <thead><tr><th>Компания</th><th>Контакт</th><th>Статус</th><th></th></tr></thead>
+    <tbody>${rows.map(p => `<tr>
+      <td><b>${esc(p.company) || '—'}</b><div class="muted">${new Date(p.created_at).toLocaleDateString('ru-RU')}</div></td>
+      <td>${esc(p.contact_name)}<br><a href="mailto:${esc(p.email)}">${esc(p.email)}</a></td>
+      <td><span class="pill ${pill(p.status)}">${label[p.status] || p.status}</span></td>
+      <td style="white-space:nowrap">
+        ${p.status !== 'active' ? `<button class="btn btn-sm" onclick="setPartner(${p.id},'active')">Открыть</button>` : ''}
+        ${p.status !== 'blocked' ? `<button class="btn btn-sm btn-danger" onclick="setPartner(${p.id},'blocked')">Закрыть</button>` : ''}
+      </td></tr>`).join('') || '<tr><td colspan="4" class="muted">Заявок нет.</td></tr>'}</tbody></table></div>`;
+}
+
+async function setPartner(id, st) {
+  await api(`/admin/partners/${id}?new_status=${st}`, { method: 'PATCH' });
+  toast('Статус изменён');
+  render();
+}
+
+async function settings(v) {
+  const s = await api('/admin/settings');
+  const known = {
+    teaser_game: 'Игра в блоке «Скоро загорится» (код игры)',
+    teaser_target: 'Дата релиза для обратного отсчёта',
+    email_partners: 'Почта для партнёров',
+    email_jobs: 'Почта для соискателей',
+    site_url: 'Адрес сайта — для превью картинок из репозитория',
+    telegram: 'Ссылка на телеграм',
+  };
+  const keys = [...new Set([...Object.keys(known), ...Object.keys(s)])];
+  v.innerHTML = `<h1>Настройки</h1><p class="muted">Мелочи, которые сайт читает на лету.</p>
+    <div class="card" style="max-width:620px;margin-top:16px">
+    ${keys.map(k => `<div class="field"><label>${esc(known[k] || k)} — <code>${esc(k)}</code></label>
+      <input id="s-${k}" value="${esc(s[k] || '')}"></div>`).join('')}
+    <button class="btn btn-main" onclick="saveSettings(${JSON.stringify(keys).replace(/"/g, '&quot;')})">Сохранить</button></div>`;
+}
+
+async function saveSettings(keys) {
+  for (const k of keys) {
+    await api('/admin/settings', { method: 'PUT', body: { key: k, value: el('s-' + k).value } });
+  }
+  toast('Настройки сохранены');
+}
+
+/* ------------------------------------------------------------------ старт */
+
+if (token) boot(); else el('login').classList.remove('hidden');
+</script>
+</body>
+</html>

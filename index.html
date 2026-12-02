@@ -6,6 +6,11 @@
 <link rel="icon" type="image/svg+xml" href="assets/brand4/icon_app.svg">
 <!-- Иконка рукопожатия на наведении LinkedIn — Lucide (ISC License, (c) Lucide Icons and Contributors), https://lucide.dev -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Адрес бэкенда. Единственное место, которое правят после деплоя: впишите сюда
+     домен сервиса, например https://illuminator-api.up.railway.app
+     Пустая строка = сайт живёт без сервера: каталог берётся из этого файла,
+     а формы честно говорят, что отправка пока недоступна. -->
+<script>window.ILLUMINATOR_API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://127.0.0.1:8077' : '';</script>
 <script src="./support.js"></script>
 <script>
 (function(){if(!window.matchMedia||!matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -550,6 +555,9 @@ document.addEventListener('DOMContentLoaded',function(){fix(document);});})();
             <input value="{{ rmEmail }}" onInput="{{ onRmEmail }}" placeholder="E-mail — сообщим первыми" aria-label="E-mail для уведомления о релизе" style="flex:1 1 220px;min-width:0;padding:16px 18px;border:1px solid {{ rmLine }};background:#130C19;color:#F6ECE6;font-family:'Ysabeau Office';font-size:15px;outline:none;border-radius:999px;" style-focus="border-color:#F21C7C;">
             <button onClick="{{ onRmSub }}" style="font-family:'Geologica';font-style:normal;font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;flex:1 0 auto;padding:16px 28px;border:none;cursor:pointer;background:{{ rmBtnBg }};color:#000;border-radius:999px;" style-hover="background:#FFFFFF;">{{ rmBtn }}</button>
           </div>
+          <sc-if value="{{ rmNote }}" hint-placeholder-val="{{ '' }}">
+            <div role="alert" style="font-size:13px;color:#FFD8C6;margin-top:10px;">{{ rmNote }}</div>
+          </sc-if>
         </div>
       </div>
     </div>
@@ -603,134 +611,17 @@ document.addEventListener('DOMContentLoaded',function(){fix(document);});})();
       </div>
       <div onMouseEnter="{{ carEnter }}" onMouseLeave="{{ carLeave }}" style="overflow:hidden;padding:9px 0;margin:27px 0 -9px;">
        <div style="display:flex;gap:20px;align-items:stretch;transform:{{ carTx }};transition:{{ carTr }};will-change:transform;">
-        <a class="ccard" href="career.html" style="flex:0 0 {{ carW }};position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;gap:13px;padding:22px 24px;min-height:184px;background:#130C19;border:1px solid #2B1F35;color:#FFFFFF;transition:transform .3s,border-color .3s;" style-hover="transform:translateY(-4px);border-color:#F21C7C;color:#FFFFFF;">
-          <div class="cfx" aria-hidden="true"><svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMid slice" fill="none">
-            <g stroke="currentColor" stroke-width=".5" opacity=".45"><path d="M0 50h300M0 100h300M0 150h300M0 200h300"/><path d="M50 0v230M100 0v230M150 0v230M200 0v230M250 0v230"/></g>
-            <g class="cfx-bars" fill="currentColor" opacity=".35"><rect x="22" y="150" width="13" height="70"/><rect x="60" y="150" width="13" height="70"/><rect x="98" y="150" width="13" height="70"/><rect x="136" y="150" width="13" height="70"/><rect x="174" y="150" width="13" height="70"/><rect x="212" y="150" width="13" height="70"/><rect x="250" y="150" width="13" height="70"/></g>
-            <path class="cfx-curve" d="M0 196C34 196 48 70 86 74S148 196 186 158 252 44 300 86" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            <g fill="currentColor" opacity=".8"><circle cx="86" cy="74" r="3.4"/><circle cx="186" cy="158" r="3.4"/><circle cx="300" cy="86" r="3.4"/></g></svg></div>
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;">
-            <span style="font-family:'Geologica';font-size:12px;font-weight:700;letter-spacing:.14em;color:#8E7A86;">01</span>
-            <span style="width:38px;height:38px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#D8126E;color:#FFFFFF;font-size:17px;font-weight:700;">↗</span>
-          </div>
-          <div style="margin-top:auto;font-family:'Geologica';font-style:normal;font-weight:300;text-transform:none;letter-spacing:-.015em;font-size:clamp(21px,1.8vw,26px);line-height:1;">Гейм-дизайн и математика</div>
-          <div style="font-size:13px;line-height:1.5;color:#A8949F;">Механики, баланс, RTP и волатильность.</div>
-        </a>
-        <a class="ccard" href="career.html" style="flex:0 0 {{ carW }};position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;gap:13px;padding:22px 24px;min-height:184px;background:#F21C7C;border:1px solid #F21C7C;color:#0B0710;transition:transform .3s,border-color .3s;" style-hover="transform:translateY(-4px);border-color:#F21C7C;color:#0B0710;">
-          <div class="cfx" aria-hidden="true"><svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMid slice" fill="none">
-            <g class="cfx-mesh" stroke="currentColor" stroke-width=".7" opacity=".5"><path d="M-10 46C60 18 150 76 310 36"/><path d="M-10 86C60 58 150 116 310 76"/><path d="M-10 126C60 98 150 156 310 116"/><path d="M-10 166C60 138 150 196 310 156"/><path d="M-10 206C60 178 150 236 310 196"/></g>
-            <path class="cfx-bez" d="M26 186C76 66 206 206 278 62" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            <g class="cfx-h" stroke="currentColor" opacity=".75"><g><path d="M26 186L76 66" stroke-width=".8" stroke-dasharray="4 4"/><circle cx="76" cy="66" r="4.5" stroke-width="1.4"/></g><g><path d="M278 62L206 206" stroke-width=".8" stroke-dasharray="4 4"/><circle cx="206" cy="206" r="4.5" stroke-width="1.4"/></g></g>
-            <g fill="currentColor"><circle cx="26" cy="186" r="3"/><circle cx="278" cy="62" r="3"/></g></svg></div>
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;">
-            <span style="font-family:'Geologica';font-size:12px;font-weight:700;letter-spacing:.14em;color:#0B0710;">02</span>
-            <span style="width:38px;height:38px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#0B0710;color:#F21C7C;font-size:17px;font-weight:700;">↗</span>
-          </div>
-          <div style="margin-top:auto;font-family:'Geologica';font-style:normal;font-weight:300;text-transform:none;letter-spacing:-.015em;font-size:clamp(21px,1.8vw,26px);line-height:1;">Арт и анимация</div>
-          <div style="font-size:13px;line-height:1.5;color:#0B0710;">2D/3D-арт, анимация и VFX для наших слотов.</div>
-        </a>
-        <a class="ccard" href="career.html" style="flex:0 0 {{ carW }};position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;gap:13px;padding:22px 24px;min-height:184px;background:#130C19;border:1px solid #2B1F35;color:#FFFFFF;transition:transform .3s,border-color .3s;" style-hover="transform:translateY(-4px);border-color:#F21C7C;color:#FFFFFF;">
-          <div class="cfx" aria-hidden="true"><svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMid slice" fill="none">
-            <g class="cfx-code" fill="currentColor" opacity=".55"><rect x="22" y="36" width="78" height="4" rx="2"/><rect x="34" y="54" width="108" height="4" rx="2"/><rect x="34" y="72" width="64" height="4" rx="2"/><rect x="46" y="90" width="92" height="4" rx="2"/><rect x="34" y="108" width="52" height="4" rx="2"/><rect x="22" y="126" width="86" height="4" rx="2"/><rect x="34" y="144" width="70" height="4" rx="2"/></g>
-            <g stroke="currentColor" opacity=".6"><path d="M196 54L246 92L196 130L246 168" stroke-width="1" stroke-dasharray="3 4"/><circle cx="196" cy="54" r="5" stroke-width="1.3"/><circle cx="246" cy="92" r="5" stroke-width="1.3"/><circle cx="196" cy="130" r="5" stroke-width="1.3"/><circle cx="246" cy="168" r="5" stroke-width="1.3"/></g>
-            <circle class="cfx-ride" cx="0" cy="0" r="3.4" fill="currentColor"/>
-            <path class="cfx-check" d="M30 186l16 16 30-38" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;">
-            <span style="font-family:'Geologica';font-size:12px;font-weight:700;letter-spacing:.14em;color:#8E7A86;">03</span>
-            <span style="width:38px;height:38px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#D8126E;color:#FFFFFF;font-size:17px;font-weight:700;">↗</span>
-          </div>
-          <div style="margin-top:auto;font-family:'Geologica';font-style:normal;font-weight:300;text-transform:none;letter-spacing:-.015em;font-size:clamp(21px,1.8vw,26px);line-height:1;">Разработка и QA</div>
-          <div style="font-size:13px;line-height:1.5;color:#A8949F;">HTML5-клиент, бэкенд и тестирование.</div>
-        </a>
-        <a class="ccard" href="career.html" style="flex:0 0 {{ carW }};position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;gap:13px;padding:22px 24px;min-height:184px;background:#130C19;border:1px solid #2B1F35;color:#FFFFFF;transition:transform .3s,border-color .3s;" style-hover="transform:translateY(-4px);border-color:#F21C7C;color:#FFFFFF;">
-          <div class="cfx" aria-hidden="true"><svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMid slice" fill="none">
-            <g stroke="currentColor" stroke-width=".5" opacity=".35"><path d="M0 46h300M0 92h300M0 138h300M0 184h300"/></g>
-            <g class="cfx-gantt" fill="currentColor" opacity=".32"><rect x="24" y="64" width="96" height="9" rx="4.5" style="animation-delay:0s"/><rect x="70" y="84" width="122" height="9" rx="4.5" style="animation-delay:.5s"/><rect x="134" y="104" width="84" height="9" rx="4.5" style="animation-delay:1s"/></g>
-            <path class="cfx-road" d="M16 136h268" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            <g fill="currentColor" opacity=".8"><rect x="62" y="130" width="11" height="11" rx="2" transform="rotate(45 67.5 135.5)"/><rect x="144" y="130" width="11" height="11" rx="2" transform="rotate(45 149.5 135.5)"/><rect x="226" y="130" width="11" height="11" rx="2" transform="rotate(45 231.5 135.5)"/></g>
-            <circle class="cfx-ship" cx="16" cy="136" r="4.6" fill="currentColor"/></svg></div>
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;">
-            <span style="font-family:'Geologica';font-size:12px;font-weight:700;letter-spacing:.14em;color:#8E7A86;">04</span>
-            <span style="width:38px;height:38px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#D8126E;color:#FFFFFF;font-size:17px;font-weight:700;">↗</span>
-          </div>
-          <div style="margin-top:auto;font-family:'Geologica';font-style:normal;font-weight:300;text-transform:none;letter-spacing:-.015em;font-size:clamp(21px,1.8vw,26px);line-height:1;">Продюсирование</div>
-          <div style="font-size:13px;line-height:1.5;color:#A8949F;">Роадмап, релизы и работа с партнёрами.</div>
-        </a>
-        <a class="ccard" href="career.html" style="flex:0 0 {{ carW }};position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;gap:13px;padding:22px 24px;min-height:184px;background:#130C19;border:1px solid #2B1F35;color:#FFFFFF;transition:transform .3s,border-color .3s;" style-hover="transform:translateY(-4px);border-color:#F21C7C;color:#FFFFFF;">
-          <div class="cfx" aria-hidden="true"><svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMid slice" fill="none">
-            <g class="cfx-eq" fill="currentColor" opacity=".38"><rect x="18" y="98" width="11" height="34" rx="5.5" style="animation-delay:0.00s"/><rect x="44" y="84" width="11" height="62" rx="5.5" style="animation-delay:0.13s"/><rect x="70" y="67" width="11" height="96" rx="5.5" style="animation-delay:0.26s"/><rect x="96" y="91" width="11" height="48" rx="5.5" style="animation-delay:0.39s"/><rect x="122" y="55" width="11" height="120" rx="5.5" style="animation-delay:0.52s"/><rect x="148" y="80" width="11" height="70" rx="5.5" style="animation-delay:0.00s"/><rect x="174" y="96" width="11" height="38" rx="5.5" style="animation-delay:0.13s"/><rect x="200" y="71" width="11" height="88" rx="5.5" style="animation-delay:0.26s"/><rect x="226" y="88" width="11" height="54" rx="5.5" style="animation-delay:0.39s"/><rect x="252" y="63" width="11" height="104" rx="5.5" style="animation-delay:0.52s"/><rect x="278" y="93" width="11" height="44" rx="5.5" style="animation-delay:0.00s"/></g>
-            <path class="cfx-wave" d="M0 115C25 66 50 164 75 115S125 66 150 115 200 164 225 115 275 66 300 115" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;">
-            <span style="font-family:'Geologica';font-size:12px;font-weight:700;letter-spacing:.14em;color:#8E7A86;">05</span>
-            <span style="width:38px;height:38px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#D8126E;color:#FFFFFF;font-size:17px;font-weight:700;">↗</span>
-          </div>
-          <div style="margin-top:auto;font-family:'Geologica';font-style:normal;font-weight:300;text-transform:none;letter-spacing:-.015em;font-size:clamp(21px,1.8vw,26px);line-height:1;">Саунд-дизайн</div>
-          <div style="font-size:13px;line-height:1.5;color:#A8949F;">Музыка, звук и озвучка наших миров.</div>
-        </a>
-        <a class="ccard" href="career.html" style="flex:0 0 {{ carW }};position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;gap:13px;padding:22px 24px;min-height:184px;background:#130C19;border:1px solid #2B1F35;color:#FFFFFF;transition:transform .3s,border-color .3s;" style-hover="transform:translateY(-4px);border-color:#F21C7C;color:#FFFFFF;">
-          <div class="cfx" aria-hidden="true"><svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMid slice" fill="none">
-            <g stroke="currentColor" stroke-width=".5" opacity=".45"><path d="M0 50h300M0 100h300M0 150h300M0 200h300"/><path d="M50 0v230M100 0v230M150 0v230M200 0v230M250 0v230"/></g>
-            <g class="cfx-bars" fill="currentColor" opacity=".35"><rect x="22" y="150" width="13" height="70"/><rect x="60" y="150" width="13" height="70"/><rect x="98" y="150" width="13" height="70"/><rect x="136" y="150" width="13" height="70"/><rect x="174" y="150" width="13" height="70"/><rect x="212" y="150" width="13" height="70"/><rect x="250" y="150" width="13" height="70"/></g>
-            <path class="cfx-curve" d="M0 196C34 196 48 70 86 74S148 196 186 158 252 44 300 86" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            <g fill="currentColor" opacity=".8"><circle cx="86" cy="74" r="3.4"/><circle cx="186" cy="158" r="3.4"/><circle cx="300" cy="86" r="3.4"/></g></svg></div>
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;">
-            <span style="font-family:'Geologica';font-size:12px;font-weight:700;letter-spacing:.14em;color:#8E7A86;">01</span>
-            <span style="width:38px;height:38px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#D8126E;color:#FFFFFF;font-size:17px;font-weight:700;">↗</span>
-          </div>
-          <div style="margin-top:auto;font-family:'Geologica';font-style:normal;font-weight:300;text-transform:none;letter-spacing:-.015em;font-size:clamp(21px,1.8vw,26px);line-height:1;">Гейм-дизайн и математика</div>
-          <div style="font-size:13px;line-height:1.5;color:#A8949F;">Механики, баланс, RTP и волатильность.</div>
-        </a>
-        <a class="ccard" href="career.html" style="flex:0 0 {{ carW }};position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;gap:13px;padding:22px 24px;min-height:184px;background:#F21C7C;border:1px solid #F21C7C;color:#0B0710;transition:transform .3s,border-color .3s;" style-hover="transform:translateY(-4px);border-color:#F21C7C;color:#0B0710;">
-          <div class="cfx" aria-hidden="true"><svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMid slice" fill="none">
-            <g class="cfx-mesh" stroke="currentColor" stroke-width=".7" opacity=".5"><path d="M-10 46C60 18 150 76 310 36"/><path d="M-10 86C60 58 150 116 310 76"/><path d="M-10 126C60 98 150 156 310 116"/><path d="M-10 166C60 138 150 196 310 156"/><path d="M-10 206C60 178 150 236 310 196"/></g>
-            <path class="cfx-bez" d="M26 186C76 66 206 206 278 62" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            <g class="cfx-h" stroke="currentColor" opacity=".75"><g><path d="M26 186L76 66" stroke-width=".8" stroke-dasharray="4 4"/><circle cx="76" cy="66" r="4.5" stroke-width="1.4"/></g><g><path d="M278 62L206 206" stroke-width=".8" stroke-dasharray="4 4"/><circle cx="206" cy="206" r="4.5" stroke-width="1.4"/></g></g>
-            <g fill="currentColor"><circle cx="26" cy="186" r="3"/><circle cx="278" cy="62" r="3"/></g></svg></div>
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;">
-            <span style="font-family:'Geologica';font-size:12px;font-weight:700;letter-spacing:.14em;color:#0B0710;">02</span>
-            <span style="width:38px;height:38px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#0B0710;color:#F21C7C;font-size:17px;font-weight:700;">↗</span>
-          </div>
-          <div style="margin-top:auto;font-family:'Geologica';font-style:normal;font-weight:300;text-transform:none;letter-spacing:-.015em;font-size:clamp(21px,1.8vw,26px);line-height:1;">Арт и анимация</div>
-          <div style="font-size:13px;line-height:1.5;color:#0B0710;">2D/3D-арт, анимация и VFX для наших слотов.</div>
-        </a>
-        <a class="ccard" href="career.html" style="flex:0 0 {{ carW }};position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;gap:13px;padding:22px 24px;min-height:184px;background:#130C19;border:1px solid #2B1F35;color:#FFFFFF;transition:transform .3s,border-color .3s;" style-hover="transform:translateY(-4px);border-color:#F21C7C;color:#FFFFFF;">
-          <div class="cfx" aria-hidden="true"><svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMid slice" fill="none">
-            <g class="cfx-code" fill="currentColor" opacity=".55"><rect x="22" y="36" width="78" height="4" rx="2"/><rect x="34" y="54" width="108" height="4" rx="2"/><rect x="34" y="72" width="64" height="4" rx="2"/><rect x="46" y="90" width="92" height="4" rx="2"/><rect x="34" y="108" width="52" height="4" rx="2"/><rect x="22" y="126" width="86" height="4" rx="2"/><rect x="34" y="144" width="70" height="4" rx="2"/></g>
-            <g stroke="currentColor" opacity=".6"><path d="M196 54L246 92L196 130L246 168" stroke-width="1" stroke-dasharray="3 4"/><circle cx="196" cy="54" r="5" stroke-width="1.3"/><circle cx="246" cy="92" r="5" stroke-width="1.3"/><circle cx="196" cy="130" r="5" stroke-width="1.3"/><circle cx="246" cy="168" r="5" stroke-width="1.3"/></g>
-            <circle class="cfx-ride" cx="0" cy="0" r="3.4" fill="currentColor"/>
-            <path class="cfx-check" d="M30 186l16 16 30-38" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;">
-            <span style="font-family:'Geologica';font-size:12px;font-weight:700;letter-spacing:.14em;color:#8E7A86;">03</span>
-            <span style="width:38px;height:38px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#D8126E;color:#FFFFFF;font-size:17px;font-weight:700;">↗</span>
-          </div>
-          <div style="margin-top:auto;font-family:'Geologica';font-style:normal;font-weight:300;text-transform:none;letter-spacing:-.015em;font-size:clamp(21px,1.8vw,26px);line-height:1;">Разработка и QA</div>
-          <div style="font-size:13px;line-height:1.5;color:#A8949F;">HTML5-клиент, бэкенд и тестирование.</div>
-        </a>
-        <a class="ccard" href="career.html" style="flex:0 0 {{ carW }};position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;gap:13px;padding:22px 24px;min-height:184px;background:#130C19;border:1px solid #2B1F35;color:#FFFFFF;transition:transform .3s,border-color .3s;" style-hover="transform:translateY(-4px);border-color:#F21C7C;color:#FFFFFF;">
-          <div class="cfx" aria-hidden="true"><svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMid slice" fill="none">
-            <g stroke="currentColor" stroke-width=".5" opacity=".35"><path d="M0 46h300M0 92h300M0 138h300M0 184h300"/></g>
-            <g class="cfx-gantt" fill="currentColor" opacity=".32"><rect x="24" y="64" width="96" height="9" rx="4.5" style="animation-delay:0s"/><rect x="70" y="84" width="122" height="9" rx="4.5" style="animation-delay:.5s"/><rect x="134" y="104" width="84" height="9" rx="4.5" style="animation-delay:1s"/></g>
-            <path class="cfx-road" d="M16 136h268" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            <g fill="currentColor" opacity=".8"><rect x="62" y="130" width="11" height="11" rx="2" transform="rotate(45 67.5 135.5)"/><rect x="144" y="130" width="11" height="11" rx="2" transform="rotate(45 149.5 135.5)"/><rect x="226" y="130" width="11" height="11" rx="2" transform="rotate(45 231.5 135.5)"/></g>
-            <circle class="cfx-ship" cx="16" cy="136" r="4.6" fill="currentColor"/></svg></div>
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;">
-            <span style="font-family:'Geologica';font-size:12px;font-weight:700;letter-spacing:.14em;color:#8E7A86;">04</span>
-            <span style="width:38px;height:38px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#D8126E;color:#FFFFFF;font-size:17px;font-weight:700;">↗</span>
-          </div>
-          <div style="margin-top:auto;font-family:'Geologica';font-style:normal;font-weight:300;text-transform:none;letter-spacing:-.015em;font-size:clamp(21px,1.8vw,26px);line-height:1;">Продюсирование</div>
-          <div style="font-size:13px;line-height:1.5;color:#A8949F;">Роадмап, релизы и работа с партнёрами.</div>
-        </a>
-        <a class="ccard" href="career.html" style="flex:0 0 {{ carW }};position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;gap:13px;padding:22px 24px;min-height:184px;background:#130C19;border:1px solid #2B1F35;color:#FFFFFF;transition:transform .3s,border-color .3s;" style-hover="transform:translateY(-4px);border-color:#F21C7C;color:#FFFFFF;">
-          <div class="cfx" aria-hidden="true"><svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMid slice" fill="none">
-            <g class="cfx-eq" fill="currentColor" opacity=".38"><rect x="18" y="98" width="11" height="34" rx="5.5" style="animation-delay:0.00s"/><rect x="44" y="84" width="11" height="62" rx="5.5" style="animation-delay:0.13s"/><rect x="70" y="67" width="11" height="96" rx="5.5" style="animation-delay:0.26s"/><rect x="96" y="91" width="11" height="48" rx="5.5" style="animation-delay:0.39s"/><rect x="122" y="55" width="11" height="120" rx="5.5" style="animation-delay:0.52s"/><rect x="148" y="80" width="11" height="70" rx="5.5" style="animation-delay:0.00s"/><rect x="174" y="96" width="11" height="38" rx="5.5" style="animation-delay:0.13s"/><rect x="200" y="71" width="11" height="88" rx="5.5" style="animation-delay:0.26s"/><rect x="226" y="88" width="11" height="54" rx="5.5" style="animation-delay:0.39s"/><rect x="252" y="63" width="11" height="104" rx="5.5" style="animation-delay:0.52s"/><rect x="278" y="93" width="11" height="44" rx="5.5" style="animation-delay:0.00s"/></g>
-            <path class="cfx-wave" d="M0 115C25 66 50 164 75 115S125 66 150 115 200 164 225 115 275 66 300 115" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;">
-            <span style="font-family:'Geologica';font-size:12px;font-weight:700;letter-spacing:.14em;color:#8E7A86;">05</span>
-            <span style="width:38px;height:38px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#D8126E;color:#FFFFFF;font-size:17px;font-weight:700;">↗</span>
-          </div>
-          <div style="margin-top:auto;font-family:'Geologica';font-style:normal;font-weight:300;text-transform:none;letter-spacing:-.015em;font-size:clamp(21px,1.8vw,26px);line-height:1;">Саунд-дизайн</div>
-          <div style="font-size:13px;line-height:1.5;color:#A8949F;">Музыка, звук и озвучка наших миров.</div>
-        </a>
+        <sc-for list="{{ careers }}" as="c" hint-placeholder-count="6">
+         <a class="ccard" href="career.html" style="flex:0 0 {{ carW }};position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;gap:13px;padding:22px 24px;min-height:184px;background:{{ c.bg }};border:1px solid {{ c.line }};color:{{ c.ink }};transition:transform .3s,border-color .3s;" style-hover="transform:translateY(-4px);border-color:#F21C7C;">
+           {{ c.fx }}
+           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;">
+             <span style="font-family:'Geologica';font-size:12px;font-weight:700;letter-spacing:.14em;color:{{ c.numInk }};">{{ c.num }}</span>
+             <span style="width:38px;height:38px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background:{{ c.dotBg }};color:{{ c.dotInk }};font-size:17px;font-weight:700;">↗</span>
+           </div>
+           <div style="margin-top:auto;font-family:'Geologica';font-style:normal;font-weight:300;text-transform:none;letter-spacing:-.015em;font-size:clamp(21px,1.8vw,26px);line-height:1;">{{ c.title }}</div>
+           <div style="font-size:13px;line-height:1.5;color:{{ c.descInk }};">{{ c.desc }}</div>
+         </a>
+        </sc-for>
        </div>
       </div>
   </section>
@@ -747,6 +638,9 @@ document.addEventListener('DOMContentLoaded',function(){fix(document);});})();
       </div>
       <sc-if value="{{ cErr }}" hint-placeholder-val="{{ false }}">
         <div role="alert" style="font-size:13px;color:#FFD8C6;margin-top:12px;">Проверьте адрес почты.</div>
+      </sc-if>
+      <sc-if value="{{ cNote }}" hint-placeholder-val="{{ '' }}">
+        <div role="alert" style="font-size:13px;color:#FFD8C6;margin-top:12px;">{{ cNote }}</div>
       </sc-if>
       <div style="display:flex;align-items:center;gap:14px;margin-top:40px;font-family:'Geologica';font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#9A8692;"><span style="width:40px;height:1px;background:#3A2B46;"></span>или напишите в мессенджер<span style="width:40px;height:1px;background:#3A2B46;"></span></div>
       <div style="display:flex;gap:clamp(10px,3vw,30px);justify-content:center;flex-wrap:wrap;margin-top:20px;">
@@ -819,7 +713,7 @@ document.addEventListener('DOMContentLoaded',function(){fix(document);});})();
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;introPreview&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;live&quot;,&quot;закрыта&quot;,&quot;открыта&quot;,&quot;огонь&quot;,&quot;выкл&quot;],&quot;default&quot;:&quot;live&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;01 Заставка&quot;},&quot;videoPreviews&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Каталог&quot;}}">
 const ACC = '#F21C7C';
-const GAMES = [
+let GAMES = [
   { id: 'volt', name: 'Volt Coins', mech: 'Coin Collector', rtp: '96.4%', max: 'x5 000', vol: 4, tags: ['new', 'high'], grid: '5×3', release: 'Октябрь 2026', desc: 'Электрические монеты копятся на барабанах, а коллектор забирает их номинал разом — и может выйти дважды за бонус.' },
   { id: 'joker', name: 'Neon Joker Spins', mech: 'Hold & Win inside Free Spins', rtp: '96.1%', max: 'x4 000', vol: 3, tags: ['new'], grid: '5×3', release: 'Ноябрь 2026', desc: 'Неоновый джокер запускает Hold & Win прямо внутри фриспинов — бонус внутри бонуса, без возврата в базовую игру.' },
   { id: 'savannah', name: 'Savannah Kings', mech: 'Persistent Jackpot Pots', rtp: '96.2%', max: 'x10 000', vol: 5, tags: ['new', 'high'], grid: '6×4', release: 'Декабрь 2026', desc: 'Три сосуда у водопоя копят прогресс от спина к спину. Собрать все три за бонус — забрать Grand.' },
@@ -831,19 +725,114 @@ const GAMES = [
   { id: 'pots', name: 'Pots of Gold', mech: 'Persistent Jackpot Pots', rtp: '96.5%', max: 'x2 500', vol: 2, tags: ['soon'], grid: '5×3', release: 'Q3 2027', desc: 'Радуга ведёт к трём горшкам: у каждого свой джекпот, а все три разом дают Grand.' },
   { id: 'samba', name: 'Samba Goal', mech: 'Coin Collector', rtp: '96.4%', max: 'x4 000', vol: 3, tags: ['soon'], grid: '5×4', release: 'Q3 2027', desc: 'Футбольный карнавал: мяч собирает монеты по полю, а коллектор забивает их номинал одним ударом.' }
 ];
-const CAREER_N = 5;
-const MECHS = ['Coin Collector', 'Hold & Win inside Free Spins', 'Persistent Jackpot Pots', 'Smash ’n’ Stash', 'The Shakedown'];
+/* Направления карьеры: номер, название и рисунок приходят из админки,
+   сама графика живёт здесь — по ключу kind. */
+let CAREER_CARDS = [
+  { num: '01', title: 'Гейм-дизайн и математика', kind: 'chart', desc: 'Механики, баланс, RTP и волатильность.' },
+  { num: '02', title: 'Арт и анимация', kind: 'mesh', desc: '2D/3D-арт, анимация и VFX для наших слотов.' },
+  { num: '03', title: 'Разработка и QA', kind: 'code', desc: 'HTML5-клиент, бэкенд и тестирование.' },
+  { num: '04', title: 'Продюсирование', kind: 'road', desc: 'Роадмап, релизы и работа с партнёрами.' },
+  { num: '05', title: 'Саунд-дизайн', kind: 'eq', desc: 'Музыка, звук и озвучка наших миров.' }
+];
+const CAREER_FX = {
+  chart: `<svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMid slice" fill="none">
+            <g stroke="currentColor" stroke-width=".5" opacity=".45"><path d="M0 50h300M0 100h300M0 150h300M0 200h300"/><path d="M50 0v230M100 0v230M150 0v230M200 0v230M250 0v230"/></g>
+            <g class="cfx-bars" fill="currentColor" opacity=".35"><rect x="22" y="150" width="13" height="70"/><rect x="60" y="150" width="13" height="70"/><rect x="98" y="150" width="13" height="70"/><rect x="136" y="150" width="13" height="70"/><rect x="174" y="150" width="13" height="70"/><rect x="212" y="150" width="13" height="70"/><rect x="250" y="150" width="13" height="70"/></g>
+            <path class="cfx-curve" d="M0 196C34 196 48 70 86 74S148 196 186 158 252 44 300 86" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <g fill="currentColor" opacity=".8"><circle cx="86" cy="74" r="3.4"/><circle cx="186" cy="158" r="3.4"/><circle cx="300" cy="86" r="3.4"/></g></svg>`,
+  mesh: `<svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMid slice" fill="none">
+            <g class="cfx-mesh" stroke="currentColor" stroke-width=".7" opacity=".5"><path d="M-10 46C60 18 150 76 310 36"/><path d="M-10 86C60 58 150 116 310 76"/><path d="M-10 126C60 98 150 156 310 116"/><path d="M-10 166C60 138 150 196 310 156"/><path d="M-10 206C60 178 150 236 310 196"/></g>
+            <path class="cfx-bez" d="M26 186C76 66 206 206 278 62" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <g class="cfx-h" stroke="currentColor" opacity=".75"><g><path d="M26 186L76 66" stroke-width=".8" stroke-dasharray="4 4"/><circle cx="76" cy="66" r="4.5" stroke-width="1.4"/></g><g><path d="M278 62L206 206" stroke-width=".8" stroke-dasharray="4 4"/><circle cx="206" cy="206" r="4.5" stroke-width="1.4"/></g></g>
+            <g fill="currentColor"><circle cx="26" cy="186" r="3"/><circle cx="278" cy="62" r="3"/></g></svg>`,
+  code: `<svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMid slice" fill="none">
+            <g class="cfx-code" fill="currentColor" opacity=".55"><rect x="22" y="36" width="78" height="4" rx="2"/><rect x="34" y="54" width="108" height="4" rx="2"/><rect x="34" y="72" width="64" height="4" rx="2"/><rect x="46" y="90" width="92" height="4" rx="2"/><rect x="34" y="108" width="52" height="4" rx="2"/><rect x="22" y="126" width="86" height="4" rx="2"/><rect x="34" y="144" width="70" height="4" rx="2"/></g>
+            <g stroke="currentColor" opacity=".6"><path d="M196 54L246 92L196 130L246 168" stroke-width="1" stroke-dasharray="3 4"/><circle cx="196" cy="54" r="5" stroke-width="1.3"/><circle cx="246" cy="92" r="5" stroke-width="1.3"/><circle cx="196" cy="130" r="5" stroke-width="1.3"/><circle cx="246" cy="168" r="5" stroke-width="1.3"/></g>
+            <circle class="cfx-ride" cx="0" cy="0" r="3.4" fill="currentColor"/>
+            <path class="cfx-check" d="M30 186l16 16 30-38" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  road: `<svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMid slice" fill="none">
+            <g stroke="currentColor" stroke-width=".5" opacity=".35"><path d="M0 46h300M0 92h300M0 138h300M0 184h300"/></g>
+            <g class="cfx-gantt" fill="currentColor" opacity=".32"><rect x="24" y="64" width="96" height="9" rx="4.5" style="animation-delay:0s"/><rect x="70" y="84" width="122" height="9" rx="4.5" style="animation-delay:.5s"/><rect x="134" y="104" width="84" height="9" rx="4.5" style="animation-delay:1s"/></g>
+            <path class="cfx-road" d="M16 136h268" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <g fill="currentColor" opacity=".8"><rect x="62" y="130" width="11" height="11" rx="2" transform="rotate(45 67.5 135.5)"/><rect x="144" y="130" width="11" height="11" rx="2" transform="rotate(45 149.5 135.5)"/><rect x="226" y="130" width="11" height="11" rx="2" transform="rotate(45 231.5 135.5)"/></g>
+            <circle class="cfx-ship" cx="16" cy="136" r="4.6" fill="currentColor"/></svg>`,
+  eq: `<svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMid slice" fill="none">
+            <g class="cfx-eq" fill="currentColor" opacity=".38"><rect x="18" y="98" width="11" height="34" rx="5.5" style="animation-delay:0.00s"/><rect x="44" y="84" width="11" height="62" rx="5.5" style="animation-delay:0.13s"/><rect x="70" y="67" width="11" height="96" rx="5.5" style="animation-delay:0.26s"/><rect x="96" y="91" width="11" height="48" rx="5.5" style="animation-delay:0.39s"/><rect x="122" y="55" width="11" height="120" rx="5.5" style="animation-delay:0.52s"/><rect x="148" y="80" width="11" height="70" rx="5.5" style="animation-delay:0.00s"/><rect x="174" y="96" width="11" height="38" rx="5.5" style="animation-delay:0.13s"/><rect x="200" y="71" width="11" height="88" rx="5.5" style="animation-delay:0.26s"/><rect x="226" y="88" width="11" height="54" rx="5.5" style="animation-delay:0.39s"/><rect x="252" y="63" width="11" height="104" rx="5.5" style="animation-delay:0.52s"/><rect x="278" y="93" width="11" height="44" rx="5.5" style="animation-delay:0.00s"/></g>
+            <path class="cfx-wave" d="M0 115C25 66 50 164 75 115S125 66 150 115 200 164 225 115 275 66 300 115" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`
+};
+let MECH_CARDS = [
+  { num: '01', name: 'Coin Collector', kind: 'coin', desc: 'Коллектор выходит на поле и забирает номинал всех монет разом. За один бонус может сработать дважды.' },
+  { num: '02', name: 'Hold & Win inside Free Spins', kind: 'hwfs', desc: 'Hold & Win запускается прямо внутри раунда фриспинов — бонус внутри бонуса, без возврата в базовую игру.' },
+  { num: '03', name: 'Persistent Jackpot Pots', kind: 'pots', desc: 'Три горшка копят прогресс между спинами, у каждого свой джекпот. Заполнить все три за один бонус — выпадет Grand.' },
+  { num: '04', name: 'Smash ’n’ Stash', kind: 'smash', desc: 'В краш-бонусе можно продолжать и увеличивать множитель или забрать накопленное до того, как оно сгорит.' },
+  { num: '05', name: 'The Shakedown', kind: 'shake', desc: 'Автомат встряхивается — и проигрышный спин превращается в выигрышный.' }
+];
+
+let MECHS = ['Coin Collector', 'Hold & Win inside Free Spins', 'Persistent Jackpot Pots', 'Smash ’n’ Stash', 'The Shakedown'];
 /* Короткая подпись для чипов фильтра — полные названия в карточках механик */
-const MECH_SHORT = { 'Hold & Win inside Free Spins': 'H&W in Free Spins', 'Persistent Jackpot Pots': 'Jackpot Pots' };
+let MECH_SHORT = { 'Hold & Win inside Free Spins': 'H&W in Free Spins', 'Persistent Jackpot Pots': 'Jackpot Pots' };
 const TEASER = { id: 'boom', target: new Date('2027-04-15T12:00:00+03:00').getTime(), stage: 1 };
-const LAND = id => `assets/games/${id}-l.jpg`, PORT = id => `assets/games/${id}-p.jpg`, VIDEO = id => `assets/video/${id}.mp4`;
+/* Обложки: если админка задала свой путь, берём его, иначе имя по коду игры. */
+const COVERS = {};
+/* Файл, загруженный через админку, лежит на домене бэкенда (/api/v1/files/...),
+   а сайт — на своём, поэтому такие пути склеиваем с адресом API. */
+const mediaUrl = u => (u && u.charAt(0) === '/' ? (window.ILLUMINATOR_API || '').replace(/\/$/, '') + u : u);
+const LAND = id => mediaUrl(COVERS[id] && COVERS[id].l) || `assets/games/${id}-l.jpg`;
+const PORT = id => mediaUrl(COVERS[id] && COVERS[id].p) || `assets/games/${id}-p.jpg`;
+const VIDEO = id => mediaUrl(COVERS[id] && COVERS[id].v) || `assets/video/${id}.mp4`;
+
+/* ------------------------------------------------------------------ бэкенд
+
+   Сайт остаётся статикой и работает без сервера: каталог ниже зашит в файл и
+   служит запасным вариантом. Если бэкенд отвечает, он заменяет каталог своим
+   и принимает формы. Если молчит — страница просто остаётся прежней.          */
+
+const API = window.ILLUMINATOR_API ? window.ILLUMINATOR_API.replace(/\/$/, '') + '/api/v1' : '';
+
+async function apiSend(path, body) {
+  if (!API) throw new Error('Отправка пока не подключена — напишите нам на почту.');
+  const r = await fetch(API + path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(typeof data.detail === 'string' ? data.detail : 'Не удалось отправить, попробуйте позже.');
+  return data;
+}
+
+/* Переносит ответ API в те же поля, которыми страница пользовалась до бэкенда,
+   чтобы ни одна карточка не знала, откуда взялись данные. */
+function applyContent(d) {
+  if (Array.isArray(d.games) && d.games.length) {
+    GAMES = d.games.map(g => ({
+      id: g.slug, name: g.name, mech: g.mech, rtp: g.rtp, max: g.max_win, vol: g.volatility,
+      tags: g.tags || [], grid: g.grid, release: g.release, desc: g.description
+    }));
+    for (const g of d.games) {
+      COVERS[g.slug] = { l: g.cover_landscape, p: g.cover_portrait, v: g.video };
+    }
+  }
+  if (Array.isArray(d.mechanics) && d.mechanics.length) {
+    MECHS = d.mechanics.map(m => m.name);
+    MECH_SHORT = {};
+    for (const m of d.mechanics) if (m.short_name) MECH_SHORT[m.name] = m.short_name;
+    MECH_CARDS = d.mechanics.map(m => ({ num: m.num, name: m.name, kind: m.kind, desc: m.description }));
+  }
+  if (Array.isArray(d.careers) && d.careers.length) {
+    CAREER_CARDS = d.careers.map(c => ({
+      num: c.num, title: c.title, desc: c.description,
+      kind: CAREER_FX[c.fx_kind] ? c.fx_kind : 'chart'
+    }));
+  }
+}
 const pad2 = n => String(n).padStart(2, '0');
 const plural = (n, a, b, c) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? a : m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20) ? b : c; };
 
 class Component extends DCLogic {
   state = { W: window.innerWidth, H: window.innerHeight, stage: 'closed', spin: 0, scrape: 0, burst: 0, power: 0, denied: false,
     mode: 'players', menuOpen: false, scrolled: false, heroIdx: 0, filter: 'all', mech: 'all', query: '', openId: null, demoSent: false, mechIdx: 0, mechSnap: false, carIdx: 0, carSnap: false, rayTop: '160px',
-    now: Date.now(), rvTouched: false, rmEmail: '', rmSent: false, rmErr: false, cEmail: '', cSent: false, cErr: false };
+    now: Date.now(), rvTouched: false, rmEmail: '', rmSent: false, rmErr: false, cEmail: '', cSent: false, cErr: false, rmNote: '', cNote: '', demoNote: '', contentFrom: 'file', siteSettings: {} };
   bgRef = React.createRef();
   rvRef = React.createRef();
   ctRef = React.createRef();
@@ -883,7 +872,8 @@ class Component extends DCLogic {
     window.addEventListener('keydown', this._key);
     this._heroT = setInterval(() => { if (window.innerWidth < 760 && !this.state.openId && this.state.stage === 'done' && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) this.setState(st => ({ heroIdx: (st.heroIdx + 1) % 3 })); }, 4500);
     this.ringTimer('mech', MECHS.length, 4200);
-    this.ringTimer('car', CAREER_N, 4600);
+    this.ringTimer('car', CAREER_CARDS.length, 4600);
+    this.loadContent();
     this._clock = setInterval(() => this.setState({ now: Date.now() }), 1000);
     const mm = window.matchMedia;
     if (mm && mm('(hover: hover) and (pointer: fine)').matches && !mm('(prefers-reduced-motion: reduce)').matches) { this.initTrail(); this.initStar(); }
@@ -1033,6 +1023,20 @@ class Component extends DCLogic {
   }
 
   _igT = [];
+  /* Контент с сервера. Молчит при любой ошибке: сайт обязан открыться и без бэкенда. */
+  async loadContent() {
+    if (!API) return;
+    try {
+      const r = await fetch(API + '/content', { headers: { Accept: 'application/json' } });
+      if (!r.ok) return;
+      const data = await r.json();
+      applyContent(data);
+      this.setState({ contentFrom: 'api', siteSettings: data.settings || {} });
+    } catch {
+      /* сервер недоступен — остаётся каталог, зашитый в страницу */
+    }
+  }
+
   gateActive() { return this.preview() === 'live' && !this.state.denied && (this.state.stage === 'closed' || this.state.stage === 'open'); }
   step() {
     if (!this.gateActive()) return;
@@ -1124,6 +1128,19 @@ class Component extends DCLogic {
     if (!this._mechCache) this._mechCache = {};
     if (!this._mechCache[kind]) this._mechCache[kind] = this.buildMech(kind);
     return this._mechCache[kind];
+  }
+
+  /* Рисунок карточки направления. Тот же кэш: пересборка сбрасывала бы
+     анимации линий, а разметка рисунка от данных не зависит. */
+  careerFx(kind) {
+    if (!this._carFx) this._carFx = {};
+    if (!this._carFx[kind]) {
+      this._carFx[kind] = React.createElement('div', {
+        className: 'cfx', 'aria-hidden': 'true',
+        dangerouslySetInnerHTML: { __html: CAREER_FX[kind] || CAREER_FX.chart }
+      });
+    }
+    return this._carFx[kind];
   }
 
   buildMech(kind) {
@@ -1386,13 +1403,7 @@ class Component extends DCLogic {
     const nCount = m => { const n = GAMES.filter(g => g.mech === m).length; return n + ' ' + plural(n, 'игра', 'игры', 'игр'); };
     /* Карусель механик: список удвоен, чтобы с последней карточки лента уходила
        на клон первой и снапилась в начало без прыжка. */
-    const MECH_CARDS = [
-        { num: '01', name: 'Coin Collector', kind: 'coin', desc: 'Коллектор выходит на поле и забирает номинал всех монет разом. За один бонус может сработать дважды.' },
-        { num: '02', name: 'Hold & Win inside Free Spins', kind: 'hwfs', desc: 'Hold & Win запускается прямо внутри раунда фриспинов — бонус внутри бонуса, без возврата в базовую игру.' },
-        { num: '03', name: 'Persistent Jackpot Pots', kind: 'pots', desc: 'Три горшка копят прогресс между спинами, у каждого свой джекпот. Заполнить все три за один бонус — выпадет Grand.' },
-        { num: '04', name: 'Smash ’n’ Stash', kind: 'smash', desc: 'В краш-бонусе можно продолжать и увеличивать множитель или забрать накопленное до того, как оно сгорит.' },
-        { num: '05', name: 'The Shakedown', kind: 'shake', desc: 'Автомат встряхивается — и проигрышный спин превращается в выигрышный.' }
-    ];
+    /* MECH_CARDS лежит на уровне модуля: его подменяет ответ API. */
     const mechVis = s.W < 760 ? 1 : (s.W < 1120 ? 2 : 3);
     const mechCards = [...MECH_CARDS, ...MECH_CARDS].map((m, i) => ({
       ...m, anim: this.mechAnim(m.kind), count: nCount(m.name), go: () => goMech(m.name),
@@ -1425,7 +1436,18 @@ class Component extends DCLogic {
       carTx: `translateX(calc(${-s.carIdx} * (100% + 20px) / ${mechVis}))`,
       carTr: s.carSnap ? 'none' : 'transform .9s cubic-bezier(.65,0,.35,1)',
       carEnter: () => { this._carHold = true; }, carLeave: () => { this._carHold = false; },
-      carPrev: () => this.ringGo('car', CAREER_N, 4600, -1), carNext: () => this.ringGo('car', CAREER_N, 4600, 1),
+      /* Вторая карточка в ряду идёт акцентом — ритм ряда, а не свойство данных. */
+      careers: [...CAREER_CARDS, ...CAREER_CARDS].map((c, i) => {
+        const hot = i % CAREER_CARDS.length === 1;
+        return {
+          ...c, fx: this.careerFx(c.kind),
+          bg: hot ? ACC : '#130C19', line: hot ? ACC : '#2B1F35',
+          ink: hot ? '#0B0710' : '#FFFFFF', numInk: hot ? '#0B0710' : '#8E7A86',
+          dotBg: hot ? '#0B0710' : '#D8126E', dotInk: hot ? ACC : '#FFFFFF',
+          descInk: hot ? '#0B0710' : '#A8949F'
+        };
+      }),
+      carPrev: () => this.ringGo('car', CAREER_CARDS.length, 4600, -1), carNext: () => this.ringGo('car', CAREER_CARDS.length, 4600, 1),
       mechanics: mechCards, mechTx: `translateX(calc(${-s.mechIdx} * (100% + 20px) / ${mechVis}))`,
       mechTr: s.mechSnap ? 'none' : 'transform .9s cubic-bezier(.65,0,.35,1)',
       mechEnter: () => { this._mechHold = true; }, mechLeave: () => { this._mechHold = false; },
@@ -1436,7 +1458,12 @@ class Component extends DCLogic {
       resetCatalog: () => this.setState({ query: '', filter: 'all', mech: 'all' }),
       modalOn: !!s.openId, mg: { ...og, land: LAND(og.id), slotBig: 'cat4big-' + og.id, segs: segs(og.vol), hasVideo: vidOn, video: VIDEO(og.id) }, mvRef: this.mvRef,
       closeModal: () => this.setState({ openId: null }), stop: e => e.stopPropagation(),
-      requestDemo: () => this.setState({ demoSent: true }), demoLabel: s.demoSent ? 'Запрос отправлен ◆' : 'Запросить демо',
+      requestDemo: () => {
+        this.setState({ demoSent: true, demoNote: '' });
+        apiSend('/leads/demo', { email: 'noreply@illuminator.games', game: og.id, message: 'Запрос демо с карточки игры' })
+          .catch(err => this.setState({ demoSent: false, demoNote: err.message }));
+      },
+      demoLabel: s.demoSent ? 'Запрос отправлен ◆' : 'Запросить демо',
       teaser: { ...tg, src: LAND(tg.id), date: tg.release, segs: segs(tg.vol) },
       rvRef: this.rvRef,
       rvHint: s.rvTouched ? 'Фонарь у вас в руках' : (phone ? 'Проведите пальцем — посветите фонарём' : 'Наведите курсор — посветите фонарём'),
@@ -1454,12 +1481,25 @@ class Component extends DCLogic {
       rmEmail: s.rmEmail, onRmEmail: e => this.setState({ rmEmail: e.target.value, rmErr: false }),
       rmLine: s.rmErr ? ACC : '#33253F', rmBtnBg: s.rmSent ? '#FFFFFF' : ACC,
       rmBtn: s.rmSent ? 'Вы в списке ◆' : 'Сообщить о релизе',
-      onRmSub: () => emailOk(s.rmEmail) ? this.setState({ rmSent: true }) : this.setState({ rmErr: true }),
+      onRmSub: () => {
+        if (!emailOk(s.rmEmail)) return this.setState({ rmErr: true });
+        this.setState({ rmSent: true, rmErr: false, rmNote: '' });
+        apiSend('/leads/subscribe', { email: s.rmEmail, game: TEASER.id })
+          .catch(err => this.setState({ rmSent: false, rmNote: err.message }));
+      },
+      rmNote: s.rmNote || '',
       ctRef: this.ctRef, embersEl: this._embers, glowRef: this.glowRef, ctLogoRef: this.ctLogoRef, rayTop: s.rayTop,
       onCtMove: e => { const el = this.ctRef.current; if (!el) return; const r = el.getBoundingClientRect(); el.style.setProperty('--cx', (e.clientX - r.left) + 'px'); el.style.setProperty('--cy', (e.clientY - r.top) + 'px'); },
       cEmail: s.cEmail, onCEmail: e => this.setState({ cEmail: e.target.value, cErr: false }), cErr: s.cErr, cLine: s.cErr ? ACC : '#3A2B46',
       contactLabel: s.cSent ? 'Искра отправлена ◆' : 'Связаться',
-      onContact: () => emailOk(s.cEmail) ? this.setState({ cSent: true }) : this.setState({ cErr: true })
+      onContact: () => {
+        if (!emailOk(s.cEmail)) return this.setState({ cErr: true });
+        this.setState({ cSent: true, cErr: false, cNote: '' });
+        apiSend('/leads/contact', { email: s.cEmail })
+          .catch(err => this.setState({ cSent: false, cNote: err.message }));
+      },
+      cNote: s.cNote || '',
+      demoNote: s.demoNote || ''
     };
   }
 }

@@ -1,0 +1,142 @@
+"""Первичное наполнение базы тем, что сейчас зашито в index.html.
+
+Запускается один раз при пустой базе, поэтому после переезда на API сайт
+выглядит ровно так же, как сейчас, и правки начинаются с готового каталога.
+"""
+from sqlalchemy import func, select
+from sqlalchemy.orm import Session
+
+from .config import settings
+from .models import AdminUser, Base, CareerRole, Game, Mechanic, SiteSetting
+from .security import hash_password
+
+MECHANICS = [
+    ("coin-collector", "01", "Coin Collector", "", "coin",
+     "Коллектор выходит на поле и забирает номинал всех монет разом. За один бонус может сработать дважды."),
+    ("hw-in-free-spins", "02", "Hold & Win inside Free Spins", "H&W in Free Spins", "hwfs",
+     "Hold & Win запускается прямо внутри раунда фриспинов — бонус внутри бонуса, без возврата в базовую игру."),
+    ("jackpot-pots", "03", "Persistent Jackpot Pots", "Jackpot Pots", "pots",
+     "Три горшка копят прогресс между спинами, у каждого свой джекпот. Заполнить все три за один бонус — выпадет Grand."),
+    ("smash-n-stash", "04", "Smash ’n’ Stash", "", "smash",
+     "В краш-бонусе можно продолжать и увеличивать множитель или забрать накопленное до того, как оно сгорит."),
+    ("the-shakedown", "05", "The Shakedown", "", "shake",
+     "Автомат встряхивается — и проигрышный спин превращается в выигрышный."),
+]
+
+GAMES = [
+    ("volt", "Volt Coins", "coin-collector", "96.4%", "x5 000", 4, "5×3", "Октябрь 2026", ["new", "high"],
+     "Электрические монеты копятся на барабанах, а коллектор забирает их номинал разом — и может выйти дважды за бонус."),
+    ("joker", "Neon Joker Spins", "hw-in-free-spins", "96.1%", "x4 000", 3, "5×3", "Ноябрь 2026", ["new"],
+     "Неоновый джокер запускает Hold & Win прямо внутри фриспинов — бонус внутри бонуса, без возврата в базовую игру."),
+    ("savannah", "Savannah Kings", "jackpot-pots", "96.2%", "x10 000", 5, "6×4", "Декабрь 2026", ["new", "high"],
+     "Три сосуда у водопоя копят прогресс от спина к спину. Собрать все три за бонус — забрать Grand."),
+    ("olympus", "Olympus Thunder", "the-shakedown", "96.3%", "x15 000", 5, "6×5", "Январь 2027", ["high"],
+     "Зевс бьёт по автомату, поле встряхивается — и проигрышный спин оборачивается выигрышным."),
+    ("sugar", "Sugar Blast", "smash-n-stash", "96.5%", "x5 000", 3, "7×7", "Февраль 2027", [],
+     "Конфеты взрываются кластерами: разгоняйте множитель дальше или забирайте сладкое, пока оно не сгорело."),
+    ("koi", "Golden Koi Fortune", "hw-in-free-spins", "96.6%", "x3 000", 2, "5×3", "Март 2027", [],
+     "Карпы остаются на поле, и Hold & Win разворачивается, не прерывая фриспины."),
+    ("boom", "Boom Shaft", "smash-n-stash", "96.2%", "x12 000", 5, "6×5", "Q2 2027", ["soon", "high"],
+     "Шахта и динамит: взрывайте дальше ради множителя или поднимайтесь с накопленным, пока забой не обвалился."),
+    ("rocket", "Rocket Rush 243", "the-shakedown", "96.3%", "x6 000", 4, "5×3 · 243 линии", "Q2 2027",
+     ["soon", "high"],
+     "243 способа выигрыша, а если спин пустой — старт ракеты встряхивает барабаны и переворачивает результат."),
+    ("pots", "Pots of Gold", "jackpot-pots", "96.5%", "x2 500", 2, "5×3", "Q3 2027", ["soon"],
+     "Радуга ведёт к трём горшкам: у каждого свой джекпот, а все три разом дают Grand."),
+    ("samba", "Samba Goal", "coin-collector", "96.4%", "x4 000", 3, "5×4", "Q3 2027", ["soon"],
+     "Футбольный карнавал: мяч собирает монеты по полю, а коллектор забивает их номинал одним ударом."),
+]
+
+CAREERS = [
+    ("01", "Гейм-дизайн и математика", "Механики, баланс, RTP и волатильность.", "chart"),
+    ("02", "Арт и анимация", "2D/3D-арт, анимация и VFX для наших слотов.", "mesh"),
+    ("03", "Разработка и QA", "HTML5-клиент, бэкенд и тестирование.", "code"),
+    ("04", "Продюсирование", "Роадмап, релизы и работа с партнёрами.", "road"),
+    ("05", "Саунд-дизайн", "Музыка, звук и озвучка наших миров.", "eq"),
+]
+
+SETTINGS = {
+    "teaser_game": "boom",
+    "teaser_target": "2027-04-15T12:00:00+03:00",
+    "email_partners": "partners@illuminator.games",
+    "email_jobs": "jobs@illuminator.games",
+    "telegram": "https://t.me/illuminator_games",
+    # Адрес самого сайта: по нему админка показывает превью картинок из репозитория.
+    "site_url": "https://arturoplatazakazov-arch.github.io/illuminator-v3",
+}
+
+
+def seed(db: Session) -> dict:
+    """Возвращает отчёт о том, что было создано. Повторный запуск ничего не ломает."""
+    report = {"admin": False, "mechanics": 0, "games": 0, "careers": 0, "settings": 0}
+
+    if not db.scalar(select(func.count()).select_from(AdminUser)):
+        db.add(
+            AdminUser(
+                email=settings.admin_email.lower(),
+                name="Администратор",
+                password_hash=hash_password(settings.admin_password),
+            )
+        )
+        report["admin"] = True
+
+    by_slug: dict[str, Mechanic] = {
+        m.slug: m for m in db.scalars(select(Mechanic)).all()
+    }
+    for pos, (slug, num, name, short, kind, desc) in enumerate(MECHANICS):
+        if slug in by_slug:
+            continue
+        m = Mechanic(slug=slug, num=num, name=name, short_name=short, kind=kind,
+                     description=desc, position=pos)
+        db.add(m)
+        db.flush()
+        by_slug[slug] = m
+        report["mechanics"] += 1
+
+    known_games = {g.slug for g in db.scalars(select(Game)).all()}
+    for pos, (slug, name, mech_slug, rtp, mx, vol, grid, release, tags, desc) in enumerate(GAMES):
+        if slug in known_games:
+            continue
+        mech = by_slug.get(mech_slug)
+        db.add(
+            Game(
+                slug=slug,
+                name=name,
+                mechanic_id=mech.id if mech else None,
+                rtp=rtp,
+                max_win=mx,
+                volatility=vol,
+                grid=grid,
+                release=release,
+                tags=tags,
+                description=desc,
+                cover_landscape=f"assets/games/{slug}-l.jpg",
+                cover_portrait=f"assets/games/{slug}-p.jpg",
+                position=pos,
+            )
+        )
+        report["games"] += 1
+
+    # Рисунки карточек переименованы под то, что они рисуют; старые базы правим на месте.
+    legacy_fx = {"bars": "chart", "grid": "mesh", "prod": "road", "sound": "eq"}
+    for role in db.scalars(select(CareerRole)).all():
+        if role.fx_kind in legacy_fx:
+            role.fx_kind = legacy_fx[role.fx_kind]
+            report["careers_fx"] = report.get("careers_fx", 0) + 1
+
+    if not db.scalar(select(func.count()).select_from(CareerRole)):
+        for pos, (num, title, desc, fx) in enumerate(CAREERS):
+            db.add(CareerRole(num=num, title=title, description=desc, fx_kind=fx, position=pos))
+            report["careers"] += 1
+
+    for key, value in SETTINGS.items():
+        if db.get(SiteSetting, key) is None:
+            db.add(SiteSetting(key=key, value=value))
+            report["settings"] += 1
+
+    db.commit()
+    return report
+
+
+def init_db(engine) -> None:
+    Base.metadata.create_all(engine)

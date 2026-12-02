@@ -5,6 +5,7 @@
 <title>Кабинет оператора — Illuminator</title>
 <link rel="icon" type="image/svg+xml" href="assets/brand4/icon_app.svg">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>window.ILLUMINATOR_API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://127.0.0.1:8077' : '';</script>
 <script src="./support.js"></script>
 <script>
 (function(){if(!window.matchMedia||!matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -326,7 +327,7 @@ document.addEventListener('DOMContentLoaded',function(){fix(document);});})();
             <sc-if value="{{ formError }}" hint-placeholder-val="{{ false }}">
               <div role="alert" style="font-size:13px;color:#FFD8C6;">{{ formErrorText }}</div>
             </sc-if>
-            <button onClick="{{ sendMail }}" style="align-self:flex-start;font-family:'Geologica';font-style:normal;font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:16px 32px;border:none;cursor:pointer;background:#D8126E;color:#FFFFFF;border-radius:999px;" style-hover="background:#FFFFFF;" style-active="transform:scale(.97);">Открыть в почте</button>
+            <button onClick="{{ sendMail }}" style="align-self:flex-start;font-family:'Geologica';font-style:normal;font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:16px 32px;border:none;cursor:pointer;background:#D8126E;color:#FFFFFF;border-radius:999px;" style-hover="background:#FFFFFF;" style-active="transform:scale(.97);">{{ sendLabel }}</button>
           </div>
         </div>
       </section>
@@ -367,7 +368,7 @@ document.addEventListener('DOMContentLoaded',function(){fix(document);});})();
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 const ACC = '#F21C7C';
-const GAMES = [
+let GAMES = [
   { id: 'volt', name: 'Volt Coins', mech: 'Coin Collector', rtp: '96.4%', vol: 'высокая', grid: '5×3', max: 'x5 000' },
   { id: 'joker', name: 'Neon Joker Spins', mech: 'Hold & Win inside Free Spins', rtp: '96.1%', vol: 'средняя', grid: '5×3', max: 'x4 000' },
   { id: 'savannah', name: 'Savannah Kings', mech: 'Persistent Jackpot Pots', rtp: '96.2%', vol: 'высокая', grid: '6×4', max: 'x10 000' },
@@ -386,6 +387,11 @@ const PALETTE = [
   { name: 'Коралл', hex: '#F7603E' }, { name: 'Янтарь', hex: '#FBC662' }, { name: 'Крем', hex: '#FBEAA4' }, { name: 'Буквы', hex: '#F8CF88' }
 ];
 const MAIL = { ops: 'partners@illuminator.games', players: 'help@illuminator.games', press: 'press@illuminator.games' };
+const API = window.ILLUMINATOR_API ? window.ILLUMINATOR_API.replace(/\/$/, '') + '/api/v1' : '';
+const VOL_RU = { 1: 'низкая', 2: 'низкая', 3: 'средняя', 4: 'высокая', 5: 'высокая' };
+/* Обложки из админки лежат на домене бэкенда, пути из репозитория — рядом с сайтом. */
+const mediaUrl = u => (u && u.charAt(0) === '/' ? (window.ILLUMINATOR_API || '').replace(/\/$/, '') + u : u);
+const COVERS = {};
 const NAV = [['connect', 'Подключение'], ['promo', 'Промо-инструменты'], ['wheel', 'Конструктор колеса'], ['assets', 'Библиотека ассетов'], ['spec', 'Спецификация'], ['contacts', 'Контакты']];
 
 class Component extends DCLogic {
@@ -401,11 +407,29 @@ class Component extends DCLogic {
     window.addEventListener('resize', this._rs);
     requestAnimationFrame(this._rs);
     this._lt = setTimeout(() => this.setState({ loading: false }), 900);
+    this.loadContent();
     this._io = new IntersectionObserver(es => {
       es.forEach(e => { if (e.isIntersecting) this.setState({ active: e.target.dataset.sec }); });
     }, { rootMargin: '-40% 0px -55% 0px' });
     setTimeout(() => document.querySelectorAll('[data-sec]').forEach(el => this._io.observe(el)), 200);
   }
+  /* Каталог кабинета — тот же, что на главной: берём его из API, если он есть. */
+  async loadContent() {
+    if (!API) return;
+    try {
+      const r = await fetch(API + '/content', { headers: { Accept: 'application/json' } });
+      if (!r.ok) return;
+      const d = await r.json();
+      if (!Array.isArray(d.games) || !d.games.length) return;
+      GAMES = d.games.map(g => ({
+        id: g.slug, name: g.name, mech: g.mech, rtp: g.rtp, vol: VOL_RU[g.volatility] || 'средняя',
+        grid: g.grid, max: g.max_win, soon: (g.tags || []).includes('soon')
+      }));
+      for (const g of d.games) COVERS[g.slug] = g.cover_landscape;
+      this.setState({ now: Date.now() });
+    } catch { /* сервер молчит — остаётся каталог, зашитый в страницу */ }
+  }
+
   componentWillUnmount() {
     window.removeEventListener('resize', this._rs);
     this._io && this._io.disconnect();
@@ -489,11 +513,11 @@ class Component extends DCLogic {
     const res = s.result != null ? s.sectors[s.result] : null;
 
     const gameRows = GAMES.map(g => ({
-      name: g.name, slot: 'cab-icon-' + g.id, src: `assets/games/${g.id}-l.jpg`,
+      name: g.name, slot: 'cab-icon-' + g.id, src: mediaUrl(COVERS[g.id]) || `assets/games/${g.id}-l.jpg`,
       specs: `${g.mech} · RTP ${g.rtp} · ${g.vol} волатильность · ${g.grid}${g.soon ? ' · скоро' : ''}`,
       btns: [
         this.btn(g.id + '-icon', 'Иконка', null, { disabled: g.soon }),
-        this.btn(g.id + '-art', 'Ключевой арт', () => this.saveUrl(`${g.id}-key-art.jpg`, `assets/games/${g.id}-l.jpg`)),
+        this.btn(g.id + '-art', 'Ключевой арт', () => this.saveUrl(`${g.id}-key-art.jpg`, mediaUrl(COVERS[g.id]) || `assets/games/${g.id}-l.jpg`)),
         this.btn(g.id + '-spec', 'Спецификация', () => this.save(`${g.id}-spec.json`, JSON.stringify(g, null, 2), 'application/json'))
       ]
     }));
@@ -561,10 +585,25 @@ class Component extends DCLogic {
       onFName: e => this.setState({ fName: e.target.value }), onFEmail: e => this.setState({ fEmail: e.target.value }), onFMsg: e => this.setState({ fMsg: e.target.value }),
       nameLine: s.tried && !s.fName.trim() ? bad : ok, emailLine: s.tried && !emailOk ? bad : ok, msgLine: s.tried && !s.fMsg.trim() ? bad : ok,
       formError: errs.length > 0, formErrorText: 'Заполните: ' + errs.join(', ') + '.',
-      sendMail: () => {
+      sendLabel: API ? 'Отправить сообщение' : 'Открыть в почте',
+      sendMail: async () => {
         const okk = s.fName.trim() && emailOk && s.fMsg.trim();
         if (!okk) return this.setState({ tried: true });
         const body = `${s.fMsg}\n\n— ${s.fName}, ${s.fEmail}`;
+        /* Если бэкенд на связи, сообщение падает прямо в админку; если нет —
+           остаётся старый путь через почтовый клиент оператора. */
+        if (API) {
+          try {
+            await fetch(API + '/leads/operator', {
+              method: 'POST', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ name: s.fName.trim(), email: s.fEmail.trim(),
+                                     message: s.fMsg.trim(), topic: s.to })
+            }).then(r => { if (!r.ok) throw new Error('нет'); });
+            this.setState({ fName: '', fEmail: '', fMsg: '', tried: false });
+            this.showToast('Сообщение ушло в студию — ответим на вашу почту.');
+            return;
+          } catch { /* не прошло — уходим в почтовый клиент */ }
+        }
         window.location.href = `mailto:${MAIL[s.to]}?subject=${encodeURIComponent('Сообщение с сайта Illuminator')}&body=${encodeURIComponent(body)}`;
         this.showToast('Открываем почтовое приложение…');
       },

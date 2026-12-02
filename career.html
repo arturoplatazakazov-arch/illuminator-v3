@@ -5,6 +5,7 @@
 <title>Карьера — Illuminator</title>
 <link rel="icon" type="image/svg+xml" href="assets/brand4/icon_app.svg">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>window.ILLUMINATOR_API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://127.0.0.1:8077' : '';</script>
 <script src="./support.js"></script>
 <script>
 (function(){if(!window.matchMedia||!matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -178,7 +179,7 @@ document.addEventListener('DOMContentLoaded',function(){fix(document);});})();
               <sc-if value="{{ formErr }}" hint-placeholder-val="{{ false }}">
                 <div role="alert" style="padding:12px 16px;border:1px solid #F21C7C;background:rgba(242,28,124,.08);color:#FFD8C6;font-size:13px;">{{ formErrText }}</div>
               </sc-if>
-              <button onClick="{{ submit }}" style="align-self:flex-start;font-family:'Geologica';font-style:normal;font-size:16px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:18px 40px;border:none;cursor:pointer;background:#D8126E;color:#FFFFFF;border-radius:999px;" style-hover="background:#FFFFFF;" style-active="transform:scale(.97);">Отправить отклик</button>
+              <button onClick="{{ submit }}" style="align-self:flex-start;font-family:'Geologica';font-style:normal;font-size:16px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:18px 40px;border:none;cursor:pointer;background:#D8126E;color:#FFFFFF;border-radius:999px;" style-hover="background:#FFFFFF;" style-active="transform:scale(.97);">{{ submitLabel }}</button>
             </div>
           </div>
         </div>
@@ -203,15 +204,41 @@ const LEVELS = ['Junior', 'Middle', 'Senior', 'Lead'];
 const EXPS = ['Нет', '<1', '1–3', '3–5', '5+'];
 const FORMATS = ['Офис', 'Гибрид', 'Удалённо'];
 const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+const API = window.ILLUMINATOR_API ? window.ILLUMINATOR_API.replace(/\/$/, '') + '/api/v1' : '';
 
 class Component extends DCLogic {
-  state = { W: window.innerWidth, name: '', email: '', contact: '', city: '', role: '', level: '', exp: '', formats: [], salary: '', link: '', file: null, about: '', consent: false, tried: false, sent: false, drag: false };
+  state = { W: window.innerWidth, name: '', email: '', contact: '', city: '', role: '', level: '', exp: '', formats: [], salary: '', link: '', file: null, about: '', consent: false, tried: false, sent: false, drag: false, sending: false, netErr: '' };
   componentDidMount() { this._rs = () => this.setState({ W: window.innerWidth }); window.addEventListener('resize', this._rs); requestAnimationFrame(this._rs); }
   componentWillUnmount() { window.removeEventListener('resize', this._rs); }
   setFile(f) {
     if (!f) return;
     if (f.size > 10 * 1024 * 1024) { this.setState({ fileErr: 'Файл больше 10 МБ' }); return; }
+    /* Сам File держим рядом со state: его отправляем, а в state — только подпись. */
+    this._resume = f;
     this.setState({ file: { name: f.name, size: (f.size / 1024 / 1024).toFixed(1) + ' МБ' }, fileErr: '' });
+  }
+
+  /* Анкета уходит как multipart — вместе с полями едет резюме. */
+  async send() {
+    const s = this.state;
+    if (!API) throw new Error('Отправка пока не подключена — напишите нам на jobs@illuminator.games.');
+    const fd = new FormData();
+    fd.append('name', s.name.trim());
+    fd.append('email', s.email.trim());
+    fd.append('contact', s.contact.trim());
+    fd.append('city', s.city.trim());
+    fd.append('role', s.role);
+    fd.append('level', s.level);
+    fd.append('experience', s.exp);
+    fd.append('formats', s.formats.join(','));
+    fd.append('link', s.link.trim());
+    fd.append('salary', s.salary.trim());
+    fd.append('message', s.about.trim());
+    if (this._resume) fd.append('resume', this._resume);
+    const r = await fetch(API + '/leads/job', { method: 'POST', body: fd });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(typeof data.detail === 'string' ? data.detail : 'Не удалось отправить, попробуйте позже.');
+    return data;
   }
   renderVals() {
     const s = this.state, W = s.W || 1280, wide = W >= 1000, t = s.tried;
@@ -240,7 +267,7 @@ class Component extends DCLogic {
         { n: '4', t: 'Оффер', d: 'Финальная встреча и предложение.' }
       ],
       sent: s.sent, formOn: !s.sent, firstName: s.name.trim().split(' ')[0] || '', email: s.email,
-      reset: () => this.setState({ sent: false, tried: false, name: '', email: '', contact: '', city: '', role: '', level: '', exp: '', formats: [], salary: '', link: '', file: null, about: '', consent: false }),
+      reset: () => this.setState({ sent: false, tried: false, name: '', email: '', contact: '', city: '', role: '', level: '', exp: '', formats: [], salary: '', link: '', file: null, about: '', consent: false, netErr: '' }),
       progress,
       contactFields: [
         field('name', 'Имя и фамилия', 'text', 'Анна Смирнова', 'name', true, 'Укажите имя'),
@@ -270,8 +297,22 @@ class Component extends DCLogic {
       about: s.about, onAbout: set('about'), aboutCount: s.about.length, aboutInk: s.about.length > 900 ? ACC : '#9A8692',
       toggleConsent: () => this.setState(st => ({ consent: !st.consent })),
       consentBg: s.consent ? ACC : 'transparent', consentLine: s.consent ? ACC : (t && !s.consent ? ACC : '#8C7884'), consentTick: s.consent ? '✓' : '',
-      formErr: t && errs.length > 0, formErrText: 'Осталось заполнить: ' + errs.join(', ') + '.',
-      submit: () => { if (errs.length) return this.setState({ tried: true }); this.setState({ sent: true }); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+      formErr: (t && errs.length > 0) || !!s.netErr,
+      formErrText: s.netErr || ('Осталось заполнить: ' + errs.join(', ') + '.'),
+      submitLabel: s.sending ? 'Отправляем…' : 'Отправить отклик',
+      submit: async () => {
+        if (errs.length) return this.setState({ tried: true, netErr: '' });
+        if (s.sending) return;
+        this.setState({ sending: true, netErr: '' });
+        try {
+          await this.send();
+          this._resume = null;
+          this.setState({ sent: true, sending: false });
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (e) {
+          this.setState({ sending: false, netErr: e.message });
+        }
+      }
     };
   }
 }
