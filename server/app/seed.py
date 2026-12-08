@@ -38,7 +38,7 @@ GAMES = [
      "Карпы остаются на поле, и Hold & Win разворачивается, не прерывая фриспины."),
     ("boom", "Boom Shaft", "smash-n-stash", "96.2%", "x12 000", 5, "6×5", "Q2 2027", ["soon", "high"],
      "Шахта и динамит: взрывайте дальше ради множителя или поднимайтесь с накопленным, пока забой не обвалился."),
-    ("rocket", "Rocket Rush 243", "the-shakedown", "96.3%", "x6 000", 4, "5×3 · 243 линии", "Q2 2027",
+    ("rocket", "Rocket Rush 243", "the-shakedown", "96.3%", "x6 000", 4, "5×3", "Q2 2027",
      ["soon", "high"],
      "243 способа выигрыша, а если спин пустой — старт ракеты встряхивает барабаны и переворачивает результат."),
     ("pots", "Pots of Gold", "jackpot-pots", "96.5%", "x2 500", 2, "5×3", "Q3 2027", ["soon"],
@@ -54,6 +54,19 @@ DEMOS = {
     "joker": "https://arturoplatazakazov-arch.github.io/demo-slot/neon-joker-spins-r1.html",
     "savannah": "https://arturoplatazakazov-arch.github.io/demo-slot/savannah-r2.html",
     "olympus": "https://arturoplatazakazov-arch.github.io/demo-slot/olympus-thunder-v2.html",
+}
+
+LINES = {
+    "volt": "25 линий",
+    "joker": "20 линий",
+    "savannah": "4 096 способов",
+    "olympus": "Кластеры",
+    "sugar": "Кластеры",
+    "koi": "10 линий",
+    "boom": "Кластеры",
+    "rocket": "243 способа",
+    "pots": "20 линий",
+    "samba": "40 линий",
 }
 
 CAREERS = [
@@ -131,6 +144,7 @@ def seed(db: Session) -> dict:
                 max_win=mx,
                 volatility=vol,
                 grid=grid,
+                lines=LINES.get(slug, ""),
                 release=release,
                 tags=tags,
                 description=desc,
@@ -142,12 +156,15 @@ def seed(db: Session) -> dict:
         )
         report["games"] += 1
 
-    # Демо появились позже самих карточек: дописываем ссылку там, где пусто.
-    # Заданную руками в админке не трогаем.
+    # Демо и линии появились позже самих карточек: дописываем там, где пусто.
+    # Заданное руками в админке не трогаем.
     for game in db.scalars(select(Game)).all():
         if not game.play_url and DEMOS.get(game.slug):
             game.play_url = DEMOS[game.slug]
             report["play_urls"] = report.get("play_urls", 0) + 1
+        if not game.lines and LINES.get(game.slug):
+            game.lines = LINES[game.slug]
+            report["lines"] = report.get("lines", 0) + 1
 
     # Рисунки карточек переименованы под то, что они рисуют; старые базы правим на месте.
     legacy_fx = {"bars": "chart", "grid": "mesh", "prod": "road", "sound": "eq"}
@@ -170,5 +187,15 @@ def seed(db: Session) -> dict:
     return report
 
 
+# Колонки, добавленные после первого запуска: create_all их в существующую
+# таблицу не допишет, а Alembic на один файл базы разводить незачем.
+LATE_COLUMNS = [("games", "lines", "VARCHAR(48) DEFAULT ''")]
+
+
 def init_db(engine) -> None:
     Base.metadata.create_all(engine)
+    with engine.begin() as conn:
+        for table, column, decl in LATE_COLUMNS:
+            have = {row[1] for row in conn.exec_driver_sql(f"PRAGMA table_info({table})")}
+            if column not in have:
+                conn.exec_driver_sql(f"ALTER TABLE {table} ADD COLUMN {column} {decl}")

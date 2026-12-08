@@ -63,6 +63,8 @@ class Game(TimestampMixin, Base):
     max_win: Mapped[str] = mapped_column(String(32), default="")
     volatility: Mapped[int] = mapped_column(Integer, default=3)
     grid: Mapped[str] = mapped_column(String(48), default="")
+    lines: Mapped[str] = mapped_column(String(48), default="")
+    """lines — чем платит игра: «25 линий», «243 способа», «Кластеры». Строкой, потому что это не всегда число."""
     release: Mapped[str] = mapped_column(String(48), default="")
     description: Mapped[str] = mapped_column(Text, default="")
     tags: Mapped[list] = mapped_column(JSON, default=list)

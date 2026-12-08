@@ -33,6 +33,7 @@ class GameOut(ORM):
     max_win: str
     volatility: int
     grid: str
+    lines: str = ""
     release: str
     description: str
     tags: list[str]
@@ -183,6 +184,7 @@ class GameIn(BaseModel):
     max_win: str = ""
     volatility: int = 3
     grid: str = ""
+    lines: str = ""
     release: str = ""
     description: str = ""
     tags: list[str] = Field(default_factory=list)

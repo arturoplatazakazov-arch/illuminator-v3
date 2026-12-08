@@ -23,6 +23,7 @@ def game_out(g: Game) -> GameOut:
         max_win=g.max_win,
         volatility=g.volatility,
         grid=g.grid,
+        lines=g.lines,
         release=g.release,
         description=g.description,
         tags=list(g.tags or []),

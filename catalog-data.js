@@ -79,7 +79,7 @@
         w.ILLU.games = d.games.map(function (g) {
           return {
             id: g.slug, name: g.name, mech: g.mech, rtp: g.rtp, max: g.max_win, vol: g.volatility,
-            tags: g.tags || [], grid: g.grid, lines: '', release: g.release, desc: g.description,
+            tags: g.tags || [], grid: g.grid, lines: g.lines || '', release: g.release, desc: g.description,
             play: g.play_url || '', coverL: g.cover_landscape, coverP: g.cover_portrait, video: g.video
           };
         });

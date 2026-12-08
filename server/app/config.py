@@ -13,7 +13,7 @@ class Settings(BaseSettings):
     admin_password: str = "admin"
 
     data_dir: Path = Path("./data")
-    allowed_origins: str = "http://localhost:4460,http://127.0.0.1:4460"
+    allowed_origins: str = "http://localhost:4467,http://127.0.0.1:4467"
 
     leads_per_hour: int = 20
     token_ttl_hours: int = 72
