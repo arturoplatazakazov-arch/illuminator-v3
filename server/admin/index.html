@@ -18,6 +18,7 @@
   body{margin:0;background:var(--bg);color:var(--ink);font-family:'Geologica',system-ui,sans-serif;font-size:14px}
   a{color:var(--acc)}
   button{font-family:inherit}
+  .slide-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line2)}
   .media-pv{margin-top:10px}
   .media-pv img,.media-pv video{max-width:280px;max-height:160px;display:block;border:1px solid var(--line2);border-radius:10px;background:#0B0710}
   label.btn{display:inline-flex;align-items:center}
@@ -96,7 +97,7 @@ let token = localStorage.getItem(TK) || '';
 let page = location.hash.slice(1) || 'dash';
 
 const PAGES = [
-  ['dash', 'Сводка'], ['leads', 'Заявки'], ['games', 'Игры'], ['mechanics', 'Механики'],
+  ['dash', 'Сводка'], ['leads', 'Заявки'], ['hero', 'Первый экран'], ['games', 'Игры'], ['mechanics', 'Механики'],
   ['careers', 'Вакансии'], ['files', 'Файлы'], ['partners', 'Партнёры'], ['settings', 'Настройки'],
 ];
 const KINDS = { demo: 'Демо', subscribe: 'Подписка', contact: 'Контакты', job: 'Вакансия', operator: 'Оператор' };
@@ -172,7 +173,7 @@ window.addEventListener('hashchange', () => { page = location.hash.slice(1) || '
 async function render() {
   const v = el('view');
   v.innerHTML = '<p class="muted">Загружаю…</p>';
-  try { await ({ dash, leads, games, mechanics, careers, files, partners, settings }[page] || dash)(v); }
+  try { await ({ dash, leads, hero, games, mechanics, careers, files, partners, settings }[page] || dash)(v); }
   catch (e) { v.innerHTML = `<p style="color:#FF6B6B">${esc(e.message)}</p>`; }
 }
 
@@ -380,6 +381,85 @@ function editor(name, title, fields, rows, extraRender) {
     <div class="card" style="padding:0;overflow:auto">${extraRender(rows, name)}</div>`;
 }
 
+/* --- первый экран: тексты, бегущая строка и состав слайдера --- */
+
+const HERO_FIELDS = [
+  ['hero_title', 'Заголовок, первая строка', 'text'],
+  ['hero_title_accent', 'Заголовок, вторая строка — она в градиенте', 'text'],
+  ['hero_lead', 'Текст под заголовком', 'area'],
+  ['hero_eyebrow_players', 'Надпись сверху, режим «Игрокам»', 'text'],
+  ['hero_eyebrow_ops', 'Надпись сверху, режим «Операторам»', 'text'],
+  ['hero_cta_players', 'Кнопка для игроков — текст', 'text'],
+  ['hero_cta_players_href', 'Кнопка для игроков — куда ведёт', 'text'],
+  ['hero_cta_ops', 'Кнопка для операторов — текст', 'text'],
+  ['hero_cta_ops_href', 'Кнопка для операторов — куда ведёт', 'text'],
+  ['hero_marquee', 'Бегущая строка — через запятую', 'area'],
+];
+
+let HERO_SLIDES = [];
+let HERO_GAMES = [];
+
+async function hero(v) {
+  const [cfg, games] = await Promise.all([api('/admin/settings'), api('/admin/games')]);
+  HERO_GAMES = games;
+  HERO_SLIDES = (cfg.hero_games || '').split(',').map(x => x.trim())
+    .filter(slug => games.some(g => g.slug === slug));
+  v.innerHTML = `<h1>Первый экран</h1>
+    <p class="muted">То, что видно сразу после заставки: заголовок, текст, кнопки и слайдер игр.</p>
+    <div class="card" style="max-width:720px;margin-top:16px">
+      <h2 style="margin-top:0">Слайды</h2>
+      <p class="muted">Отметьте игры, которые показываем в слайдере, и расставьте порядок.
+         Если не отмечено ничего, сайт покажет первые три игры каталога.</p>
+      <div id="hero-slides"></div>
+      <h2>Тексты</h2>
+      <div class="row row-2">${HERO_FIELDS.map(([k, label, kind]) => kind === 'area'
+        ? `<div class="field" style="grid-column:1/-1"><label>${label}</label><textarea id="h-${k}" rows="3">${esc(cfg[k] || '')}</textarea></div>`
+        : `<div class="field"><label>${label}</label><input id="h-${k}" value="${esc(cfg[k] || '')}"></div>`).join('')}</div>
+      <div class="bar" style="margin-top:14px"><button class="btn btn-main" onclick="saveHero()">Сохранить</button></div>
+    </div>`;
+  drawSlides();
+}
+
+function drawSlides() {
+  const chosen = HERO_SLIDES.map((slug, i) => {
+    const g = HERO_GAMES.find(x => x.slug === slug) || { name: slug };
+    return `<div class="slide-row">
+      <span class="muted" style="width:22px">${i + 1}</span>
+      <b style="flex:1">${esc(g.name)}</b>
+      <button class="btn btn-sm" onclick="heroMove(${i},-1)" ${i ? '' : 'disabled'}>↑</button>
+      <button class="btn btn-sm" onclick="heroMove(${i},1)" ${i === HERO_SLIDES.length - 1 ? 'disabled' : ''}>↓</button>
+      <button class="btn btn-sm btn-danger" onclick="heroToggle('${g.slug}')">Убрать</button></div>`;
+  }).join('') || '<p class="muted">Слайды не выбраны — сайт покажет первые три игры каталога.</p>';
+
+  const rest = HERO_GAMES.filter(g => !HERO_SLIDES.includes(g.slug)).map(g =>
+    `<button class="btn btn-sm" onclick="heroToggle('${g.slug}')">+ ${esc(g.name)}</button>`).join(' ');
+
+  el('hero-slides').innerHTML = chosen +
+    `<div class="bar" style="margin-top:12px;flex-wrap:wrap">${rest || '<span class="muted">Все игры уже в слайдере.</span>'}</div>`;
+}
+
+function heroToggle(slug) {
+  HERO_SLIDES = HERO_SLIDES.includes(slug) ? HERO_SLIDES.filter(x => x !== slug) : [...HERO_SLIDES, slug];
+  drawSlides();
+}
+
+function heroMove(i, d) {
+  const j = i + d;
+  if (j < 0 || j >= HERO_SLIDES.length) return;
+  [HERO_SLIDES[i], HERO_SLIDES[j]] = [HERO_SLIDES[j], HERO_SLIDES[i]];
+  drawSlides();
+}
+
+async function saveHero() {
+  try {
+    for (const [k] of HERO_FIELDS) {
+      await api('/admin/settings', { method: 'PUT', body: { key: k, value: el('h-' + k).value } });
+    }
+    await api('/admin/settings', { method: 'PUT', body: { key: 'hero_games', value: HERO_SLIDES.join(', ') } });
+    toast('Первый экран сохранён — на сайте обновится в течение минуты');
+  } catch (e) { toast(e.message, true); }
+}
+
 async function games(v) {
   const [rows, mechs] = await Promise.all([api('/admin/games'), api('/admin/mechanics'), loadMedia()]);
   const fields = [
@@ -530,8 +610,9 @@ async function settings(v) {
     site_url: 'Адрес сайта — для превью картинок из репозитория',
     telegram: 'Ссылка на телеграм',
   };
-  const keys = [...new Set([...Object.keys(known), ...Object.keys(s)])];
-  v.innerHTML = `<h1>Настройки</h1><p class="muted">Мелочи, которые сайт читает на лету.</p>
+  /* Поля первого экрана живут в своём разделе, здесь их показывать незачем. */
+  const keys = [...new Set([...Object.keys(known), ...Object.keys(s)])].filter(k => !k.startsWith('hero_'));
+  v.innerHTML = `<h1>Настройки</h1><p class="muted">Мелочи, которые сайт читает на лету. Тексты и слайды первого экрана — в разделе «Первый экран».</p>
     <div class="card" style="max-width:620px;margin-top:16px">
     ${keys.map(k => `<div class="field"><label>${esc(known[k] || k)} — <code>${esc(k)}</code></label>
       <input id="s-${k}" value="${esc(s[k] || '')}"></div>`).join('')}

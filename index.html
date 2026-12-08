@@ -330,16 +330,16 @@ document.addEventListener('DOMContentLoaded',function(){fix(document);});})();
     <div style="position:absolute;left:50%;top:58%;width:900px;height:900px;margin:-450px 0 0 -450px;background:repeating-conic-gradient(from 0deg,transparent 0deg 10deg,rgba(242,28,124,.16) 10deg 10.5deg);-webkit-mask:radial-gradient(circle,#000 0%,transparent 55%);mask:radial-gradient(circle,#000 0%,transparent 55%);pointer-events:none;"></div>
     <div style="position:relative;z-index:2;flex:1;display:flex;flex-direction:column;padding:28px 18px 24px;">
       <div style="display:flex;align-items:center;gap:10px;font-family:'Geologica';font-size:11px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#CDBBC2;"><span style="width:7px;height:7px;background:#F21C7C;transform:rotate(45deg);box-shadow:0 0 10px #F21C7C;"></span>{{ heroEyebrow }}</div>
-      <h1 style="font-family:'Geologica';font-style:normal;font-weight:300;text-transform:none;letter-spacing:-.015em;font-size:clamp(42px,13.5vw,72px);line-height:1;letter-spacing:-.02em;margin:16px 0 0;color:#FFFFFF;">Одна искра.<br><span style="background:linear-gradient(90deg,#E81EE0,#F21C7C 35%,#F7603E 65%,#FBC662);-webkit-background-clip:text;background-clip:text;color:transparent;">Много миров.</span></h1>
+      <h1 style="font-family:'Geologica';font-style:normal;font-weight:300;text-transform:none;letter-spacing:-.015em;font-size:clamp(42px,13.5vw,72px);line-height:1;letter-spacing:-.02em;margin:16px 0 0;color:#FFFFFF;">{{ heroTitle }}<br><span style="background:linear-gradient(90deg,#E81EE0,#F21C7C 35%,#F7603E 65%,#FBC662);-webkit-background-clip:text;background-clip:text;color:transparent;">{{ heroTitle2 }}</span></h1>
       <div onPointerDown="{{ onHeroDown }}" onPointerUp="{{ onHeroUp }}" style="position:relative;height:{{ heroH }};margin-top:18px;perspective:1200px;touch-action:pan-y;user-select:none;">
         <sc-for list="{{ heroCards }}" as="c" hint-placeholder-count="3">
-          <div onClick="{{ c.pick }}" style="position:absolute;left:50%;top:50%;width:{{ cardW }};height:{{ cardH }};margin-left:{{ cardML }};margin-top:{{ cardMT }};transform:translateX({{ c.tx }}) scale({{ c.sc }}) rotateY({{ c.ry }});filter:brightness({{ c.br }});z-index:{{ c.z }};transition:transform .55s cubic-bezier(.3,.8,.3,1),filter .55s;overflow:hidden;background:#130C19;box-shadow:0 30px 60px -20px rgba(242,28,124,.45);border-radius:20px;">
+          <div onClick="{{ c.pick }}" style="position:absolute;left:50%;top:50%;width:{{ cardW }};height:{{ cardH }};margin-left:{{ cardML }};margin-top:{{ cardMT }};transform:translateX({{ c.tx }}) scale({{ c.sc }}) rotateY({{ c.ry }});filter:brightness({{ c.br }});opacity:{{ c.op }};pointer-events:{{ c.pe }};z-index:{{ c.z }};transition:transform .55s cubic-bezier(.3,.8,.3,1),filter .55s,opacity .55s;overflow:hidden;background:#130C19;box-shadow:0 30px 60px -20px rgba(242,28,124,.45);border-radius:20px;">
             <div style="position:absolute;inset:0;"><image-slot id="{{ c.slot }}" src="{{ c.src }}" shape="rect" placeholder="{{ c.name }} — обложка"></image-slot></div>
           </div>
         </sc-for>
       </div>
       <div style="display:flex;align-items:center;gap:12px;margin-top:16px;">
-        <span style="font-family:'Geologica';font-size:12px;font-weight:700;color:#F21C7C;">{{ heroNum }}<span style="color:#9A8692;"> / 03</span></span>
+        <span style="font-family:'Geologica';font-size:12px;font-weight:700;color:#F21C7C;">{{ heroNum }}<span style="color:#9A8692;"> / {{ heroTotal }}</span></span>
         <div style="flex:1;min-width:0;">
           <div style="font-family:'Geologica';font-style:normal;font-size:22px;font-weight:600;text-transform:uppercase;line-height:1;color:#FFFFFF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ heroCurName }}</div>
           <div style="font-family:'Geologica';font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#B09CA6;margin-top:6px;">{{ heroCurMech }}</div>
@@ -352,7 +352,7 @@ document.addEventListener('DOMContentLoaded',function(){fix(document);});})();
           <span style="height:3px;background:{{ d.bg }};transition:background .4s;"></span>
         </sc-for>
       </div>
-      <p style="font-size:15px;line-height:1.6;color:#CDBBC2;margin:20px 0 0;text-wrap:pretty;">Оригинальные игры на собственных механиках — Coin Collector, Jackpot Pots, Smash ’n’ Stash и другие. Сильная математика, узнаваемый арт, свой свет у каждого мира.</p>
+      <p style="font-size:15px;line-height:1.6;color:#CDBBC2;margin:20px 0 0;text-wrap:pretty;">{{ heroLead }}</p>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;">
         <a href="{{ heroCtaHref }}" style="display:flex;align-items:center;justify-content:center;min-height:52px;font-family:'Geologica';font-style:normal;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;text-align:center;background:#D8126E;color:#FFFFFF;border-radius:999px;">{{ heroCta }}</a>
         <a href="#mechanics" style="display:flex;align-items:center;justify-content:center;min-height:52px;font-family:'Geologica';font-style:normal;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;text-align:center;border:1px solid #4A3A55;background:rgba(11,7,16,.4);color:#FFFFFF;">Наши механики</a>
@@ -378,8 +378,8 @@ document.addEventListener('DOMContentLoaded',function(){fix(document);});})();
     <div style="position:relative;max-width:1320px;margin:0 auto;padding:56px clamp(18px,4vw,40px) 88px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:40px;align-items:center;">
       <div style="position:relative;z-index:2;">
         <div style="display:flex;align-items:center;gap:12px;font-family:'Geologica';font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#C2AFB7;"><span style="width:8px;height:8px;background:#F21C7C;transform:rotate(45deg);box-shadow:0 0 10px #F21C7C;"></span>{{ heroEyebrow }}</div>
-        <h1 style="font-family:'Geologica';font-style:normal;font-weight:300;text-transform:none;letter-spacing:-.015em;font-size:clamp(48px,6.6vw,104px);line-height:1.02;letter-spacing:-.02em;margin:24px 0 0;color:#FFFFFF;">Одна искра.<br><span style="background:linear-gradient(90deg,#E81EE0,#F21C7C 35%,#F7603E 65%,#FBC662);-webkit-background-clip:text;background-clip:text;color:transparent;">Много миров.</span></h1>
-        <p style="max-width:46ch;font-size:17px;line-height:1.65;color:#CDBBC2;margin:26px 0 0;text-wrap:pretty;">Оригинальные игры на собственных механиках — Coin Collector, Jackpot Pots, Smash ’n’ Stash и другие. Сильная математика, узнаваемый арт, свой свет у каждого мира.</p>
+        <h1 style="font-family:'Geologica';font-style:normal;font-weight:300;text-transform:none;letter-spacing:-.015em;font-size:clamp(48px,6.6vw,104px);line-height:1.02;letter-spacing:-.02em;margin:24px 0 0;color:#FFFFFF;">{{ heroTitle }}<br><span style="background:linear-gradient(90deg,#E81EE0,#F21C7C 35%,#F7603E 65%,#FBC662);-webkit-background-clip:text;background-clip:text;color:transparent;">{{ heroTitle2 }}</span></h1>
+        <p style="max-width:46ch;font-size:17px;line-height:1.65;color:#CDBBC2;margin:26px 0 0;text-wrap:pretty;">{{ heroLead }}</p>
         <div style="display:flex;gap:14px;margin-top:36px;flex-wrap:wrap;">
           <a href="{{ heroCtaHref }}" style="font-family:'Geologica';font-style:normal;font-size:16px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:18px 36px;background:#D8126E;color:#FFFFFF;border-radius:999px;" style-hover="background:#FFFFFF;color:#000;">{{ heroCta }}</a>
           <a href="#mechanics" style="font-family:'Geologica';font-style:normal;font-size:16px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:17px 30px;border:1px solid #4A3A55;background:rgba(11,7,16,.35);color:#FFFFFF;border-radius:999px;" style-hover="border-color:#FFFFFF;color:#FFFFFF;">Наши механики</a>
@@ -388,7 +388,7 @@ document.addEventListener('DOMContentLoaded',function(){fix(document);});})();
       <div>
         <div onPointerDown="{{ onHeroDown }}" onPointerUp="{{ onHeroUp }}" style="position:relative;height:{{ heroH }};perspective:1400px;touch-action:pan-y;user-select:none;cursor:grab;">
           <sc-for list="{{ heroCards }}" as="c" hint-placeholder-count="3">
-            <div onClick="{{ c.pick }}" style="position:absolute;left:50%;top:50%;width:{{ cardW }};height:{{ cardH }};margin-left:{{ cardML }};margin-top:{{ cardMT }};transform:translateX({{ c.tx }}) scale({{ c.sc }}) rotateY({{ c.ry }});filter:brightness({{ c.br }});z-index:{{ c.z }};transition:transform .55s cubic-bezier(.3,.8,.3,1),filter .55s;overflow:hidden;background:#130C19;box-shadow:0 40px 80px -30px rgba(242,28,124,.5);border-radius:20px;">
+            <div onClick="{{ c.pick }}" style="position:absolute;left:50%;top:50%;width:{{ cardW }};height:{{ cardH }};margin-left:{{ cardML }};margin-top:{{ cardMT }};transform:translateX({{ c.tx }}) scale({{ c.sc }}) rotateY({{ c.ry }});filter:brightness({{ c.br }});opacity:{{ c.op }};pointer-events:{{ c.pe }};z-index:{{ c.z }};transition:transform .55s cubic-bezier(.3,.8,.3,1),filter .55s,opacity .55s;overflow:hidden;background:#130C19;box-shadow:0 40px 80px -30px rgba(242,28,124,.5);border-radius:20px;">
               <div style="position:absolute;inset:0;"><image-slot id="{{ c.slot }}" src="{{ c.src }}" shape="rect" placeholder="{{ c.name }} — обложка"></image-slot></div>
               <div style="position:absolute;left:0;right:0;bottom:0;padding:70px 22px 26px;background:linear-gradient(180deg,transparent,rgba(11,7,16,.95) 60%);pointer-events:none;">
                 <div style="font-family:'Geologica';font-style:normal;font-size:26px;font-weight:600;text-transform:uppercase;line-height:1;color:#FFFFFF;">{{ c.name }}</div>
@@ -399,7 +399,7 @@ document.addEventListener('DOMContentLoaded',function(){fix(document);});})();
         </div>
         <div style="display:flex;align-items:center;justify-content:center;gap:20px;margin-top:24px;">
           <button onClick="{{ heroPrev }}" aria-label="Назад" style="width:46px;height:46px;border:1px solid #4A3A55;background:rgba(11,7,16,.4);color:#FFFFFF;cursor:pointer;font-size:18px;border-radius:999px;" style-hover="border-color:#F21C7C;color:#F21C7C;">←</button>
-          <div style="font-family:'Geologica';font-size:14px;letter-spacing:.12em;color:#988490;"><span style="color:#FFFFFF;">{{ heroNum }}</span> / 03</div>
+          <div style="font-family:'Geologica';font-size:14px;letter-spacing:.12em;color:#988490;"><span style="color:#FFFFFF;">{{ heroNum }}</span> / {{ heroTotal }}</div>
           <button onClick="{{ heroNext }}" aria-label="Вперёд" style="width:46px;height:46px;border:1px solid #4A3A55;background:rgba(11,7,16,.4);color:#FFFFFF;cursor:pointer;font-size:18px;border-radius:999px;" style-hover="border-color:#F21C7C;color:#F21C7C;">→</button>
         </div>
       </div>
@@ -449,6 +449,7 @@ document.addEventListener('DOMContentLoaded',function(){fix(document);});})();
           <span style="color:#9A8692;">⌕</span>
           <input value="{{ query }}" onInput="{{ onSearch }}" placeholder="Поиск по названию" aria-label="Поиск игры по названию" style="flex:1;min-width:0;background:transparent;border:none;outline:none;color:#F6ECE6;font-family:'Ysabeau Office';font-size:14px;padding:14px 0;">
         </div>
+        <a href="games.html" style="font-size:14px;font-weight:600;padding:14px 0;white-space:nowrap;">Весь каталог →</a>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:28px;">
         <sc-for list="{{ filters }}" as="f" hint-placeholder-count="4">
@@ -672,6 +673,7 @@ document.addEventListener('DOMContentLoaded',function(){fix(document);});})();
     <div style="max-width:1320px;margin:0 auto;padding:30px clamp(18px,4vw,40px);display:flex;align-items:center;gap:28px;flex-wrap:wrap;">
       <img src="assets/brand4/logo_color_tight.svg" alt="illuminator" style="height:34px;width:auto;">
       <nav style="display:flex;gap:22px;flex-wrap:wrap;font-size:13px;">
+        <a href="games.html" style="color:#A8949F;" style-hover="color:#FFFFFF;">Игры</a>
         <a href="cabinet.html" style="color:#A8949F;" style-hover="color:#FFFFFF;">Кабинет оператора</a>
         <a href="career.html" style="color:#A8949F;" style-hover="color:#FFFFFF;">Карьера</a>
         <a href="#contact" style="color:#A8949F;" style-hover="color:#FFFFFF;">Контакты</a>
@@ -705,6 +707,7 @@ document.addEventListener('DOMContentLoaded',function(){fix(document);});})();
           <div style="display:flex;gap:4px;"><sc-for list="{{ mg.segs }}" as="sg" hint-placeholder-count="5"><img src="assets/brand4/spark.svg" alt="" style="width:19px;height:19px;display:block;opacity:{{ sg.op }};filter:{{ sg.f }};"></sc-for></div>
         </div>
         <button onClick="{{ requestDemo }}" style="margin-top:6px;font-family:'Geologica';font-style:normal;font-size:16px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:17px 28px;border:none;cursor:pointer;background:#D8126E;color:#FFFFFF;border-radius:999px;" style-hover="background:#FFFFFF;">{{ demoLabel }}</button>
+        <a href="{{ mg.page }}" style="text-align:center;font-family:'Geologica';font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:15px 28px;border:1px solid #3A2B46;color:#F6ECE6;border-radius:999px;" style-hover="border-color:#F21C7C;">Страница игры и демо →</a>
       </div>
       <button onClick="{{ closeModal }}" aria-label="Закрыть" style="position:absolute;top:14px;right:14px;width:44px;height:44px;border:1px solid #3A2B46;background:rgba(11,7,16,.85);color:#FFFFFF;cursor:pointer;font-size:18px;border-radius:999px;" style-hover="border-color:#F21C7C;">✕</button>
     </div>
@@ -852,6 +855,12 @@ class Component extends DCLogic {
         return E('span', { key: i, style: { position: 'absolute', left: (Math.random() * 100).toFixed(1) + '%', bottom: '-12px', width: s, height: s, borderRadius: '50%', background: c, opacity: far === 0 ? 0.45 : far === 1 ? 0.75 : 1, filter: far === 0 ? 'blur(2.2px)' : far === 1 ? 'blur(.9px)' : 'none', boxShadow: `0 0 ${s * 3}px ${c}`, '--dx': ((Math.random() - 0.5) * (far === 0 ? 90 : 190)).toFixed(0) + 'px', animation: `ember ${d.toFixed(1)}s linear ${(-Math.random() * d).toFixed(1)}s infinite` } });
       }));
   }
+  /* Сколько слайдов на первом экране: столько же считает и таймер на телефоне. */
+  heroCount() {
+    const pick = (this.state.siteSettings.hero_games || '').split(',').map(x => x.trim()).filter(Boolean);
+    return pick.length ? pick.filter(id => GAMES.some(g => g.id === id)).length : Math.min(3, GAMES.length);
+  }
+
   preview() { return this.props.introPreview ?? 'live'; }
   syncLock() {
     const lock = this.preview() === 'live' && this.state.stage !== 'done' || this.state.denied || this.state.openId;
@@ -870,7 +879,7 @@ class Component extends DCLogic {
     window.addEventListener('resize', this._rs);
     window.addEventListener('scroll', this._sc, { passive: true });
     window.addEventListener('keydown', this._key);
-    this._heroT = setInterval(() => { if (window.innerWidth < 760 && !this.state.openId && this.state.stage === 'done' && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) this.setState(st => ({ heroIdx: (st.heroIdx + 1) % 3 })); }, 4500);
+    this._heroT = setInterval(() => { if (window.innerWidth < 760 && !this.state.openId && this.state.stage === 'done' && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) this.setState(st => ({ heroIdx: (st.heroIdx + 1) % Math.max(1, this.heroCount()) })); }, 4500);
     this.ringTimer('mech', MECHS.length, 4200);
     this.ringTimer('car', CAREER_CARDS.length, 4600);
     this.loadContent();
@@ -1347,26 +1356,38 @@ class Component extends DCLogic {
     const segs = v => [1, 2, 3, 4, 5].map(i => ({ op: i <= v ? 1 : 0.28, f: i <= v ? 'none' : 'grayscale(1) brightness(.55)' }));
 
     const navItems = ops
-      ? [{ label: 'Механики', href: '#mechanics' }, { label: 'Каталог', href: '#catalog' }, { label: 'Скоро', href: '#roadmap' }, { label: 'Контакты', href: '#contact' }, { label: 'Карьера', href: 'career.html' }]
-      : [{ label: 'Механики', href: '#mechanics' }, { label: 'Игры', href: '#catalog' }, { label: 'Скоро', href: '#roadmap' }, { label: 'Контакты', href: '#contact' }, { label: 'Карьера', href: 'career.html' }];
+      ? [{ label: 'Механики', href: '#mechanics' }, { label: 'Каталог', href: 'games.html' }, { label: 'Скоро', href: '#roadmap' }, { label: 'Контакты', href: '#contact' }, { label: 'Карьера', href: 'career.html' }]
+      : [{ label: 'Механики', href: '#mechanics' }, { label: 'Игры', href: 'games.html' }, { label: 'Скоро', href: '#roadmap' }, { label: 'Контакты', href: '#contact' }, { label: 'Карьера', href: 'career.html' }];
     const modes = [['players', 'Игрокам'], ['ops', 'Операторам']].map(([k, label]) => ({ label, bg: s.mode === k ? '#FFFFFF' : 'transparent', ink: s.mode === k ? '#0B0710' : '#A8949F', pick: () => this.setState({ mode: k }) }));
 
-    const heroGames = GAMES.slice(0, 3);
+    /* Слайды задаются в админке списком кодов игр; пусто — берём первые три. */
+    const heroPick = (this.state.siteSettings.hero_games || '').split(',').map(x => x.trim()).filter(Boolean);
+    const heroGames = (heroPick.length
+      ? heroPick.map(id => GAMES.find(g => g.id === id)).filter(Boolean)
+      : GAMES.slice(0, 3));
+    const heroN = Math.max(1, heroGames.length);
     const padX = Math.max(18, Math.min(40, W * 0.04)) * 2;
     const inner = Math.min(W, 1320) - padX;
     const twoCol = inner >= 2 * 400 + 40;
     const colW = twoCol ? (inner - 40) / 2 : inner;
     const cw = Math.min(phone ? 230 : 300, colW * 0.62), ch = cw * 1.42;
     const sideOff = Math.max(0, Math.min(cw * 0.64, colW / 2 - cw * 0.4 - 6));
+    /* В стопке видно три карточки: текущая и две соседние по кругу.
+       Остальные стоят за центром и не мешают — их не видно и не нажать. */
+    const heroRel = i => { let d = ((i - s.heroIdx) % heroN + heroN) % heroN; if (d > heroN / 2) d -= heroN; return d; };
     const heroCards = heroGames.map((g, i) => {
-      const o = ((i - s.heroIdx + 4) % 3) - 1;
+      const rel = heroRel(i), o = Math.max(-1, Math.min(1, rel)), far = Math.abs(rel) > 1;
       return { name: g.name, mech: g.mech, slot: 'hero4-' + g.id, src: PORT(g.id),
-        tx: (o * sideOff) + 'px', sc: o ? 0.8 : 1, ry: (o * -16) + 'deg', br: o ? 0.35 : 1, z: o ? 1 : 3,
+        tx: ((far ? 0 : o) * sideOff) + 'px', sc: o ? 0.8 : 1, ry: ((far ? 0 : o) * -16) + 'deg',
+        br: o ? 0.35 : 1, z: far ? 0 : (o ? 1 : 3), op: far ? 0 : 1, pe: far ? 'none' : 'auto',
         pick: () => { if (!this._heroDragged && o) this.setState({ heroIdx: i }); } };
     });
-    const heroGo = d => this.setState(st => ({ heroIdx: (st.heroIdx + d + 3) % 3 }));
+    const heroGo = d => this.setState(st => ({ heroIdx: (st.heroIdx + d + heroN) % heroN }));
     const heroBgs = heroGames.map((g, i) => ({ bgP: `url(${PORT(g.id)})`, bgL: `url(${LAND(g.id)})`, op: i === s.heroIdx ? (phone ? 0.55 : 0.6) : 0, sc: i === s.heroIdx ? 1.12 : 1.02 }));
-    const mq = ['Coin Collector', 'Hold & Win in Free Spins', 'Jackpot Pots', 'Smash ’n’ Stash', 'The Shakedown', '10 игр'];
+    const mqSet = (this.state.siteSettings.hero_marquee || '').split(',').map(x => x.trim()).filter(Boolean);
+    const mq = mqSet.length ? mqSet
+      : ['Coin Collector', 'Hold & Win in Free Spins', 'Jackpot Pots', 'Smash ’n’ Stash', 'The Shakedown',
+         GAMES.length + ' ' + plural(GAMES.length, 'игра', 'игры', 'игр')];
 
     const q = s.query.trim().toLowerCase();
     const vIn = e => { const v = e.currentTarget.querySelector('video'); if (!v) return; v.muted = true; v.playsInline = true; const p = v.play(); p && p.then(() => { v.style.opacity = 1; }).catch(() => {}); };
@@ -1399,6 +1420,7 @@ class Component extends DCLogic {
       anim: i === TEASER.stage ? 'stagepulse 1.6s ease-in-out infinite' : 'none',
       ink: i <= TEASER.stage ? '#FFFFFF' : '#8C7884' }));
     const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    const set = s.siteSettings || {};
 
     const nCount = m => { const n = GAMES.filter(g => g.mech === m).length; return n + ' ' + plural(n, 'игра', 'игры', 'игр'); };
     /* Карусель механик: список удвоен, чтобы с последней карточки лента уходила
@@ -1421,13 +1443,18 @@ class Component extends DCLogic {
       menuOpen: s.menuOpen && !desktop, burgerIcon: s.menuOpen ? '✕' : '☰',
       toggleMenu: () => this.setState(st => ({ menuOpen: !st.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
       navItems, modes,
-      heroEyebrow: ops ? 'Игровая студия · B2B' : 'Игровая студия',
-      heroCta: ops ? 'Запросить демо' : 'Смотреть игры', heroCtaHref: ops ? '#contact' : '#catalog',
+      heroTitle: set.hero_title || 'Одна искра.',
+      heroTitle2: set.hero_title_accent || 'Много миров.',
+      heroLead: set.hero_lead || 'Оригинальные игры на собственных механиках — Coin Collector, Jackpot Pots, Smash ’n’ Stash и другие. Сильная математика, узнаваемый арт, свой свет у каждого мира.',
+      heroEyebrow: ops ? (set.hero_eyebrow_ops || 'Игровая студия · B2B') : (set.hero_eyebrow_players || 'Игровая студия'),
+      heroCta: ops ? (set.hero_cta_ops || 'Запросить демо') : (set.hero_cta_players || 'Смотреть игры'),
+      heroCtaHref: ops ? (set.hero_cta_ops_href || '#contact') : (set.hero_cta_players_href || '#catalog'),
+      heroTotal: pad2(heroN),
       heroMob: phone, heroDesk: !phone, heroBgs,
       heroDots: heroGames.map((g, i) => ({ bg: i === s.heroIdx ? ACC : '#33253F' })),
       heroMarq: [...mq, ...mq].map((t, i) => ({ t, ink: i % 2 ? '#FFFFFF' : '#9A8692' })),
       heroCurName: heroGames[s.heroIdx].name, heroCurMech: MECH_SHORT[heroGames[s.heroIdx].mech] || heroGames[s.heroIdx].mech,
-      heroCards, heroNum: '0' + (s.heroIdx + 1),
+      heroCards, heroNum: pad2(Math.min(s.heroIdx, heroN - 1) + 1),
       cardW: cw + 'px', cardH: ch + 'px', cardML: -cw / 2 + 'px', cardMT: -ch / 2 + 'px', heroH: (ch + 40) + 'px',
       heroPrev: () => heroGo(-1), heroNext: () => heroGo(1),
       onHeroDown: e => { this._hx = e.clientX; this._heroDragged = false; },
@@ -1456,7 +1483,7 @@ class Component extends DCLogic {
       query: s.query, onSearch: e => this.setState({ query: e.target.value }),
       filters, mechFilters, catalog, catalogEmpty: catalog.length === 0,
       resetCatalog: () => this.setState({ query: '', filter: 'all', mech: 'all' }),
-      modalOn: !!s.openId, mg: { ...og, land: LAND(og.id), slotBig: 'cat4big-' + og.id, segs: segs(og.vol), hasVideo: vidOn, video: VIDEO(og.id) }, mvRef: this.mvRef,
+      modalOn: !!s.openId, mg: { ...og, land: LAND(og.id), slotBig: 'cat4big-' + og.id, segs: segs(og.vol), hasVideo: vidOn, video: VIDEO(og.id), page: 'game.html?g=' + encodeURIComponent(og.id) }, mvRef: this.mvRef,
       closeModal: () => this.setState({ openId: null }), stop: e => e.stopPropagation(),
       requestDemo: () => {
         this.setState({ demoSent: true, demoNote: '' });

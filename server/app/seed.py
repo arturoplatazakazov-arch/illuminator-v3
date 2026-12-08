@@ -47,6 +47,15 @@ GAMES = [
      "Футбольный карнавал: мяч собирает монеты по полю, а коллектор забивает их номинал одним ударом."),
 ]
 
+# Готовые демо-сборки: показываются на странице игры. Пусто — страница
+# честно пишет, что демо готовится.
+DEMOS = {
+    "volt": "https://arturoplatazakazov-arch.github.io/demo-slot/volt-coins-v3.html",
+    "joker": "https://arturoplatazakazov-arch.github.io/demo-slot/neon-joker-spins-r1.html",
+    "savannah": "https://arturoplatazakazov-arch.github.io/demo-slot/savannah-r2.html",
+    "olympus": "https://arturoplatazakazov-arch.github.io/demo-slot/olympus-thunder-v2.html",
+}
+
 CAREERS = [
     ("01", "Гейм-дизайн и математика", "Механики, баланс, RTP и волатильность.", "chart"),
     ("02", "Арт и анимация", "2D/3D-арт, анимация и VFX для наших слотов.", "mesh"),
@@ -63,6 +72,21 @@ SETTINGS = {
     "telegram": "https://t.me/illuminator_games",
     # Адрес самого сайта: по нему админка показывает превью картинок из репозитория.
     "site_url": "https://arturoplatazakazov-arch.github.io/illuminator-v3",
+    # Первый экран: тексты, бегущая строка и состав слайдов.
+    "hero_title": "Одна искра.",
+    "hero_title_accent": "Много миров.",
+    "hero_lead": (
+        "Оригинальные игры на собственных механиках — Coin Collector, Jackpot Pots, "
+        "Smash ’n’ Stash и другие. Сильная математика, узнаваемый арт, свой свет у каждого мира."
+    ),
+    "hero_eyebrow_players": "Игровая студия",
+    "hero_eyebrow_ops": "Игровая студия · B2B",
+    "hero_cta_players": "Смотреть игры",
+    "hero_cta_players_href": "#catalog",
+    "hero_cta_ops": "Запросить демо",
+    "hero_cta_ops_href": "#contact",
+    "hero_marquee": "Coin Collector, Hold & Win in Free Spins, Jackpot Pots, Smash ’n’ Stash, The Shakedown, 10 игр",
+    "hero_games": "volt, joker, savannah",
 }
 
 
@@ -112,10 +136,18 @@ def seed(db: Session) -> dict:
                 description=desc,
                 cover_landscape=f"assets/games/{slug}-l.jpg",
                 cover_portrait=f"assets/games/{slug}-p.jpg",
+                play_url=DEMOS.get(slug, ""),
                 position=pos,
             )
         )
         report["games"] += 1
+
+    # Демо появились позже самих карточек: дописываем ссылку там, где пусто.
+    # Заданную руками в админке не трогаем.
+    for game in db.scalars(select(Game)).all():
+        if not game.play_url and DEMOS.get(game.slug):
+            game.play_url = DEMOS[game.slug]
+            report["play_urls"] = report.get("play_urls", 0) + 1
 
     # Рисунки карточек переименованы под то, что они рисуют; старые базы правим на месте.
     legacy_fx = {"bars": "chart", "grid": "mesh", "prod": "road", "sound": "eq"}
