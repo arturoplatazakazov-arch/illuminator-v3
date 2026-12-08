@@ -259,7 +259,14 @@ document.addEventListener('DOMContentLoaded',function(){fix(document);});})();
         </sc-for>
       </div>
       <div style="font-family:'Geologica';font-style:normal;font-weight:300;text-transform:none;letter-spacing:-.015em;font-size:clamp(20px,3vw,28px);color:#FFFFFF;animation:hintpulse 2.2s infinite;">{{ hintTitle }}</div>
-      <div style="font-size:13px;color:#988490;max-width:42ch;line-height:1.55;">{{ hintText }}</div>
+      <!-- Подсказка меняется от шага к шагу и то в две строки, то в одну, а
+           колонка выровнена по центру — от этого зажигалка дёргалась вверх-вниз.
+           Невидимый образец держит высоту самой длинной надписи на любой
+           ширине экрана, сам текст лежит поверх него. -->
+      <div style="position:relative;max-width:42ch;font-size:13px;line-height:1.55;">
+        <span aria-hidden="true" style="display:block;visibility:hidden;">Прокрутите вниз, свайпните вверх или нажмите на зажигалку.</span>
+        <span style="position:absolute;left:0;top:0;width:100%;color:#988490;">{{ hintText }}</span>
+      </div>
       <div style="display:flex;gap:22px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:6px;">
         <button onClick="{{ onAgeYes }}" style="font-family:'Geologica';font-style:normal;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:13px 28px;border:none;background:#D8126E;color:#FFFFFF;cursor:pointer;border-radius:999px;" style-hover="background:#FFFFFF;">Мне есть 18</button>
         <button onClick="{{ onAgeNo }}" style="font-family:'Ysabeau Office';font-size:13px;background:none;border:none;color:#8E7A86;cursor:pointer;text-decoration:underline;text-underline-offset:3px;">Мне нет 18</button>
