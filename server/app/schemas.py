@@ -40,7 +40,12 @@ class GameOut(ORM):
     cover_landscape: str
     cover_portrait: str
     video: str
+    video_portrait: str = ""
     play_url: str
+    blocks: list[str] = []
+    promo_url: str = ""
+    docs_url: str = ""
+    certs_url: str = ""
     position: int
     mechanic_id: int | None = None
     published: bool = True
@@ -191,7 +196,12 @@ class GameIn(BaseModel):
     cover_landscape: str = ""
     cover_portrait: str = ""
     video: str = ""
+    video_portrait: str = ""
     play_url: str = ""
+    blocks: list[str] = Field(default_factory=list)
+    promo_url: str = ""
+    docs_url: str = ""
+    certs_url: str = ""
     position: int = 0
     published: bool = True
 

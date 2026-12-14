@@ -72,7 +72,16 @@ class Game(TimestampMixin, Base):
     cover_landscape: Mapped[str] = mapped_column(String(255), default="")
     cover_portrait: Mapped[str] = mapped_column(String(255), default="")
     video: Mapped[str] = mapped_column(String(255), default="")
+    video_portrait: Mapped[str] = mapped_column(String(255), default="")
+    """video_portrait — вертикальная запись игры для блока рядом с описанием."""
     play_url: Mapped[str] = mapped_column(String(255), default="")
+    blocks: Mapped[list] = mapped_column(JSON, default=list)
+    """blocks — какие необязательные блоки показывать на странице игры.
+    Пустой список значит «как по умолчанию»: так страницы игр, заведённых до
+    появления настройки, ничего не теряют."""
+    promo_url: Mapped[str] = mapped_column(String(255), default="")
+    docs_url: Mapped[str] = mapped_column(String(255), default="")
+    certs_url: Mapped[str] = mapped_column(String(255), default="")
     position: Mapped[int] = mapped_column(Integer, default=0)
     published: Mapped[bool] = mapped_column(Boolean, default=True)
 

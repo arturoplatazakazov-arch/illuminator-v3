@@ -31,6 +31,9 @@
   input,textarea,select{width:100%;background:#0E0813;border:1px solid var(--line);color:var(--ink);
     padding:10px 12px;border-radius:10px;font-size:14px;font-family:inherit;outline:none}
   input:focus,textarea:focus,select:focus{border-color:var(--acc)}
+  input[type=checkbox]{width:16px;height:16px;flex:none;accent-color:var(--acc)}
+  .checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 18px;margin-top:8px}
+  .checks label{display:flex;align-items:center;gap:9px;cursor:pointer;font-size:14px}
   label{display:block;font-size:12px;color:var(--mute);margin:0 0 5px}
   .field{margin:0 0 12px}
   .row{display:grid;gap:12px}
@@ -57,6 +60,47 @@
   .stat{display:flex;gap:14px;flex-wrap:wrap}
   .stat .card{min-width:140px}
   .stat b{display:block;font-size:30px;font-weight:600;line-height:1.1}
+  /* Список и редактор рядом: правка без перехода на отдельный экран. */
+  .md{display:grid;grid-template-columns:300px minmax(0,1fr);border:1px solid var(--line);border-radius:16px;
+      overflow:hidden;background:var(--panel);min-height:calc(100vh - 92px)}
+  .md-list{display:flex;flex-direction:column;min-width:0;background:#0E0813;border-right:1px solid var(--line)}
+  .md-lhead{padding:16px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+  .md-items{overflow:auto;flex:1}
+  .md-item{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid #160E1D;cursor:pointer}
+  .md-item:hover{background:#120B18}
+  .md-item.on{background:#17101F;box-shadow:inset 2px 0 0 var(--acc)}
+  .md-item.off{opacity:.45}
+  .md-item b{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .md-sub{display:block;font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .md-th{width:46px;height:29px;border-radius:6px;overflow:hidden;background:#1A1023;flex:none;
+         display:flex;align-items:center;justify-content:center;font-size:9px;color:#5B4A5E}
+  .md-th img{width:100%;height:100%;object-fit:cover;display:block}
+  .md-dot{width:7px;height:7px;border-radius:50%;background:var(--acc);margin-left:auto;flex:none}
+  .md-dot.off{background:var(--line2)}
+  .md-edit{padding:20px 24px;min-width:0}
+  .md-ehead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line)}
+  .md-ehead h1{font-size:26px;margin:0}
+  .md-tabs{display:flex;gap:18px;margin:14px 0 18px;flex-wrap:wrap}
+  .md-tabs button{background:none;border:none;color:var(--mute);font-size:13px;padding:0 0 9px;cursor:pointer}
+  .md-tabs button:hover{color:var(--ink)}
+  .md-tabs button.on{color:#fff;box-shadow:inset 0 -2px 0 var(--acc)}
+  .md-pane{display:none}
+  .md-pane.on{display:grid;gap:0 18px}
+  @media(min-width:980px){.md-pane.on{grid-template-columns:1fr 1fr}}
+  .md-wide{grid-column:1/-1}
+  .md-empty{padding:60px 24px;text-align:center;color:var(--mute)}
+  .sw-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px;margin-top:8px}
+  .sw{position:relative;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;
+      border:1px solid var(--line);background:#0E0813;cursor:pointer;font-size:13px;color:var(--mute);margin:0}
+  .sw input{position:absolute;opacity:0;width:0;height:0}
+  .sw i{width:32px;height:18px;border-radius:999px;background:var(--line2);position:relative;flex:none;transition:.2s}
+  .sw i::after{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;
+               background:var(--mute);transition:.2s}
+  .sw:has(input:checked){border-color:var(--acc);background:rgba(242,28,124,.1);color:var(--ink)}
+  .sw:has(input:checked) i{background:var(--acc)}
+  .sw:has(input:checked) i::after{left:16px;background:#fff}
+  @media(max-width:900px){.md{grid-template-columns:1fr}
+    .md-list{border-right:none;border-bottom:1px solid var(--line)}.md-items{max-height:320px}}
   .toast{position:fixed;right:18px;bottom:18px;background:var(--panel);border:1px solid var(--acc);
     padding:12px 18px;border-radius:12px;max-width:340px;z-index:50;box-shadow:0 20px 40px -20px #000}
   .login{max-width:380px;margin:12vh auto;padding:0 18px}
@@ -258,7 +302,7 @@ async function delLead(id) {
 
 /* --- картинки и видео: выбор из загруженных, загрузка на месте, превью --- */
 
-let MEDIA = { image: [], video: [] };
+let MEDIA = { image: [], video: [], doc: [] };
 let SITE_URL = '';
 
 async function loadMedia() {
@@ -267,9 +311,11 @@ async function loadMedia() {
     MEDIA = {
       image: rows.filter(u => u.content_type.startsWith('image/')),
       video: rows.filter(u => u.content_type.startsWith('video/')),
+      // Всё остальное, что принимает сервер: PDF и ZIP.
+      doc: rows.filter(u => !/^(image|video)\//.test(u.content_type)),
     };
     SITE_URL = (cfg.site_url || '').replace(/\/$/, '');
-  } catch { MEDIA = { image: [], video: [] }; }
+  } catch { MEDIA = { image: [], video: [], doc: [] }; }
 }
 
 /* Загруженные файлы лежат на домене бэкенда (/api/v1/files/...), а картинки
@@ -286,6 +332,10 @@ function mediaPreview(k) {
   if (!box || !node) return;
   const v = node.value.trim();
   if (!v) { box.innerHTML = ''; return; }
+  if (/\.(pdf|zip)$/i.test(v)) {
+    box.innerHTML = `<a href="${esc(mediaSrc(v))}" target="_blank" rel="noopener">Открыть файл ↗</a>`;
+    return;
+  }
   box.innerHTML = /\.(mp4|webm)$/i.test(v)
     ? `<video src="${esc(mediaSrc(v))}" muted loop autoplay playsinline></video>`
     : `<img src="${esc(mediaSrc(v))}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'muted',textContent:${
@@ -304,12 +354,13 @@ async function mediaUpload(k, input) {
   const fd = new FormData();
   fd.append('file', f);
   fd.append('title', f.name);
-  fd.append('kind', f.type.startsWith('video/') ? 'video' : 'image');
+  const bucket = f.type.startsWith('video/') ? 'video' : f.type.startsWith('image/') ? 'image' : 'doc';
+  fd.append('kind', bucket);
   fd.append('partners_only', 'false');
   toast('Загружаю ' + f.name + '…');
   try {
     const u = await api('/admin/uploads', { method: 'POST', body: fd });
-    (u.content_type.startsWith('video/') ? MEDIA.video : MEDIA.image).unshift(u);
+    (MEDIA[bucket] || MEDIA.image).unshift(u);
     el('f-' + k).value = u.url;
     mediaPreview(k);
     toast('Загружено');
@@ -319,66 +370,146 @@ async function mediaUpload(k, input) {
 
 /* --- общий редактор справочников: поля описываются один раз, форма строится сама --- */
 
-function editor(name, title, fields, rows, extraRender) {
-  const form = (r = {}) => fields.map(f => {
+const SEL = {};   // выбранная запись в каждом разделе
+const FIND = {};  // строка поиска по списку
+
+function editor(name, title, fields, rows, item, addLabel) {
+  /* Поля с пометкой tab раскладываются по вкладкам. Рисуем сразу все вкладки и
+     прячем лишние стилями: переключение не должно терять набранное. */
+  const tabs = [...new Set(fields.map(f => f.tab).filter(Boolean))];
+
+  const one = (f, r) => {
     const val = r[f.k] ?? f.def ?? '';
     const common = `id="f-${f.k}"`;
-    if (f.type === 'textarea') return `<div class="field"><label>${f.label}</label><textarea ${common} rows="3">${esc(val)}</textarea></div>`;
-    if (f.type === 'select') return `<div class="field"><label>${f.label}</label><select ${common}>${f.options.map(o =>
+    const wide = (f.type === 'textarea' || f.type === 'checks') ? ' md-wide' : '';
+    const head = `<div class="field${wide}"><label>${f.label}</label>`;
+
+    if (f.type === 'textarea') return head + `<textarea ${common} rows="${f.rows || 3}">${esc(val)}</textarea></div>`;
+    if (f.type === 'select') return head + `<select ${common}>${f.options.map(o =>
       `<option value="${esc(o.v)}" ${String(o.v) === String(val) ? 'selected' : ''}>${esc(o.t)}</option>`).join('')}</select></div>`;
-    if (f.type === 'bool') return `<div class="field"><label>${f.label}</label><select ${common}>
+    if (f.type === 'bool') return head + `<select ${common}>
       <option value="1" ${val ? 'selected' : ''}>Показывать</option><option value="0" ${val ? '' : 'selected'}>Скрыть</option></select></div>`;
-    if (f.type === 'media') return `<div class="field"><label>${f.label}</label>
+    if (f.type === 'checks') {
+      /* Пустой список у игры значит «как по умолчанию» — страница понимает его
+         именно так, поэтому и галочки показываем стандартные. */
+      const on = new Set(Array.isArray(val) && val.length ? val : (f.def || []));
+      return head + `<div id="f-${f.k}" class="sw-list">${f.options.map(o => `
+        <label class="sw"><input type="checkbox" value="${esc(o.v)}" ${on.has(o.v) ? 'checked' : ''}><i></i>
+          <span>${esc(o.t)}${o.hint ? ` <span class="muted">— ${esc(o.hint)}</span>` : ''}</span></label>`).join('')}</div></div>`;
+    }
+    if (f.type === 'media') return head + `
       <input ${common} type="text" value="${esc(val)}" oninput="mediaPreview('${f.k}')" placeholder="assets/games/..., или выберите файл">
       <div class="bar" style="margin:8px 0 0">
         <select style="max-width:260px" onchange="mediaPick('${f.k}', this.value)">
           <option value="">— из загруженных —</option>
           ${(MEDIA[f.media] || []).map(u => `<option value="${esc(u.url)}">${esc(u.title || u.original_name)}</option>`).join('')}
         </select>
-        <label class="btn btn-sm">Загрузить файл<input type="file" accept="${f.media === 'video' ? 'video/mp4,video/webm' : 'image/*'}" style="display:none" onchange="mediaUpload('${f.k}', this)"></label>
+        <label class="btn btn-sm">Загрузить файл<input type="file" accept="${f.media === 'video' ? 'video/mp4,video/webm' : f.media === 'doc' ? 'application/pdf,application/zip' : 'image/*'}" style="display:none" onchange="mediaUpload('${f.k}', this)"></label>
       </div>
       <div id="pv-${f.k}" class="media-pv"></div></div>`;
-    return `<div class="field"><label>${f.label}</label><input ${common} type="${f.type || 'text'}" value="${esc(val)}"></div>`;
-  }).join('');
+    return head + `<input ${common} type="${f.type || 'text'}" value="${esc(val)}"></div>`;
+  };
 
-  window['open_' + name] = (id) => {
-    const r = id ? rows.find(x => x.id === id) || {} : {};
-    el('view').innerHTML = `<h1>${title}</h1>
-      <div class="card" style="max-width:720px"><div class="row row-2">${form(r)}</div>
-      <div class="bar" style="margin:14px 0 0">
-        <button class="btn btn-main" onclick="save_${name}(${id || 0})">Сохранить</button>
-        <button class="btn" onclick="render()">Отмена</button></div></div>`;
+  const panes = (r) => tabs.length
+    ? `<div class="md-tabs">${tabs.map((t, i) =>
+        `<button class="${i ? '' : 'on'}" onclick="tab_${name}(${i})">${esc(t)}</button>`).join('')}</div>` +
+      tabs.map((t, i) => `<div class="md-pane${i ? '' : ' on'}">${
+        fields.filter(f => f.tab === t).map(f => one(f, r)).join('')}</div>`).join('')
+    : `<div class="md-pane on">${fields.map(f => one(f, r)).join('')}</div>`;
+
+  const title_of = r => r.name || r.title || '';
+
+  const editHTML = (id) => {
+    const r = id ? (rows.find(x => x.id === id) || {}) : {};
+    return `<div class="md-ehead">
+        <h1>${id ? esc(title_of(r)) : 'Новая запись'}</h1>
+        ${id ? `<span class="pill ${r.published ? 'pill-ok' : ''}">${r.published ? 'показывается' : 'скрыта'}</span>` : ''}
+        <div style="margin-left:auto;display:flex;gap:8px">
+          <button class="btn btn-main" onclick="save_${name}(${id || 0})">Сохранить</button>
+          ${id ? `<button class="btn btn-danger" onclick="del_${name}(${id})">Удалить</button>` : ''}
+        </div>
+      </div>${panes(r)}`;
+  };
+
+  const EMPTY = `<div class="md-empty">Выберите запись слева или добавьте новую.</div>`;
+
+  const listHTML = () => {
+    const q = (FIND[name] || '').trim().toLowerCase();
+    const found = q ? rows.filter(r => Object.values(r).some(v =>
+      typeof v === 'string' && v.toLowerCase().includes(q))) : rows;
+    if (!found.length) return `<div class="md-empty">Ничего не нашлось</div>`;
+    return found.map(r => `<div class="md-item ${r.id === SEL[name] ? 'on' : ''}${r.published === false ? ' off' : ''}"
+      onclick="open_${name}(${r.id})">${item(r)}</div>`).join('');
+  };
+
+  /* Превью картинок рисуются после вставки разметки — узлов до этого ещё нет. */
+  const previews = () => setTimeout(() => {
     for (const f of fields) if (f.type === 'media') mediaPreview(f.k);
+  }, 0);
+
+  const paint = () => {
+    el('md-items-' + name).innerHTML = listHTML();
+    el('md-edit-' + name).innerHTML = SEL[name] === undefined ? EMPTY : editHTML(SEL[name]);
+    previews();
+  };
+
+  window['find_' + name] = (v) => { FIND[name] = v; el('md-items-' + name).innerHTML = listHTML(); };
+  window['open_' + name] = (id) => { SEL[name] = id || 0; paint(); };
+  window['tab_' + name] = (i) => {
+    const box = el('md-edit-' + name);
+    box.querySelectorAll('.md-tabs button').forEach((b, j) => b.classList.toggle('on', i === j));
+    box.querySelectorAll('.md-pane').forEach((pane, j) => pane.classList.toggle('on', i === j));
   };
 
   window['save_' + name] = async (id) => {
     const body = {};
     for (const f of fields) {
       const node = el('f-' + f.k);
+      if (!node) continue;
+      if (f.type === 'checks') {
+        body[f.k] = [...node.querySelectorAll('input:checked')].map(i => i.value);
+        continue;
+      }
       let val = node.value;
       if (f.type === 'bool') val = val === '1';
       else if (f.type === 'number') val = parseInt(val || '0', 10);
-      else if (f.type === 'tags') val = val.split(',').map(s => s.trim()).filter(Boolean);
+      else if (f.type === 'tags') val = val.split(',').map(x => x.trim()).filter(Boolean);
       else if (f.type === 'select' && f.numeric) val = val ? parseInt(val, 10) : null;
       body[f.k] = val;
     }
     try {
-      await api(`/admin/${name}` + (id ? '/' + id : ''), { method: id ? 'PUT' : 'POST', body });
+      const saved = await api(`/admin/${name}` + (id ? '/' + id : ''), { method: id ? 'PUT' : 'POST', body });
+      /* Новая запись остаётся открытой: сразу видно, что получилось. */
+      if (saved && saved.id) SEL[name] = saved.id;
       toast('Сохранено');
       render();
     } catch (e) { toast(e.message, true); }
   };
 
   window['del_' + name] = async (id) => {
-    if (!confirm('Удалить запись?')) return;
-    await api(`/admin/${name}/${id}`, { method: 'DELETE' });
-    toast('Удалено');
-    render();
+    if (!confirm('Удалить запись? Это нельзя отменить.')) return;
+    try {
+      await api(`/admin/${name}/${id}`, { method: 'DELETE' });
+      if (SEL[name] === id) SEL[name] = undefined;
+      toast('Удалено');
+      render();
+    } catch (e) { toast(e.message, true); }
   };
 
-  return `<h1>${title}</h1>
-    <div class="bar"><button class="btn btn-main" onclick="open_${name}(0)">Добавить</button></div>
-    <div class="card" style="padding:0;overflow:auto">${extraRender(rows, name)}</div>`;
+  previews();
+  return `<div class="md">
+    <div class="md-list">
+      <div class="md-lhead">
+        <div style="display:flex;align-items:center;gap:10px">
+          <h1 style="font-size:20px;margin:0;flex:1">${title}</h1>
+          <button class="btn btn-main btn-sm" onclick="open_${name}(0)">${addLabel || 'Добавить'}</button>
+        </div>
+        <input placeholder="Поиск" value="${esc(FIND[name] || '')}" oninput="find_${name}(this.value)">
+      </div>
+      <div class="md-items" id="md-items-${name}">${listHTML()}</div>
+    </div>
+    <div class="md-edit" id="md-edit-${name}">${SEL[name] === undefined ? EMPTY : editHTML(SEL[name])}</div>
+  </div>`;
 }
 
 /* --- первый экран: тексты, бегущая строка и состав слайдера --- */
@@ -462,32 +593,52 @@ async function saveHero() {
 
 async function games(v) {
   const [rows, mechs] = await Promise.all([api('/admin/games'), api('/admin/mechanics'), loadMedia()]);
+  const T1 = 'Основное', T2 = 'Медиа', T3 = 'Материалы', T4 = 'Страница';
   const fields = [
-    { k: 'slug', label: 'Код (в адресах и именах файлов)' },
-    { k: 'name', label: 'Название' },
-    { k: 'mechanic_id', label: 'Механика', type: 'select', numeric: true,
+    { tab: T1, k: 'name', label: 'Название' },
+    { tab: T1, k: 'slug', label: 'Код — он же в адресе страницы' },
+    { tab: T1, k: 'mechanic_id', label: 'Механика', type: 'select', numeric: true,
       options: [{ v: '', t: '— не выбрана —' }, ...mechs.map(m => ({ v: m.id, t: m.name }))] },
-    { k: 'rtp', label: 'RTP' }, { k: 'max_win', label: 'Максимальный выигрыш' },
-    { k: 'volatility', label: 'Волатильность, 1–5', type: 'number', def: 3 },
-    { k: 'grid', label: 'Сетка' }, { k: 'lines', label: 'Линии или способы' },
-    { k: 'release', label: 'Релиз' },
-    { k: 'tags', label: 'Метки через запятую: new, soon, high', type: 'tags' },
-    { k: 'cover_landscape', label: 'Обложка горизонтальная, 16:9', type: 'media', media: 'image' },
-    { k: 'cover_portrait', label: 'Обложка вертикальная, 3:4', type: 'media', media: 'image' },
-    { k: 'video', label: 'Видео-превью, MP4 или WebM', type: 'media', media: 'video' },
-    { k: 'play_url', label: 'Ссылка на демо' },
-    { k: 'position', label: 'Порядок', type: 'number' },
-    { k: 'published', label: 'Видимость', type: 'bool', def: true },
-    { k: 'description', label: 'Описание', type: 'textarea' },
+    { tab: T1, k: 'release', label: 'Релиз' },
+    { tab: T1, k: 'rtp', label: 'RTP' },
+    { tab: T1, k: 'max_win', label: 'Максимальный выигрыш' },
+    { tab: T1, k: 'grid', label: 'Поле' },
+    { tab: T1, k: 'lines', label: 'Линии или способы' },
+    { tab: T1, k: 'volatility', label: 'Волатильность, 1–5', type: 'number', def: 3 },
+    { tab: T1, k: 'tags', label: 'Метки через запятую: new, soon, high', type: 'tags' },
+    { tab: T1, k: 'position', label: 'Порядок в каталоге', type: 'number' },
+    { tab: T1, k: 'published', label: 'Видимость', type: 'bool', def: true },
+    { tab: T1, k: 'description', label: 'Описание — абзацы разделяйте пустой строкой', type: 'textarea', rows: 10 },
+
+    { tab: T2, k: 'cover_landscape', label: 'Обложка горизонтальная, 16:10', type: 'media', media: 'image' },
+    { tab: T2, k: 'cover_portrait', label: 'Обложка вертикальная, 9:16', type: 'media', media: 'image' },
+    { tab: T2, k: 'video', label: 'Видео-превью для каталога, MP4 или WebM', type: 'media', media: 'video' },
+    { tab: T2, k: 'video_portrait', label: 'Вертикальное видео игры, MP4 или WebM', type: 'media', media: 'video' },
+    { tab: T2, k: 'play_url', label: 'Ссылка на демо' },
+
+    { tab: T3, k: 'promo_url', label: 'Промо-пак: файл или ссылка', type: 'media', media: 'doc' },
+    { tab: T3, k: 'docs_url', label: 'Техдокументация: файл или ссылка', type: 'media', media: 'doc' },
+    { tab: T3, k: 'certs_url', label: 'Сертификаты: файл или ссылка', type: 'media', media: 'doc' },
+
+    { tab: T4, k: 'blocks', label: 'Блоки на странице игры — «Об игре» и «Характеристики» показываются всегда',
+      type: 'checks', def: ['demo', 'mech', 'promo', 'docs', 'certs'], options: [
+        { v: 'demo', t: 'Экран запуска демо' },
+        { v: 'demo_video', t: 'Видео вместо демо', hint: 'пока игра не вышла' },
+        { v: 'mech', t: 'Блок механики' },
+        { v: 'promo', t: 'Промо-пак' },
+        { v: 'docs', t: 'Техдокументация' },
+        { v: 'certs', t: 'Сертификаты' },
+      ] },
   ];
-  v.innerHTML = editor('games', 'Игры', fields, rows, (list) => `<table>
-    <thead><tr><th>#</th><th>Название</th><th>Механика</th><th>RTP</th><th>Метки</th><th></th></tr></thead>
-    <tbody>${list.map(r => `<tr><td class="muted">${r.position}</td>
-      <td><b>${esc(r.name)}</b><div class="muted">${esc(r.slug)}</div></td>
-      <td>${esc(r.mech)}</td><td>${esc(r.rtp)}</td>
-      <td>${(r.tags || []).map(t => `<span class="pill">${esc(t)}</span>`).join(' ')}</td>
-      <td style="white-space:nowrap"><button class="btn btn-sm" onclick="open_games(${r.id})">Править</button>
-      <button class="btn btn-sm btn-danger" onclick="del_games(${r.id})">Удалить</button></td></tr>`).join('')}</tbody></table>`);
+  v.innerHTML = editor('games', 'Игры', fields, rows, r => `
+    <span class="md-th">${r.cover_landscape
+      ? `<img src="${esc(mediaSrc(r.cover_landscape))}" alt="" loading="lazy">` : 'нет'}</span>
+    <span style="min-width:0">
+      <b>${esc(r.name)}</b>
+      <span class="md-sub">${esc(r.mech || 'механика не выбрана')}${r.rtp ? ' · ' + esc(r.rtp) : ''}</span>
+    </span>
+    <span class="md-dot${r.play_url ? '' : ' off'}" title="${r.play_url ? 'демо готово' : 'демо нет'}"></span>`,
+    'Добавить игру');
 }
 
 async function mechanics(v) {
@@ -503,13 +654,11 @@ async function mechanics(v) {
     { k: 'published', label: 'Видимость', type: 'bool', def: true },
     { k: 'description', label: 'Описание', type: 'textarea' },
   ];
-  v.innerHTML = editor('mechanics', 'Механики', fields, rows, (list) => `<table>
-    <thead><tr><th>#</th><th>Название</th><th>Анимация</th><th></th></tr></thead>
-    <tbody>${list.map(r => `<tr><td class="muted">${r.num || r.position}</td>
-      <td><b>${esc(r.name)}</b><div class="muted">${esc(r.description).slice(0, 90)}…</div></td>
-      <td>${esc(r.kind)}</td>
-      <td style="white-space:nowrap"><button class="btn btn-sm" onclick="open_mechanics(${r.id})">Править</button>
-      <button class="btn btn-sm btn-danger" onclick="del_mechanics(${r.id})">Удалить</button></td></tr>`).join('')}</tbody></table>`);
+  v.innerHTML = editor('mechanics', 'Механики', fields, rows, r => `
+    <span class="md-th">${esc(r.num || r.position)}</span>
+    <span style="min-width:0"><b>${esc(r.name)}</b>
+      <span class="md-sub">${esc(r.short_name || r.description)}</span></span>`,
+    'Добавить механику');
 }
 
 async function careers(v) {
@@ -526,12 +675,11 @@ async function careers(v) {
     { k: 'published', label: 'Видимость', type: 'bool', def: true },
     { k: 'description', label: 'Описание', type: 'textarea' },
   ];
-  v.innerHTML = editor('careers', 'Вакансии', fields, rows, (list) => `<table>
-    <thead><tr><th>#</th><th>Направление</th><th>Рисунок</th><th></th></tr></thead>
-    <tbody>${list.map(r => `<tr><td class="muted">${r.num}</td>
-      <td><b>${esc(r.title)}</b><div class="muted">${esc(r.description)}</div></td><td>${esc(r.fx_kind)}</td>
-      <td style="white-space:nowrap"><button class="btn btn-sm" onclick="open_careers(${r.id})">Править</button>
-      <button class="btn btn-sm btn-danger" onclick="del_careers(${r.id})">Удалить</button></td></tr>`).join('')}</tbody></table>`);
+  v.innerHTML = editor('careers', 'Вакансии', fields, rows, r => `
+    <span class="md-th">${esc(r.num)}</span>
+    <span style="min-width:0"><b>${esc(r.title)}</b>
+      <span class="md-sub">${esc(r.description)}</span></span>`,
+    'Добавить направление');
 }
 
 async function files(v) {

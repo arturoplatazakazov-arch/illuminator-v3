@@ -65,6 +65,7 @@
       </div>
     </section>
 
+    <sc-if value="{{ blockDemo }}" hint-placeholder-val="{{ true }}">
     <section data-screen-label="Игра — демо" style="position:relative;max-width:1320px;margin:0 auto;padding:30px clamp(18px,4vw,40px) 0;">
       <div style="border:1px solid #2B1F35;border-top:3px solid #F21C7C;background:#130C19;">
         <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid #241830;">
@@ -88,6 +89,10 @@
             <div style="position:relative;width:100%;height:100%;overflow:hidden;border-radius:{{ innerRadius }};background:#07040A;">
               <sc-if value="{{ launched }}" hint-placeholder-val="{{ false }}">
                 <iframe ref="{{ frameRef }}" src="{{ playHref }}" title="{{ g.name }} — демо" allow="autoplay; fullscreen" style="position:absolute;inset:0;width:100%;height:100%;border:none;display:block;"></iframe>
+              </sc-if>
+              <sc-if value="{{ demoClipOn }}" hint-placeholder-val="{{ false }}">
+                <video src="{{ clip }}" poster="{{ poster }}" controls="" loop="" muted="" autoplay="" playsinline="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#07040A;display:block;"></video>
+                <div style="position:absolute;left:0;right:0;bottom:0;padding:12px 16px;background:linear-gradient(180deg,transparent,rgba(11,7,16,.9));font-size:13px;color:#C2AFB7;text-align:center;">Запись игры · демо откроем к релизу, {{ g.release }}</div>
               </sc-if>
               <sc-if value="{{ posterOn }}" hint-placeholder-val="{{ true }}">
                 <div style="position:absolute;inset:0;">
@@ -117,28 +122,60 @@
         </div>
       </div>
     </section>
+    </sc-if>
 
     <section data-screen-label="Игра — характеристики" style="position:relative;max-width:1320px;margin:0 auto;padding:46px clamp(18px,4vw,40px) 0;">
       <div style="display:grid;grid-template-columns:{{ cols }};gap:clamp(24px,3.4vw,48px);align-items:start;">
         <div>
           <h2 style="font-family:'Geologica';font-weight:300;letter-spacing:-.02em;font-size:clamp(26px,3vw,38px);line-height:1.1;margin:0;color:#FFFFFF;">Об игре</h2>
-          <p style="font-size:17px;line-height:1.7;color:#C2AFB7;margin:18px 0 0;max-width:62ch;text-wrap:pretty;">{{ g.desc }}</p>
+          <div style="display:grid;grid-template-columns:{{ aboutCols }};gap:clamp(22px,2.4vw,34px);align-items:start;margin-top:18px;">
+            <div>
+              <sc-for list="{{ paras }}" as="t" hint-placeholder-count="3">
+                <p style="font-size:17px;line-height:1.7;color:#C2AFB7;margin:0 0 15px;max-width:62ch;text-wrap:pretty;">{{ t.t }}</p>
+              </sc-for>
+              <div style="display:flex;gap:28px;align-items:flex-end;margin-top:8px;max-width:62ch;padding-bottom:12px;border-bottom:1px solid #241830;">
+                <div>
+                  <div style="font-size:12px;color:#8E7A86;">Схема</div>
+                  <div style="font-family:'Geologica';font-weight:300;font-size:28px;line-height:1.1;color:#FFFFFF;margin-top:3px;">{{ g.grid }}</div>
+                </div>
+                <div>
+                  <div style="font-size:12px;color:#8E7A86;">Линии</div>
+                  <div style="font-family:'Geologica';font-weight:300;font-size:28px;line-height:1.1;color:#FFFFFF;margin-top:3px;">{{ linesShort }}</div>
+                </div>
+              </div>
+            </div>
 
+            <figure style="margin:{{ figMargin }};width:100%;max-width:{{ clipMax }};">
+              <div style="position:relative;aspect-ratio:9 / 16;overflow:hidden;background:#0B0710;border:1px solid #2B1F35;border-radius:18px;">
+                <sc-if value="{{ hasClip }}" hint-placeholder-val="{{ false }}">
+                  <video src="{{ clip }}" poster="{{ portrait }}" controls="" loop="" muted="" autoplay="" playsinline="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;"></video>
+                </sc-if>
+                <sc-if value="{{ noClip }}" hint-placeholder-val="{{ true }}">
+                  <img src="{{ portrait }}" alt="{{ g.name }} — вертикальный экран" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;">
+                </sc-if>
+              </div>
+            </figure>
+          </div>
+
+          <sc-if value="{{ blockMech }}" hint-placeholder-val="{{ true }}">
           <div style="margin-top:30px;background:#130C19;border:1px solid #2B1F35;padding:26px;">
             <div style="font-family:'Geologica';font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#F21C7C;">Механика</div>
             <div style="font-family:'Geologica';font-weight:600;font-size:21px;color:#FFFFFF;margin-top:12px;">{{ g.mechFull }}</div>
             <p style="font-size:15px;line-height:1.65;color:#B09CA6;margin:10px 0 0;max-width:58ch;">{{ g.mechAbout }}</p>
             <a href="{{ g.mechHref }}" style="display:inline-block;margin-top:16px;font-size:14px;font-weight:600;">Все игры на этой механике →</a>
           </div>
+          </sc-if>
 
-          <div style="margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:1px;background:#2B1F35;border:1px solid #2B1F35;">
+          <sc-if value="{{ kitsOn }}" hint-placeholder-val="{{ true }}">
+          <div style="margin-top:22px;display:grid;grid-template-columns:{{ kitCols }};gap:1px;background:#2B1F35;border:1px solid #2B1F35;">
             <sc-for list="{{ kits }}" as="k" hint-placeholder-count="3">
-              <a href="cabinet.html" style="background:#130C19;padding:20px;display:flex;flex-direction:column;gap:6px;color:inherit;transition:background .25s;" style-hover="background:#1A1023;">
-                <div style="font-family:'Geologica';font-weight:600;font-size:16px;color:#FFFFFF;">{{ k.t }}</div>
+              <a href="{{ k.href }}" target="{{ k.target }}" rel="noopener" style="background:#130C19;padding:20px;display:flex;flex-direction:column;gap:6px;color:inherit;transition:background .25s;" style-hover="background:#1A1023;">
+                <div style="font-family:'Geologica';font-weight:600;font-size:16px;color:#FFFFFF;">{{ k.t }}{{ k.mark }}</div>
                 <div style="font-size:13px;color:#8E7A86;line-height:1.5;">{{ k.d }}</div>
               </a>
             </sc-for>
           </div>
+          </sc-if>
         </div>
 
         <aside style="position:{{ asidePos }};top:92px;">
@@ -255,10 +292,32 @@ class Component extends DCLogic {
     const hit = ILLU.by(SLUG);
     /* Пока каталог едет с сервера, «такой игры нет» не показываем: сперва
        дожидаемся ответа, иначе на секунду мелькнёт ошибка. */
-    const g = hit || { id: '', name: '', desc: '', release: '', mech: '', rtp: '', max: '', vol: 3, tags: [], grid: '', lines: '', play: '' };
+    const g = hit || { id: '', name: '', desc: '', release: '', mech: '', rtp: '', max: '', vol: 3, tags: [], grid: '', lines: '', play: '',
+                       videoP: '', blocks: [], promo: '', docs: '', certs: '' };
 
     const mob = s.device === 'mob';
     const hasDemo = !!g.play;
+    const on = k => ILLU.has(g, k);
+    /* Вертикальная запись игры: блок рядом с описанием, а пока демо нет —
+       она же на экране запуска. Нет записи — показываем вертикальную обложку. */
+    const clip = g.videoP ? ILLU.media(g.videoP) : '';
+    const demoClipOn = !hasDemo && on('demo_video') && !!clip;
+    /* Ставим рядом с текстом только там, где после колонки остаётся читаемая
+       строка: сбоку уже стоит таблица характеристик. */
+    const beside = s.W >= 1180;
+    const lineNum = (g.lines || '').match(/^[\d\s ]+/);
+
+    const kits = [
+      ['promo', 'Промо-пак', 'Логотипы, баннеры и ключевой арт игры во всех размерах.', g.promo],
+      ['docs', 'Техдокументация', 'Интеграция, параметры RTP и описание бонусных раундов.', g.docs],
+      ['certs', 'Сертификаты', 'Отчёты лаборатории и справка по юрисдикциям.', g.certs]
+    ].filter(k => on(k[0])).map(k => ({
+      t: k[1], d: k[2],
+      /* Файл загружен — ведём прямо на него, иначе в кабинет оператора. */
+      href: k[3] ? ILLU.media(k[3]) : 'cabinet.html',
+      target: k[3] ? '_blank' : '',
+      mark: k[3] ? ' ↗' : ''
+    }));
     const soon = g.tags.includes('soon');
     const short = m => ILLU.mechShort[m] || m;
 
@@ -277,7 +336,7 @@ class Component extends DCLogic {
       found: !!hit,
       missing: !hit && (s.ready || !ILLU.api),
       g: {
-        name: g.name, desc: g.desc, release: g.release,
+        name: g.name, desc: g.desc, release: g.release, grid: g.grid,
         mech: short(g.mech), mechFull: g.mech,
         mechAbout: ILLU.mechAbout[g.mech] || 'Собственная механика Illuminator.',
         mechHref: 'games.html?mech=' + encodeURIComponent(g.mech),
@@ -288,8 +347,25 @@ class Component extends DCLogic {
       devices: [dev('desk', 'Десктоп', 'Широкая раскладка, 16:9', '9px', '2px'), dev('mob', 'Мобильный', 'Вертикальная раскладка телефона', '20px', '4px')],
       sizeLabel: mob ? '400 × 860 · портрет' : '16 : 9 · ландшафт',
 
+      blockDemo: on('demo'),
+      blockMech: on('mech'),
+      kitsOn: kits.length > 0,
+      paras: ILLU.paras(g.desc).map(t => ({ t })),
+
+      aboutCols: beside ? 'minmax(0,1fr) 280px' : 'minmax(0,1fr)',
+      clipMax: beside ? '100%' : '320px',
+      /* Под описанием телефон держит кадр по центру экрана, сбоку — по краю колонки. */
+      figMargin: beside ? '0' : '18px auto 0',
+      /* Колонок ровно столько, сколько плиток: авто-раскладка оставляла пустую
+         клетку, когда три штуки не влезали в ряд. На телефоне — в столбик. */
+      kitCols: s.W < 760 ? 'minmax(0,1fr)' : 'repeat(' + Math.max(kits.length, 1) + ',minmax(0,1fr))',
+      linesShort: lineNum ? lineNum[0].trim() : (g.lines || '—'),
+      clip, hasClip: !!clip, noClip: !clip,
+      portrait: ILLU.port(g),
+      demoClipOn,
+
       launched: s.launched && hasDemo,
-      posterOn: !(s.launched && hasDemo),
+      posterOn: !(s.launched && hasDemo) && !demoClipOn,
       hasDemo, noDemo: !hasDemo,
       cursor: hasDemo ? 'pointer' : 'default',
       toolOp: hasDemo ? 1 : 0.4,
@@ -326,11 +402,7 @@ class Component extends DCLogic {
       segs: ILLU.segs(g.vol),
       volWord: ILLU.volWord(g.vol),
 
-      kits: [
-        { t: 'Промо-пак', d: 'Логотипы, баннеры и ключевой арт игры во всех размерах.' },
-        { t: 'Техдокументация', d: 'Интеграция, параметры RTP и описание бонусных раундов.' },
-        { t: 'Сертификаты', d: 'Отчёты лаборатории и справка по юрисдикциям.' }
-      ],
+      kits,
 
       more
     };
