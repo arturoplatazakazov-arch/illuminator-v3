@@ -202,7 +202,7 @@ def seed(db: Session) -> dict:
         if slug in by_slug:
             continue
         m = Mechanic(slug=slug, num=num, name=name, short_name=short, kind=kind,
-                     description=LONG_DESC.get(slug, desc), position=pos)
+                     description=desc, position=pos)
         db.add(m)
         db.flush()
         by_slug[slug] = m
@@ -225,7 +225,7 @@ def seed(db: Session) -> dict:
                 lines=LINES.get(slug, ""),
                 release=release,
                 tags=tags,
-                description=desc,
+                description=LONG_DESC.get(slug, desc),
                 cover_landscape=f"assets/games/{slug}-l.jpg",
                 cover_portrait=f"assets/games/{slug}-p.jpg",
                 play_url=DEMOS.get(slug, ""),
