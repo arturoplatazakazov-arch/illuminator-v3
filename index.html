@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
 <title>Illuminator — игровая студия</title>
 <link rel="icon" type="image/svg+xml" href="assets/brand4/icon_app.svg">
 <!-- Иконка рукопожатия на наведении LinkedIn — Lucide (ISC License, (c) Lucide Icons and Contributors), https://lucide.dev -->
@@ -10,8 +11,11 @@
      домен сервиса, например https://illuminator-api.up.railway.app
      Пустая строка = сайт живёт без сервера: каталог берётся из этого файла,
      а формы честно говорят, что отправка пока недоступна. -->
-<script>window.ILLUMINATOR_API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://127.0.0.1:8077' : '';</script>
+<script>/* Витрина на GitHub Pages: бэкенда рядом нет, поэтому адрес пустой —
+     каталог берётся из файлов, а формы честно пишут, что отправка недоступна. */window.ILLUMINATOR_API = '';</script>
 <script src="./support.js"></script>
+<script src="./en.js"></script>
+<script src="./i18n.js"></script>
 <script>
 (function(){if(!window.matchMedia||!matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 function fix(r){(r.querySelectorAll?r.querySelectorAll('img[src*="_anim"]'):[]).forEach(function(i){i.src=i.getAttribute('src').replace('_anim','');});}
@@ -296,12 +300,8 @@ document.addEventListener('DOMContentLoaded',function(){fix(document);});})();
         </nav>
       </sc-if>
       <div style="display:flex;align-items:center;gap:12px;margin-left:auto;">
-        <sc-if value="{{ showToggle }}" hint-placeholder-val="{{ true }}">
-          <div style="display:flex;padding:3px;background:#130C19;border:1px solid #2B1F35;border-radius:999px;">
-            <sc-for list="{{ modes }}" as="m" hint-placeholder-count="2">
-              <button onClick="{{ m.pick }}" style="font-family:'Ysabeau Office';font-size:13px;font-weight:600;padding:8px 14px;border:none;cursor:pointer;background:{{ m.bg }};color:{{ m.ink }};transition:all .2s;border-radius:999px;">{{ m.label }}</button>
-            </sc-for>
-          </div>
+        <div style="display:flex;align-items:center;gap:2px;flex:none;border:1px solid #2B1F35;border-radius:999px;padding:2px;" id="lang-switch"><button type="button" onclick="ILLU_LANG.set('ru')" style="border:none;cursor:pointer;font-family:'Geologica';font-size:11px;font-weight:600;letter-spacing:.08em;padding:6px 10px;border-radius:999px;background:transparent;color:#A8949F;">RU</button><button type="button" onclick="ILLU_LANG.set('en')" style="border:none;cursor:pointer;font-family:'Geologica';font-size:11px;font-weight:600;letter-spacing:.08em;padding:6px 10px;border-radius:999px;background:transparent;color:#A8949F;">EN</button></div>
+        <sc-if value="{{ showCabinet }}" hint-placeholder-val="{{ true }}">
           <a href="cabinet.html" style="font-family:'Geologica';font-style:normal;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:11px 24px;background:#D8126E;color:#FFFFFF;border-radius:999px;" style-hover="background:#FFFFFF;color:#000;">Кабинет</a>
         </sc-if>
         <sc-if value="{{ showBurger }}" hint-placeholder-val="{{ false }}">
@@ -314,13 +314,8 @@ document.addEventListener('DOMContentLoaded',function(){fix(document);});})();
         <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="5">
           <a href="{{ n.href }}" onClick="{{ closeMenu }}" style="font-family:'Geologica';font-style:normal;font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:24px;color:#FFFFFF;padding:12px 0;border-bottom:1px solid #1C1224;">{{ n.label }}</a>
         </sc-for>
-        <sc-if value="{{ toggleInMenu }}" hint-placeholder-val="{{ false }}">
+        <sc-if value="{{ cabinetInMenu }}" hint-placeholder-val="{{ false }}">
           <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
-            <div style="display:flex;padding:3px;background:#130C19;border:1px solid #2B1F35;border-radius:999px;">
-              <sc-for list="{{ modes }}" as="m" hint-placeholder-count="2">
-                <button onClick="{{ m.pick }}" style="font-family:'Ysabeau Office';font-size:14px;font-weight:600;padding:11px 16px;border:none;cursor:pointer;background:{{ m.bg }};color:{{ m.ink }};border-radius:999px;">{{ m.label }}</button>
-              </sc-for>
-            </div>
             <a href="cabinet.html" onClick="{{ closeMenu }}" style="font-family:'Geologica';font-style:normal;font-size:15px;font-weight:600;text-transform:uppercase;padding:14px 26px;background:#D8126E;color:#FFFFFF;border-radius:999px;">Кабинет</a>
           </div>
         </sc-if>
@@ -416,10 +411,10 @@ document.addEventListener('DOMContentLoaded',function(){fix(document);});})();
 
   <section id="mechanics" data-screen-label="04 Механики" style="position:relative;border-top:1px solid #241830;background:radial-gradient(ellipse 50% 50% at 50% 0%,rgba(242,28,124,.08),transparent 70%);">
     <div style="max-width:1320px;margin:0 auto;padding:88px clamp(18px,4vw,40px);">
-      <div style="display:flex;align-items:center;gap:12px;font-family:'Geologica';font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#A8949F;"><span style="width:7px;height:7px;background:#F21C7C;transform:rotate(45deg);"></span>Фирменные механики</div>
-      <h2 style="font-family:'Geologica';font-style:normal;font-weight:300;text-transform:none;letter-spacing:-.015em;font-size:clamp(36px,4.4vw,60px);line-height:1.04;margin:14px 0 0;color:#FFFFFF;">Пять источников света</h2>
+      <div style="display:flex;align-items:center;gap:12px;font-family:'Geologica';font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#A8949F;"><span style="width:7px;height:7px;background:#F21C7C;transform:rotate(45deg);"></span>{{ mechEyebrow }}</div>
+      <h2 style="font-family:'Geologica';font-style:normal;font-weight:300;text-transform:none;letter-spacing:-.015em;font-size:clamp(36px,4.4vw,60px);line-height:1.04;margin:14px 0 0;color:#FFFFFF;">{{ mechTitle }}</h2>
       <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin:14px 0 0;">
-        <p style="font-size:15px;color:#A8949F;margin:0;">Нажмите на механику — покажем все игры на ней.</p>
+        <p style="font-size:15px;color:#A8949F;margin:0;">{{ mechLead }}</p>
         <div style="display:flex;gap:10px;flex:none;">
           <button onClick="{{ mechPrev }}" class="carr" aria-label="Предыдущая механика">←</button>
           <button onClick="{{ mechNext }}" class="carr" aria-label="Следующая механика">→</button>
@@ -449,14 +444,14 @@ document.addEventListener('DOMContentLoaded',function(){fix(document);});})();
     <div style="max-width:1320px;margin:0 auto;padding:88px clamp(18px,4vw,40px);">
       <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;">
         <div>
-          <div style="display:flex;align-items:center;gap:12px;font-family:'Geologica';font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#A8949F;"><span style="width:7px;height:7px;background:#F21C7C;transform:rotate(45deg);"></span>Каталог</div>
+          <div style="display:flex;align-items:center;gap:12px;font-family:'Geologica';font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#A8949F;"><span style="width:7px;height:7px;background:#F21C7C;transform:rotate(45deg);"></span>{{ catEyebrow }}</div>
           <h2 style="font-family:'Geologica';font-style:normal;font-weight:300;text-transform:none;letter-spacing:-.015em;font-size:clamp(36px,4.4vw,60px);line-height:1.04;margin:14px 0 0;color:#FFFFFF;">{{ catTitle }}</h2>
         </div>
         <div style="display:flex;align-items:center;gap:10px;background:#130C19;border:1px solid #2B1F35;padding:0 18px;width:min(340px,100%);border-radius:999px;" style-focus-within="border-color:#F21C7C;">
           <span style="color:#9A8692;">⌕</span>
           <input value="{{ query }}" onInput="{{ onSearch }}" placeholder="Поиск по названию" aria-label="Поиск игры по названию" style="flex:1;min-width:0;background:transparent;border:none;outline:none;color:#F6ECE6;font-family:'Ysabeau Office';font-size:14px;padding:14px 0;">
         </div>
-        <a href="games.html" style="font-size:14px;font-weight:600;padding:14px 0;white-space:nowrap;">Весь каталог →</a>
+        <a href="games.html" style="font-size:14px;font-weight:600;padding:14px 0;white-space:nowrap;">{{ catLink }}</a>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:28px;">
         <sc-for list="{{ filters }}" as="f" hint-placeholder-count="4">
@@ -515,8 +510,8 @@ document.addEventListener('DOMContentLoaded',function(){fix(document);});})();
   <section id="roadmap" data-screen-label="06 Следующий релиз" style="position:relative;overflow:hidden;border-top:1px solid #241830;">
     <div style="position:absolute;left:-10%;top:10%;width:70%;height:90%;background:radial-gradient(ellipse at 30% 50%,rgba(232,30,224,.08),transparent 60%);pointer-events:none;"></div>
     <div style="position:relative;max-width:1320px;margin:0 auto;padding:88px clamp(18px,4vw,40px);">
-      <div style="display:flex;align-items:center;gap:12px;font-family:'Geologica';font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#A8949F;"><span style="width:7px;height:7px;background:#F21C7C;transform:rotate(45deg);"></span>Следующий релиз</div>
-      <h2 style="font-family:'Geologica';font-style:normal;font-weight:300;text-transform:none;letter-spacing:-.015em;font-size:clamp(36px,4.4vw,60px);line-height:1.04;margin:14px 0 0;color:#FFFFFF;">Скоро загорится</h2>
+      <div style="display:flex;align-items:center;gap:12px;font-family:'Geologica';font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#A8949F;"><span style="width:7px;height:7px;background:#F21C7C;transform:rotate(45deg);"></span>{{ roadEyebrow }}</div>
+      <h2 style="font-family:'Geologica';font-style:normal;font-weight:300;text-transform:none;letter-spacing:-.015em;font-size:clamp(36px,4.4vw,60px);line-height:1.04;margin:14px 0 0;color:#FFFFFF;">{{ roadTitle }}</h2>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(24px,4vw,56px);margin-top:40px;align-items:stretch;">
         <div ref="{{ rvRef }}" onPointerMove="{{ onRvMove }}" onPointerLeave="{{ onRvLeave }}" style="position:relative;width:100%;min-width:0;aspect-ratio:16/11;overflow:hidden;background:#0B0710;border:1px solid #2B1F35;cursor:crosshair;touch-action:pan-y;--mx:50%;--my:50%;border-radius:20px;">
           <img loading="lazy" src="{{ teaser.src }}" alt="" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.13) grayscale(.75) blur(2px);transform:scale(1.04);">
@@ -608,13 +603,13 @@ document.addEventListener('DOMContentLoaded',function(){fix(document);});})();
     <div style="position:relative;max-width:1320px;margin:0 auto;padding:72px clamp(18px,4vw,40px) 0;">
       <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;">
         <div style="min-width:0;">
-          <div style="display:flex;align-items:center;gap:12px;font-family:'Geologica';font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#A8949F;"><span style="width:7px;height:7px;background:#F21C7C;transform:rotate(45deg);"></span>Карьера</div>
-          <h2 style="font-family:'Geologica';font-style:normal;font-weight:300;text-transform:none;letter-spacing:-.015em;font-size:clamp(36px,4.4vw,60px);line-height:1.04;margin:14px 0 0;color:#FFFFFF;max-width:16ch;text-wrap:pretty;">Делаем игры, которые зажигают</h2>
+          <div style="display:flex;align-items:center;gap:12px;font-family:'Geologica';font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#A8949F;"><span style="width:7px;height:7px;background:#F21C7C;transform:rotate(45deg);"></span>{{ careerEyebrow }}</div>
+          <h2 style="font-family:'Geologica';font-style:normal;font-weight:300;text-transform:none;letter-spacing:-.015em;font-size:clamp(36px,4.4vw,60px);line-height:1.04;margin:14px 0 0;color:#FFFFFF;max-width:16ch;text-wrap:pretty;">{{ careerTitle }}</h2>
         </div>
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <button onClick="{{ carPrev }}" class="carr" aria-label="Предыдущее направление">←</button>
           <button onClick="{{ carNext }}" class="carr" aria-label="Следующее направление">→</button>
-        <a href="career.html" style="display:flex;align-items:center;gap:10px;padding:14px 22px;border:1px solid #F21C7C;color:#F21C7C;font-family:'Geologica';font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;" style-hover="background:#D8126E;color:#FFFFFF;">Все направления <span>→</span></a>
+        <a href="career.html" style="display:flex;align-items:center;gap:10px;padding:14px 22px;border:1px solid #F21C7C;color:#F21C7C;font-family:'Geologica';font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;" style-hover="background:#D8126E;color:#FFFFFF;">{{ careerLink }} <span>→</span></a>
         </div>
       </div>
       <div onMouseEnter="{{ carEnter }}" onMouseLeave="{{ carLeave }}" style="overflow:hidden;padding:9px 0;margin:27px 0 -9px;">
@@ -638,8 +633,8 @@ document.addEventListener('DOMContentLoaded',function(){fix(document);});})();
     <div style="position:absolute;left:var(--cx);top:var(--cy);width:700px;height:700px;margin:-350px 0 0 -350px;border-radius:50%;background:radial-gradient(circle,rgba(247,96,62,.16),rgba(232,30,224,.07) 40%,transparent 65%);pointer-events:none;transition:left .25s ease-out,top .25s ease-out;"></div>
     <div style="position:relative;display:flex;flex-direction:column;align-items:center;">
       <img ref="{{ ctLogoRef }}" src="assets/brand4/mark_color_anim.svg" alt="" style="width:62px;display:block;filter:drop-shadow(0 0 24px rgba(242,28,124,.5));animation:glowpulse 3s ease-in-out infinite;">
-      <h2 style="font-family:'Geologica';font-style:normal;font-weight:300;text-transform:none;letter-spacing:-.015em;font-size:clamp(36px,5.4vw,76px);line-height:1.04;margin:30px auto 0;color:#FFFFFF;">Зажжём рынки вместе</h2>
-      <p style="font-size:16px;color:#C2AFB7;margin:18px auto 0;max-width:46ch;">Расскажите о своей платформе — пришлём демо и план запуска.</p>
+      <h2 style="font-family:'Geologica';font-style:normal;font-weight:300;text-transform:none;letter-spacing:-.015em;font-size:clamp(36px,5.4vw,76px);line-height:1.04;margin:30px auto 0;color:#FFFFFF;">{{ contactTitle }}</h2>
+      <p style="font-size:16px;color:#C2AFB7;margin:18px auto 0;max-width:46ch;">{{ contactLead }}</p>
       <div style="display:flex;gap:10px;justify-content:center;margin-top:32px;flex-wrap:wrap;">
         <input value="{{ cEmail }}" onInput="{{ onCEmail }}" placeholder="Ваш e-mail" aria-label="Ваш e-mail для связи" style="width:300px;max-width:100%;padding:17px 22px;border:1px solid {{ cLine }};background:rgba(10,10,10,.85);color:#F6ECE6;font-family:'Ysabeau Office';font-size:15px;outline:none;border-radius:999px;" style-focus="border-color:#F21C7C;">
         <button onClick="{{ onContact }}" style="font-family:'Geologica';font-style:normal;font-size:16px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:17px 36px;border:none;cursor:pointer;background:#D8126E;color:#FFFFFF;border-radius:999px;" style-hover="background:#FFFFFF;">{{ contactLabel }}</button>
@@ -781,7 +776,9 @@ let MECH_CARDS = [
 let MECHS = ['Coin Collector', 'Hold & Win inside Free Spins', 'Persistent Jackpot Pots', 'Smash ’n’ Stash', 'The Shakedown'];
 /* Короткая подпись для чипов фильтра — полные названия в карточках механик */
 let MECH_SHORT = { 'Hold & Win inside Free Spins': 'H&W in Free Spins', 'Persistent Jackpot Pots': 'Jackpot Pots' };
-const TEASER = { id: 'boom', target: new Date('2027-04-15T12:00:00+03:00').getTime(), stage: 1 };
+/* Блок «Скоро загорится». Значения здесь — запасные, на случай, когда бэкенда
+   нет: с ним их задают в админке, в разделе «Первый экран» → «Следующий релиз». */
+let TEASER = { id: 'boom', target: new Date('2027-04-15T12:00:00+03:00').getTime(), stage: 1 };
 /* Обложки: если админка задала свой путь, берём его, иначе имя по коду игры. */
 const COVERS = {};
 /* Файл, загруженный через админку, лежит на домене бэкенда (/api/v1/files/...),
@@ -814,24 +811,52 @@ async function apiSend(path, body) {
 /* Переносит ответ API в те же поля, которыми страница пользовалась до бэкенда,
    чтобы ни одна карточка не знала, откуда взялись данные. */
 function applyContent(d) {
+  /* На английской версии берём поле «_en», а если оно пустое — русское:
+     пустой абзац хуже непереведённого. */
+  const EN = !!(window.ILLU_LANG && ILLU_LANG.now === 'en');
+  const L = (ru, en) => (EN && en) ? en : ru;
+
   if (Array.isArray(d.games) && d.games.length) {
     GAMES = d.games.map(g => ({
-      id: g.slug, name: g.name, mech: g.mech, rtp: g.rtp, max: g.max_win, vol: g.volatility,
-      tags: g.tags || [], grid: g.grid, release: g.release, desc: g.description
+      id: g.slug, name: L(g.name, g.name_en), mech: g.mech, rtp: g.rtp, max: g.max_win, vol: g.volatility,
+      tags: g.tags || [], grid: g.grid, release: L(g.release, g.release_en),
+      desc: L(g.description, g.description_en)
     }));
     for (const g of d.games) {
       COVERS[g.slug] = { l: g.cover_landscape, p: g.cover_portrait, v: g.video };
     }
   }
   if (Array.isArray(d.mechanics) && d.mechanics.length) {
-    MECHS = d.mechanics.map(m => m.name);
+    /* Название механики связывает её с играми, поэтому переводим и у тех и у других. */
+    const byRu = {};
+    for (const m of d.mechanics) byRu[m.name] = L(m.name, m.name_en);
+    MECHS = d.mechanics.map(m => byRu[m.name]);
     MECH_SHORT = {};
-    for (const m of d.mechanics) if (m.short_name) MECH_SHORT[m.name] = m.short_name;
-    MECH_CARDS = d.mechanics.map(m => ({ num: m.num, name: m.name, kind: m.kind, desc: m.description }));
+    for (const m of d.mechanics) {
+      const short = L(m.short_name, m.short_name_en);
+      if (short) MECH_SHORT[byRu[m.name]] = short;
+    }
+    MECH_CARDS = d.mechanics.map(m => ({ num: m.num, name: byRu[m.name], kind: m.kind, media: m.media || '',
+      animHtml: m.anim_html || '',
+      desc: L(m.description, m.description_en) }));
+    if (Array.isArray(d.games) && d.games.length) {
+      GAMES.forEach((g, i) => { g.mech = byRu[d.games[i].mech] || g.mech; });
+    }
   }
+  /* Какую игру показываем в блоке «Скоро загорится», до какого числа идёт
+     отсчёт и на какой стадии игра. */
+  const set = d.settings || {};
+  const stage = parseInt(set.teaser_stage ?? '', 10);
+  const target = set.teaser_target ? new Date(set.teaser_target).getTime() : NaN;
+  TEASER = {
+    id: set.teaser_game || TEASER.id,
+    target: Number.isNaN(target) ? TEASER.target : target,
+    stage: Number.isNaN(stage) ? TEASER.stage : Math.min(Math.max(stage, 0), 3),
+  };
+
   if (Array.isArray(d.careers) && d.careers.length) {
     CAREER_CARDS = d.careers.map(c => ({
-      num: c.num, title: c.title, desc: c.description,
+      num: c.num, title: L(c.title, c.title_en), desc: L(c.description, c.description_en),
       kind: CAREER_FX[c.fx_kind] ? c.fx_kind : 'chart'
     }));
   }
@@ -841,7 +866,7 @@ const plural = (n, a, b, c) => { const m10 = n % 10, m100 = n % 100; return m10 
 
 class Component extends DCLogic {
   state = { W: window.innerWidth, H: window.innerHeight, stage: 'closed', spin: 0, scrape: 0, burst: 0, power: 0, denied: false,
-    mode: 'players', menuOpen: false, scrolled: false, heroIdx: 0, filter: 'all', mech: 'all', query: '', openId: null, demoSent: false, mechIdx: 0, mechSnap: false, carIdx: 0, carSnap: false, rayTop: '160px',
+    menuOpen: false, scrolled: false, heroIdx: 0, filter: 'all', mech: 'all', query: '', openId: null, demoSent: false, mechIdx: 0, mechSnap: false, carIdx: 0, carSnap: false, rayTop: '160px',
     now: Date.now(), rvTouched: false, rmEmail: '', rmSent: false, rmErr: false, cEmail: '', cSent: false, cErr: false, rmNote: '', cNote: '', demoNote: '', contentFrom: 'file', siteSettings: {} };
   bgRef = React.createRef();
   rvRef = React.createRef();
@@ -1140,10 +1165,13 @@ class Component extends DCLogic {
 
   /* Каждая карточка показывает свою механику в деле. Элементы кэшируются:
      пересоздание на каждый рендер перезапускало бы CSS-анимации. */
-  mechAnim(kind) {
+  mechAnim(m) {
+    /* Ключ кэша учитывает и свою картинку: иначе две механики с одним kind
+       показали бы одну и ту же. */
+    const key = (m.kind || '') + '|' + (m.media || '') + '|' + (m.animHtml || '');
     if (!this._mechCache) this._mechCache = {};
-    if (!this._mechCache[kind]) this._mechCache[kind] = this.buildMech(kind);
-    return this._mechCache[kind];
+    if (!this._mechCache[key]) this._mechCache[key] = this.buildMech(m.kind, m.media, m.animHtml);
+    return this._mechCache[key];
   }
 
   /* Рисунок карточки направления. Тот же кэш: пересборка сбрасывала бы
@@ -1159,8 +1187,30 @@ class Component extends DCLogic {
     return this._carFx[kind];
   }
 
-  buildMech(kind) {
+  buildMech(kind, media, animHtml) {
     const E = React.createElement, SZ = 30, GAP = 5, P = SZ + GAP, GW = 5 * P - GAP, GH = 3 * P - GAP;
+
+    /*
+     * Разметка анимации, вставленная в админке. Работают CSS-анимации и SMIL
+     * внутри SVG; <script> отсюда не запускается — так вставляет браузер,
+     * и это ровно то, что нужно: на карточке нужна картинка, а не программа.
+     */
+    if (animHtml) {
+      return E('div', {
+        style: { width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+        dangerouslySetInnerHTML: { __html: animHtml }
+      });
+    }
+
+    /* Своя анимация из админки: ролик, анимированный GIF или SVG. Кадр тот же,
+       что у нарисованных кодом, — карточки в ряду остаются одного роста. */
+    if (media) {
+      const src = mediaUrl(media);
+      const box = { maxWidth: '100%', maxHeight: 200, display: 'block', objectFit: 'contain' };
+      return /\.(mp4|webm)(\?|$)/i.test(src)
+        ? E('video', { src, autoPlay: true, loop: true, muted: true, playsInline: true, style: box })
+        : E('img', { src, alt: '', loading: 'lazy', style: box });
+    }
     const base = { width: SZ, height: SZ, background: '#140D1B', border: '1px solid #2B1F35', borderRadius: 5, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Geologica',sans-serif", fontSize: 14, fontWeight: 600, color: '#7A6684', position: 'relative' };
     const chip = { position: 'absolute', padding: '3px 9px', borderRadius: 999, background: 'linear-gradient(90deg,#F21C7C,#FBC662)', color: '#0B0710', fontFamily: "'Geologica',sans-serif", fontSize: 11, fontWeight: 700, letterSpacing: '.04em', boxShadow: '0 0 18px rgba(242,28,124,.5)', whiteSpace: 'nowrap' };
     const gold = { background: 'linear-gradient(160deg,#FBEAA4,#FBC662 55%,#F7603E)', color: '#2A1206', boxShadow: '0 0 14px rgba(251,198,98,.55)' };
@@ -1357,7 +1407,16 @@ class Component extends DCLogic {
   }
 
   renderVals() {
-    const s = this.state, W = s.W || window.innerWidth || 1280, ops = s.mode === 'ops';
+    const s = this.state, W = s.W || window.innerWidth || 1280;
+    const set = s.siteSettings || {};
+    /* Кому адресован первый экран. Раньше это переключали кнопкой в шапке,
+       теперь выбирается один раз в админке. */
+    const ops = (set.hero_mode || 'players') === 'ops';
+    /* Текст из настроек: на английской версии сначала поле «ключ_en». */
+    const T = (key, def) => {
+      if (window.ILLU_LANG && ILLU_LANG.now === 'en' && set[key + '_en']) return set[key + '_en'];
+      return set[key] || def;
+    };
     const desktop = W >= 1100, phone = W < 760;
     const vidOn = !!this.props.videoPreviews;
     const segs = v => [1, 2, 3, 4, 5].map(i => ({ op: i <= v ? 1 : 0.28, f: i <= v ? 'none' : 'grayscale(1) brightness(.55)' }));
@@ -1365,7 +1424,7 @@ class Component extends DCLogic {
     const navItems = ops
       ? [{ label: 'Механики', href: '#mechanics' }, { label: 'Каталог', href: 'games.html' }, { label: 'Скоро', href: '#roadmap' }, { label: 'Контакты', href: '#contact' }, { label: 'Карьера', href: 'career.html' }]
       : [{ label: 'Механики', href: '#mechanics' }, { label: 'Игры', href: 'games.html' }, { label: 'Скоро', href: '#roadmap' }, { label: 'Контакты', href: '#contact' }, { label: 'Карьера', href: 'career.html' }];
-    const modes = [['players', 'Игрокам'], ['ops', 'Операторам']].map(([k, label]) => ({ label, bg: s.mode === k ? '#FFFFFF' : 'transparent', ink: s.mode === k ? '#0B0710' : '#A8949F', pick: () => this.setState({ mode: k }) }));
+
 
     /* Слайды задаются в админке списком кодов игр; пусто — берём первые три. */
     const heroPick = (this.state.siteSettings.hero_games || '').split(',').map(x => x.trim()).filter(Boolean);
@@ -1422,12 +1481,13 @@ class Component extends DCLogic {
     const tg = GAMES.find(g => g.id === TEASER.id);
     const diff = Math.max(0, TEASER.target - s.now);
     const dd = Math.floor(diff / 864e5), hh = Math.floor(diff / 36e5) % 24, mm = Math.floor(diff / 6e4) % 60, ss = Math.floor(diff / 1e3) % 60;
-    const stages = ['Концепт', 'Производство', 'Сертификация', 'Релиз'].map((label, i) => ({
+    const stageNames = (T('teaser_stages', 'Концепт, Производство, Сертификация, Релиз'))
+      .split(',').map(x => x.trim()).filter(Boolean);
+    const stages = stageNames.map((label, i) => ({
       label, w: i < TEASER.stage ? '100%' : i === TEASER.stage ? '58%' : '0%',
       anim: i === TEASER.stage ? 'stagepulse 1.6s ease-in-out infinite' : 'none',
       ink: i <= TEASER.stage ? '#FFFFFF' : '#8C7884' }));
     const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-    const set = s.siteSettings || {};
 
     const nCount = m => { const n = GAMES.filter(g => g.mech === m).length; return n + ' ' + plural(n, 'игра', 'игры', 'игр'); };
     /* Карусель механик: список удвоен, чтобы с последней карточки лента уходила
@@ -1435,7 +1495,7 @@ class Component extends DCLogic {
     /* MECH_CARDS лежит на уровне модуля: его подменяет ответ API. */
     const mechVis = s.W < 760 ? 1 : (s.W < 1120 ? 2 : 3);
     const mechCards = [...MECH_CARDS, ...MECH_CARDS].map((m, i) => ({
-      ...m, anim: this.mechAnim(m.kind), count: nCount(m.name), go: () => goMech(m.name),
+      ...m, anim: this.mechAnim(m), count: nCount(m.name), go: () => goMech(m.name),
       w: `calc((100% - ${(mechVis - 1) * 20}px) / ${mechVis})`
     }));
 
@@ -1445,17 +1505,17 @@ class Component extends DCLogic {
       headerBg: s.scrolled ? 'rgba(11,7,16,.92)' : 'rgba(11,7,16,0)',
       headerBlur: s.scrolled ? '14px' : '0px',
       headerLine: s.scrolled ? '#241830' : 'transparent',
-      showNav: desktop, showToggle: !phone, showBurger: !desktop, toggleInMenu: phone,
+      showNav: desktop, showCabinet: !phone, showBurger: !desktop, cabinetInMenu: phone,
       logoCenter: phone ? 'position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);' : '',
       menuOpen: s.menuOpen && !desktop, burgerIcon: s.menuOpen ? '✕' : '☰',
       toggleMenu: () => this.setState(st => ({ menuOpen: !st.menuOpen })), closeMenu: () => this.setState({ menuOpen: false }),
-      navItems, modes,
-      heroTitle: set.hero_title || 'Одна искра.',
-      heroTitle2: set.hero_title_accent || 'Много миров.',
-      heroLead: set.hero_lead || 'Оригинальные игры на собственных механиках — Coin Collector, Jackpot Pots, Smash ’n’ Stash и другие. Сильная математика, узнаваемый арт, свой свет у каждого мира.',
-      heroEyebrow: ops ? (set.hero_eyebrow_ops || 'Игровая студия · B2B') : (set.hero_eyebrow_players || 'Игровая студия'),
-      heroCta: ops ? (set.hero_cta_ops || 'Запросить демо') : (set.hero_cta_players || 'Смотреть игры'),
-      heroCtaHref: ops ? (set.hero_cta_ops_href || '#contact') : (set.hero_cta_players_href || '#catalog'),
+      navItems,
+      heroTitle: T('hero_title', 'Одна искра.'),
+      heroTitle2: T('hero_title_accent', 'Много миров.'),
+      heroLead: T('hero_lead', 'Оригинальные игры на собственных механиках — Coin Collector, Jackpot Pots, Smash ’n’ Stash и другие. Сильная математика, узнаваемый арт, свой свет у каждого мира.'),
+      heroEyebrow: ops ? T('hero_eyebrow_ops', 'Игровая студия · B2B') : T('hero_eyebrow_players', 'Игровая студия'),
+      heroCta: ops ? T('hero_cta_ops', 'Запросить демо') : T('hero_cta_players', 'Смотреть игры'),
+      heroCtaHref: ops ? T('hero_cta_ops_href', '#contact') : T('hero_cta_players_href', '#catalog'),
       heroTotal: pad2(heroN),
       heroMob: phone, heroDesk: !phone, heroBgs,
       heroDots: heroGames.map((g, i) => ({ bg: i === s.heroIdx ? ACC : '#33253F' })),
@@ -1486,7 +1546,20 @@ class Component extends DCLogic {
       mechTr: s.mechSnap ? 'none' : 'transform .9s cubic-bezier(.65,0,.35,1)',
       mechEnter: () => { this._mechHold = true; }, mechLeave: () => { this._mechHold = false; },
       mechPrev: () => this.ringGo('mech', MECHS.length, 4200, -1), mechNext: () => this.ringGo('mech', MECHS.length, 4200, 1),
-      catTitle: s.mech === 'all' ? 'Все игры' : 'Игры на ' + (MECH_SHORT[s.mech] || s.mech),
+      /* Тексты разделов: правятся в админке, без неё остаётся то, что стояло в вёрстке. */
+      mechEyebrow: T('sec_mech_eyebrow', 'Фирменные механики'),
+      mechTitle: T('sec_mech_title', 'Пять источников света'),
+      mechLead: T('sec_mech_lead', 'Нажмите на механику — покажем все игры на ней.'),
+      catEyebrow: T('sec_cat_eyebrow', 'Каталог'),
+      catLink: T('sec_cat_link', 'Весь каталог →'),
+      roadEyebrow: T('sec_road_eyebrow', 'Следующий релиз'),
+      roadTitle: T('sec_road_title', 'Скоро загорится'),
+      careerEyebrow: T('sec_career_eyebrow', 'Карьера'),
+      careerTitle: T('sec_career_title', 'Делаем игры, которые зажигают'),
+      careerLink: T('sec_career_link', 'Все направления'),
+      contactTitle: T('sec_contact_title', 'Зажжём рынки вместе'),
+      contactLead: T('sec_contact_lead', 'Расскажите о своей платформе — пришлём демо и план запуска.'),
+      catTitle: s.mech === 'all' ? (T('sec_cat_title', 'Все игры')) : 'Игры на ' + (MECH_SHORT[s.mech] || s.mech),
       query: s.query, onSearch: e => this.setState({ query: e.target.value }),
       filters, mechFilters, catalog, catalogEmpty: catalog.length === 0,
       resetCatalog: () => this.setState({ query: '', filter: 'all', mech: 'all' }),

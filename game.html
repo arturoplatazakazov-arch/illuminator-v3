@@ -2,11 +2,15 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
 <title>Игра — Illuminator</title>
 <link rel="icon" type="image/svg+xml" href="assets/brand4/icon_app.svg">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>window.ILLUMINATOR_API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://127.0.0.1:8077' : '';</script>
+<script>/* Витрина на GitHub Pages: бэкенда рядом нет, поэтому адрес пустой —
+     каталог берётся из файлов, а формы честно пишут, что отправка недоступна. */window.ILLUMINATOR_API = '';</script>
 <script src="./support.js"></script>
+<script src="./en.js"></script>
+<script src="./i18n.js"></script>
 <script src="./catalog-data.js"></script>
 </head>
 <body>
@@ -36,7 +40,7 @@
     <div style="max-width:1320px;margin:0 auto;display:flex;align-items:center;gap:22px;padding:12px clamp(18px,4vw,40px);">
       <a href="index.html" style="display:flex;flex:none;"><img src="assets/brand4/logo_color_anim_tight.svg" alt="illuminator" style="height:42px;width:auto;display:block;"></a>
       <span style="font-family:'Geologica';font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#A8949F;border-left:1px solid #2B1F35;padding-left:20px;">Игра</span>
-      <a href="games.html" style="margin-left:auto;font-size:13px;font-weight:600;color:#A8949F;padding:10px 4px;" style-hover="color:#FFFFFF;">← Все игры</a>
+      <div style="margin-left:auto;display:flex;align-items:center;gap:14px;"><div style="display:flex;align-items:center;gap:2px;flex:none;border:1px solid #2B1F35;border-radius:999px;padding:2px;" id="lang-switch"><button type="button" onclick="ILLU_LANG.set('ru')" style="border:none;cursor:pointer;font-family:'Geologica';font-size:11px;font-weight:600;letter-spacing:.08em;padding:6px 10px;border-radius:999px;background:transparent;color:#A8949F;">RU</button><button type="button" onclick="ILLU_LANG.set('en')" style="border:none;cursor:pointer;font-family:'Geologica';font-size:11px;font-weight:600;letter-spacing:.08em;padding:6px 10px;border-radius:999px;background:transparent;color:#A8949F;">EN</button></div><a href="games.html" style="font-size:13px;font-weight:600;color:#A8949F;padding:10px 4px;" style-hover="color:#FFFFFF;">← Все игры</a></div>
     </div>
   </header>
 

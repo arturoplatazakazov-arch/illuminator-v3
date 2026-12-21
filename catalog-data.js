@@ -63,6 +63,25 @@
       return null;
     },
 
+    /* Тексты разделов приходят из админки. Пока бэкенда нет или поле пустое,
+       остаётся то, что написано в вёрстке. */
+    settings: {},
+    vacancies: [],
+    /* На английской версии сначала смотрим поле «ключ_en»: не заполнено —
+       показываем русское, это лучше пустого места. */
+    en: function () { return !!(w.ILLU_LANG && w.ILLU_LANG.now === 'en'); },
+    pickLang: function (ru, en) {
+      return (w.ILLU.en() && en) ? en : ru;
+    },
+    txt: function (key, def) {
+      var v = w.ILLU.settings[key];
+      if (w.ILLU.en()) {
+        var e = w.ILLU.settings[key + '_en'];
+        if (e) return e;
+      }
+      return (v === undefined || v === null || v === '') ? def : v;
+    },
+
     /* Описание хранится одним полем, абзацы разделены пустой строкой. */
     paras: function (d) {
       return String(d || '').split(/\n{2,}/).map(function (t) { return t.trim(); }).filter(Boolean);
@@ -90,9 +109,11 @@
     apply: function (d) {
       if (Array.isArray(d.games) && d.games.length) {
         w.ILLU.games = d.games.map(function (g) {
+          var L = w.ILLU.pickLang;
           return {
-            id: g.slug, name: g.name, mech: g.mech, rtp: g.rtp, max: g.max_win, vol: g.volatility,
-            tags: g.tags || [], grid: g.grid, lines: g.lines || '', release: g.release, desc: g.description,
+            id: g.slug, name: L(g.name, g.name_en), mech: g.mech, rtp: g.rtp, max: g.max_win, vol: g.volatility,
+            tags: g.tags || [], grid: g.grid, lines: L(g.lines || '', g.lines_en),
+            release: L(g.release, g.release_en), desc: L(g.description, g.description_en),
             play: g.play_url || '', coverL: g.cover_landscape, coverP: g.cover_portrait, video: g.video,
             videoP: g.video_portrait || '', blocks: g.blocks || [],
             promo: g.promo_url || '', docs: g.docs_url || '', certs: g.certs_url || ''
@@ -100,13 +121,26 @@
         });
       }
       if (Array.isArray(d.mechanics) && d.mechanics.length) {
-        w.ILLU.mechs = d.mechanics.map(function (m) { return m.name; });
+        var L = w.ILLU.pickLang;
+        /* Название механики — ключ, по которому игры с ней связаны, поэтому
+           переводим и ключ, и игры разом. */
+        w.ILLU.mechs = d.mechanics.map(function (m) { return L(m.name, m.name_en); });
         w.ILLU.mechShort = {};
         d.mechanics.forEach(function (m) {
-          if (m.short_name) w.ILLU.mechShort[m.name] = m.short_name;
-          if (m.description) w.ILLU.mechAbout[m.name] = m.description;
+          var name = L(m.name, m.name_en);
+          var short = L(m.short_name, m.short_name_en);
+          if (short) w.ILLU.mechShort[name] = short;
+          var about = L(m.description, m.description_en);
+          if (about) w.ILLU.mechAbout[name] = about;
         });
+        if (Array.isArray(d.games) && d.games.length) {
+          var byRu = {};
+          d.mechanics.forEach(function (m) { byRu[m.name] = L(m.name, m.name_en); });
+          w.ILLU.games.forEach(function (g, i) { g.mech = byRu[d.games[i].mech] || g.mech; });
+        }
       }
+      /* Открытые вакансии: нужны только странице карьеры, но приходят в общем ответе. */
+      w.ILLU.vacancies = Array.isArray(d.vacancies) ? d.vacancies : [];
       w.ILLU.settings = d.settings || {};
     },
 

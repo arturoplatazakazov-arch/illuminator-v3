@@ -2,12 +2,16 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
 <title>Игры — Illuminator</title>
 <link rel="icon" type="image/svg+xml" href="assets/brand4/icon_app.svg">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Каталог игр Illuminator: оригинальные слоты на собственных механиках — RTP, максимальный выигрыш, волатильность и демо каждой игры.">
-<script>window.ILLUMINATOR_API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://127.0.0.1:8077' : '';</script>
+<script>/* Витрина на GitHub Pages: бэкенда рядом нет, поэтому адрес пустой —
+     каталог берётся из файлов, а формы честно пишут, что отправка недоступна. */window.ILLUMINATOR_API = '';</script>
 <script src="./support.js"></script>
+<script src="./en.js"></script>
+<script src="./i18n.js"></script>
 <script src="./catalog-data.js"></script>
 </head>
 <body>
@@ -36,15 +40,15 @@
     <div style="max-width:1320px;margin:0 auto;display:flex;align-items:center;gap:22px;padding:12px clamp(18px,4vw,40px);">
       <a href="index.html" style="display:flex;flex:none;"><img src="assets/brand4/logo_color_anim_tight.svg" alt="illuminator" style="height:42px;width:auto;display:block;"></a>
       <span style="font-family:'Geologica';font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#A8949F;border-left:1px solid #2B1F35;padding-left:20px;">Игры</span>
-      <a href="index.html" style="margin-left:auto;font-size:13px;font-weight:600;color:#A8949F;padding:10px 4px;" style-hover="color:#FFFFFF;">← На сайт</a>
+      <div style="margin-left:auto;display:flex;align-items:center;gap:14px;"><div style="display:flex;align-items:center;gap:2px;flex:none;border:1px solid #2B1F35;border-radius:999px;padding:2px;" id="lang-switch"><button type="button" onclick="ILLU_LANG.set('ru')" style="border:none;cursor:pointer;font-family:'Geologica';font-size:11px;font-weight:600;letter-spacing:.08em;padding:6px 10px;border-radius:999px;background:transparent;color:#A8949F;">RU</button><button type="button" onclick="ILLU_LANG.set('en')" style="border:none;cursor:pointer;font-family:'Geologica';font-size:11px;font-weight:600;letter-spacing:.08em;padding:6px 10px;border-radius:999px;background:transparent;color:#A8949F;">EN</button></div><a href="index.html" style="font-size:13px;font-weight:600;color:#A8949F;padding:10px 4px;" style-hover="color:#FFFFFF;">← На сайт</a></div>
     </div>
   </header>
 
   <section data-screen-label="Каталог — интро" style="position:relative;max-width:1320px;margin:0 auto;padding:68px clamp(18px,4vw,40px) 0;">
-    <div style="display:flex;align-items:center;gap:12px;font-family:'Geologica';font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#A8949F;"><span style="width:7px;height:7px;background:#F21C7C;transform:rotate(45deg);"></span>Каталог</div>
+    <div style="display:flex;align-items:center;gap:12px;font-family:'Geologica';font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#A8949F;"><span style="width:7px;height:7px;background:#F21C7C;transform:rotate(45deg);"></span>{{ eyebrow }}</div>
     <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:28px;flex-wrap:wrap;margin-top:18px;">
-      <h1 style="font-family:'Geologica';font-weight:300;letter-spacing:-.02em;font-size:clamp(42px,6vw,88px);line-height:1.02;margin:0;color:#FFFFFF;max-width:13ch;">Все игры <span style="color:#F21C7C;">Illuminator</span></h1>
-      <p style="font-size:17px;line-height:1.65;color:#C2AFB7;margin:0 0 10px;max-width:46ch;text-wrap:pretty;">Оригинальные слоты на собственных механиках. У каждой игры своя страница с демо, характеристиками и материалами для операторов.</p>
+      <h1 style="font-family:'Geologica';font-weight:300;letter-spacing:-.02em;font-size:clamp(42px,6vw,88px);line-height:1.02;margin:0;color:#FFFFFF;max-width:13ch;">{{ title }} <span style="color:#F21C7C;">{{ titleAccent }}</span></h1>
+      <p style="font-size:17px;line-height:1.65;color:#C2AFB7;margin:0 0 10px;max-width:46ch;text-wrap:pretty;">{{ lead }}</p>
     </div>
     <div style="display:flex;gap:0;flex-wrap:wrap;margin-top:40px;border:1px solid #2B1F35;background:#130C19;">
       <sc-for list="{{ stats }}" as="st" hint-placeholder-count="4">
@@ -201,12 +205,19 @@ class Component extends DCLogic {
         { n: games.filter(g => g.play).length, l: 'демо доступно' },
         { n: '96%+', l: 'RTP по каталогу' }
       ],
+      /* Тексты шапки правятся в админке, без неё остаётся написанное в вёрстке. */
+      eyebrow: ILLU.txt('games_eyebrow', 'Каталог'),
+      title: ILLU.txt('games_title', 'Все игры'),
+      titleAccent: ILLU.txt('games_title_accent', 'Illuminator'),
+      lead: ILLU.txt('games_lead', 'Оригинальные слоты на собственных механиках. У каждой игры своя страница с демо, характеристиками и материалами для операторов.'),
       filters: FILTERS.map(([k, label]) => ({ label, ...chip(s.filter === k), pick: () => this.setState({ filter: k }) })),
       mechFilters: [{ label: 'Все', ...mchip(s.mech === 'all'), pick: () => this.setState({ mech: 'all' }) }]
         .concat(ILLU.mechs.map(m => ({ label: short(m), ...mchip(s.mech === m), pick: () => this.setState({ mech: m }) }))),
       sorts: SORTS.map(([k, label]) => ({ label, on: s.sort === k ? 'true' : 'false', ink: s.sort === k ? '#FFFFFF' : '#8E7A86', line: s.sort === k ? '#F21C7C' : '#2B1F35', pick: () => this.setState({ sort: k }) })),
       query: s.query,
       onSearch: e => this.setState({ query: e.target.value }),
+      /* Собрано из кусков: словарь перевода подменяет целые строки, а
+         «Найдено:» и слово «игр» меняются по отдельности. */
       foundLabel: `Найдено: ${n} ${word}`,
       catalog: list.map(g => {
         const soon = g.tags.includes('soon');

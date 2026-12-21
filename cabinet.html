@@ -2,11 +2,16 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
 <title>Кабинет оператора — Illuminator</title>
 <link rel="icon" type="image/svg+xml" href="assets/brand4/icon_app.svg">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>window.ILLUMINATOR_API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://127.0.0.1:8077' : '';</script>
+<script>/* Витрина на GitHub Pages: бэкенда рядом нет, поэтому адрес пустой —
+     каталог берётся из файлов, а формы честно пишут, что отправка недоступна. */window.ILLUMINATOR_API = '';</script>
 <script src="./support.js"></script>
+<script src="./en.js"></script>
+<script src="./i18n.js"></script>
+<script src="./catalog-data.js"></script>
 <script>
 (function(){if(!window.matchMedia||!matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 function fix(r){(r.querySelectorAll?r.querySelectorAll('img[src*="_anim"]'):[]).forEach(function(i){i.src=i.getAttribute('src').replace('_anim','');});}
@@ -46,6 +51,7 @@ document.addEventListener('DOMContentLoaded',function(){fix(document);});})();
       <a href="index.html" style="display:flex;align-items:center;flex:none;"><img src="assets/brand4/logo_color_anim_tight.svg" alt="illuminator" style="height:40px;width:auto;display:block;"></a>
       <span style="font-family:'Geologica';font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#A8949F;border-left:1px solid #2B1F35;padding-left:20px;">Кабинет оператора</span>
       <div style="margin-left:auto;display:flex;gap:10px;align-items:center;">
+        <div style="display:flex;align-items:center;gap:2px;flex:none;border:1px solid #2B1F35;border-radius:999px;padding:2px;" id="lang-switch"><button type="button" onclick="ILLU_LANG.set('ru')" style="border:none;cursor:pointer;font-family:'Geologica';font-size:11px;font-weight:600;letter-spacing:.08em;padding:6px 10px;border-radius:999px;background:transparent;color:#A8949F;">RU</button><button type="button" onclick="ILLU_LANG.set('en')" style="border:none;cursor:pointer;font-family:'Geologica';font-size:11px;font-weight:600;letter-spacing:.08em;padding:6px 10px;border-radius:999px;background:transparent;color:#A8949F;">EN</button></div>
         <a href="index.html" style="font-size:13px;font-weight:600;color:#A8949F;padding:10px 14px;" style-hover="color:#FFFFFF;">← На сайт</a>
         <a href="#contacts" style="font-family:'Geologica';font-style:normal;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:11px 24px;background:#D8126E;color:#FFFFFF;border-radius:999px;" style-hover="background:#FFFFFF;color:#000;">Контакты</a>
       </div>
@@ -72,8 +78,8 @@ document.addEventListener('DOMContentLoaded',function(){fix(document);});})();
 
     <main style="min-width:0;padding:48px 0 20px;">
       <div style="padding-bottom:40px;">
-        <h1 style="font-family:'Geologica';font-style:normal;font-weight:300;text-transform:none;letter-spacing:-.015em;font-size:clamp(38px,5vw,72px);line-height:1.02;letter-spacing:-.01em;margin:0;color:#FFFFFF;">Всё для запуска <span style="color:#F21C7C;">наших игр</span></h1>
-        <p style="font-size:16px;line-height:1.6;color:#B09CA6;margin:18px 0 0;max-width:60ch;">Подключение, промо-инструменты, ассеты и техническая спецификация — на одной странице.</p>
+        <h1 style="font-family:'Geologica';font-style:normal;font-weight:300;text-transform:none;letter-spacing:-.015em;font-size:clamp(38px,5vw,72px);line-height:1.02;letter-spacing:-.01em;margin:0;color:#FFFFFF;">{{ title }} <span style="color:#F21C7C;">{{ titleAccent }}</span></h1>
+        <p style="font-size:16px;line-height:1.6;color:#B09CA6;margin:18px 0 0;max-width:60ch;">{{ lead }}</p>
       </div>
 
       <section id="connect" data-sec="connect" data-screen-label="08.1 Подключение" style="padding:56px 0;border-top:1px solid #241830;">
@@ -420,9 +426,15 @@ class Component extends DCLogic {
       const r = await fetch(API + '/content', { headers: { Accept: 'application/json' } });
       if (!r.ok) return;
       const d = await r.json();
+      /* Тексты шапки берём до проверки каталога: они приходят тем же ответом. */
+      ILLU.settings = d.settings || {};
+      this.setState({ now: Date.now() });
       if (!Array.isArray(d.games) || !d.games.length) return;
+      /* На английской версии берём «_en», пустое поле — остаётся русское. */
+      const EN = !!(window.ILLU_LANG && ILLU_LANG.now === 'en');
       GAMES = d.games.map(g => ({
-        id: g.slug, name: g.name, mech: g.mech, rtp: g.rtp, vol: VOL_RU[g.volatility] || 'средняя',
+        id: g.slug, name: (EN && g.name_en) ? g.name_en : g.name,
+        mech: g.mech, rtp: g.rtp, vol: VOL_RU[g.volatility] || 'средняя',
         grid: g.grid, max: g.max_win, soon: (g.tags || []).includes('soon')
       }));
       for (const g of d.games) COVERS[g.slug] = g.cover_landscape;
@@ -538,6 +550,10 @@ class Component extends DCLogic {
 
     return {
       showSidebar: desktop, showChips: !desktop, layoutCols: desktop ? '220px minmax(0,1fr)' : 'minmax(0,1fr)', nav,
+      /* Тексты шапки правятся в админке, без неё остаётся написанное в вёрстке. */
+      title: ILLU.txt('cabinet_title', 'Всё для запуска'),
+      titleAccent: ILLU.txt('cabinet_title_accent', 'наших игр'),
+      lead: ILLU.txt('cabinet_lead', 'Подключение, промо-инструменты, ассеты и техническая спецификация — на одной странице.'),
       steps: [
         { n: '1', title: 'Знакомство', text: 'Созваниваемся, показываем каталог и демо, подбираем игры под ваши рынки. Подписываем договор и NDA.' },
         { n: '2', title: 'Интеграция', text: 'Подключаете один API — напрямую или через агрегатор. Выдаём тестовый стенд, документацию и инженера на связи.' },

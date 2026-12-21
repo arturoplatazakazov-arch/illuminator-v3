@@ -2,11 +2,16 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
 <title>Карьера — Illuminator</title>
 <link rel="icon" type="image/svg+xml" href="assets/brand4/icon_app.svg">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>window.ILLUMINATOR_API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://127.0.0.1:8077' : '';</script>
+<script>/* Витрина на GitHub Pages: бэкенда рядом нет, поэтому адрес пустой —
+     каталог берётся из файлов, а формы честно пишут, что отправка недоступна. */window.ILLUMINATOR_API = '';</script>
 <script src="./support.js"></script>
+<script src="./en.js"></script>
+<script src="./i18n.js"></script>
+<script src="./catalog-data.js"></script>
 <script>
 (function(){if(!window.matchMedia||!matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 function fix(r){(r.querySelectorAll?r.querySelectorAll('img[src*="_anim"]'):[]).forEach(function(i){i.src=i.getAttribute('src').replace('_anim','');});}
@@ -43,17 +48,33 @@ document.addEventListener('DOMContentLoaded',function(){fix(document);});})();
     <div style="max-width:1320px;margin:0 auto;display:flex;align-items:center;gap:22px;padding:12px clamp(18px,4vw,40px);">
       <a href="index.html" style="display:flex;flex:none;"><img src="assets/brand4/logo_color_anim_tight.svg" alt="illuminator" style="height:42px;width:auto;display:block;"></a>
       <span style="font-family:'Geologica';font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#A8949F;border-left:1px solid #2B1F35;padding-left:20px;">Карьера</span>
-      <a href="index.html" style="margin-left:auto;font-size:13px;font-weight:600;color:#A8949F;padding:10px 4px;" style-hover="color:#FFFFFF;">← На сайт</a>
+      <div style="margin-left:auto;display:flex;align-items:center;gap:14px;"><div style="display:flex;align-items:center;gap:2px;flex:none;border:1px solid #2B1F35;border-radius:999px;padding:2px;" id="lang-switch"><button type="button" onclick="ILLU_LANG.set('ru')" style="border:none;cursor:pointer;font-family:'Geologica';font-size:11px;font-weight:600;letter-spacing:.08em;padding:6px 10px;border-radius:999px;background:transparent;color:#A8949F;">RU</button><button type="button" onclick="ILLU_LANG.set('en')" style="border:none;cursor:pointer;font-family:'Geologica';font-size:11px;font-weight:600;letter-spacing:.08em;padding:6px 10px;border-radius:999px;background:transparent;color:#A8949F;">EN</button></div><a href="index.html" style="font-size:13px;font-weight:600;color:#A8949F;padding:10px 4px;" style-hover="color:#FFFFFF;">← На сайт</a></div>
     </div>
   </header>
 
   <section data-screen-label="Карьера — интро" style="position:relative;max-width:1320px;margin:0 auto;padding:72px clamp(18px,4vw,40px) 40px;">
-    <div style="display:flex;align-items:center;gap:12px;font-family:'Geologica';font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#A8949F;"><span style="width:7px;height:7px;background:#F21C7C;transform:rotate(45deg);"></span>Карьера в Illuminator</div>
-    <h1 style="font-family:'Geologica';font-style:normal;font-weight:300;text-transform:none;letter-spacing:-.015em;font-size:clamp(42px,6vw,92px);line-height:1.02;letter-spacing:-.02em;margin:18px 0 0;color:#FFFFFF;max-width:14ch;">Зажигайте миры <span style="background:linear-gradient(90deg,#E81EE0,#F21C7C 35%,#F7603E 65%,#FBC662);-webkit-background-clip:text;background-clip:text;color:transparent;">вместе с нами</span></h1>
-    <p style="font-size:17px;line-height:1.65;color:#C2AFB7;margin:22px 0 0;max-width:56ch;text-wrap:pretty;">Нет подходящей вакансии? Расскажите о себе — мы читаем каждый отклик и возвращаемся с ответом в течение 5 рабочих дней.</p>
+    <div style="display:flex;align-items:center;gap:12px;font-family:'Geologica';font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#A8949F;"><span style="width:7px;height:7px;background:#F21C7C;transform:rotate(45deg);"></span>{{ eyebrow }}</div>
+    <h1 style="font-family:'Geologica';font-style:normal;font-weight:300;text-transform:none;letter-spacing:-.015em;font-size:clamp(42px,6vw,92px);line-height:1.02;letter-spacing:-.02em;margin:18px 0 0;color:#FFFFFF;max-width:14ch;">{{ title }} <span style="background:linear-gradient(90deg,#E81EE0,#F21C7C 35%,#F7603E 65%,#FBC662);-webkit-background-clip:text;background-clip:text;color:transparent;">{{ titleAccent }}</span></h1>
+    <p style="font-size:17px;line-height:1.65;color:#C2AFB7;margin:22px 0 0;max-width:56ch;text-wrap:pretty;">{{ lead }}</p>
   </section>
 
-  <section data-screen-label="Карьера — форма" style="position:relative;max-width:1320px;margin:0 auto;padding:20px clamp(18px,4vw,40px) 96px;display:grid;grid-template-columns:{{ cols }};gap:clamp(28px,4vw,56px);align-items:start;">
+  <sc-if value="{{ hasVacancies }}" hint-placeholder-val="{{ false }}">
+    <section id="jobs" data-screen-label="Карьера — вакансии" style="position:relative;max-width:1320px;margin:0 auto;padding:8px clamp(18px,4vw,40px) 16px;">
+      <div style="display:flex;align-items:center;gap:12px;font-family:'Geologica';font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#A8949F;"><span style="width:7px;height:7px;background:#F21C7C;transform:rotate(45deg);"></span>Открытые вакансии</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:22px;">
+        <sc-for list="{{ vacancies }}" as="v" hint-placeholder-count="2">
+          <article style="background:#130C19;border:1px solid #2B1F35;padding:24px;display:flex;flex-direction:column;gap:12px;">
+            <h2 style="font-family:'Geologica';font-style:normal;font-weight:300;letter-spacing:-.015em;font-size:24px;line-height:1.1;margin:0;color:#FFFFFF;">{{ v.title }}</h2>
+            <div style="font-size:13px;color:#A8949F;">{{ v.meta }}</div>
+            <p style="font-size:14px;line-height:1.6;color:#B09CA6;margin:0;white-space:pre-line;">{{ v.desc }}</p>
+            <button onClick="{{ v.apply }}" style="align-self:flex-start;margin-top:4px;font-family:'Geologica';font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:12px 20px;border:1px solid #F21C7C;background:transparent;color:#F21C7C;cursor:pointer;border-radius:999px;" style-hover="background:#D8126E;color:#FFFFFF;">Откликнуться</button>
+          </article>
+        </sc-for>
+      </div>
+    </section>
+  </sc-if>
+
+  <section id="form" data-screen-label="Карьера — форма" style="position:relative;max-width:1320px;margin:0 auto;padding:20px clamp(18px,4vw,40px) 96px;display:grid;grid-template-columns:{{ cols }};gap:clamp(28px,4vw,56px);align-items:start;">
     <aside style="position:{{ asidePos }};top:96px;display:flex;flex-direction:column;gap:24px;">
       <div style="background:#130C19;border:1px solid #2B1F35;padding:26px;">
         <div style="font-family:'Geologica';font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#F21C7C;">Как мы нанимаем</div>
@@ -114,6 +135,9 @@ document.addEventListener('DOMContentLoaded',function(){fix(document);});})();
                     <button onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="font-size:13px;font-weight:600;padding:11px 16px;cursor:pointer;background:{{ o.bg }};color:{{ o.ink }};border:1px solid {{ o.line }};transition:all .2s;border-radius:999px;">{{ o.label }}</button>
                   </sc-for>
                 </div>
+                <sc-if value="{{ roleOther }}" hint-placeholder-val="{{ false }}">
+                  <input value="{{ roleOtherValue }}" onInput="{{ onRoleOther }}" placeholder="Напишите, чем хотите заниматься" aria-label="Своё направление" style="width:100%;padding:13px 16px;border:1px solid {{ roleOtherLine }};background:#130C19;color:#F6ECE6;font-family:'Ysabeau Office';font-size:15px;outline:none;" style-focus="border-color:#F21C7C;">
+                </sc-if>
                 <sc-if value="{{ roleErr }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:#F7603E;">Выберите направление</span></sc-if>
               </div>
               <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:22px;">
@@ -207,8 +231,14 @@ const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 const API = window.ILLUMINATOR_API ? window.ILLUMINATOR_API.replace(/\/$/, '') + '/api/v1' : '';
 
 class Component extends DCLogic {
-  state = { W: window.innerWidth, name: '', email: '', contact: '', city: '', role: '', level: '', exp: '', formats: [], salary: '', link: '', file: null, about: '', consent: false, tried: false, sent: false, drag: false, sending: false, netErr: '' };
-  componentDidMount() { this._rs = () => this.setState({ W: window.innerWidth }); window.addEventListener('resize', this._rs); requestAnimationFrame(this._rs); }
+  state = { W: window.innerWidth, name: '', email: '', contact: '', city: '', role: '', roleOther: '', level: '', exp: '', formats: [], salary: '', link: '', file: null, about: '', consent: false, tried: false, sent: false, drag: false, sending: false, netErr: '' };
+  componentDidMount() {
+    this._rs = () => this.setState({ W: window.innerWidth });
+    window.addEventListener('resize', this._rs);
+    requestAnimationFrame(this._rs);
+    /* Каталог тут не нужен, но в том же ответе приходят тексты шапки. */
+    ILLU.load().then(() => this.setState({ loaded: true }));
+  }
   componentWillUnmount() { window.removeEventListener('resize', this._rs); }
   setFile(f) {
     if (!f) return;
@@ -227,7 +257,9 @@ class Component extends DCLogic {
     fd.append('email', s.email.trim());
     fd.append('contact', s.contact.trim());
     fd.append('city', s.city.trim());
-    fd.append('role', s.role);
+    /* В заявке важно само направление, а не слово «Другое». */
+    fd.append('role', s.role === 'Другое' && s.roleOther.trim()
+      ? 'Другое: ' + s.roleOther.trim() : s.role);
     fd.append('level', s.level);
     fd.append('experience', s.exp);
     fd.append('formats', s.formats.join(','));
@@ -243,12 +275,21 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state, W = s.W || 1280, wide = W >= 1000, t = s.tried;
     const set = k => e => this.setState({ [k]: e.target.value });
-    const req = [s.name.trim(), emailOk(s.email), s.role, s.exp, s.consent];
+    /* Вакансии приходят вместе с остальным содержимым сайта. */
+    const EN = ILLU.en();
+    const vacancies = (ILLU.vacancies || []).map(v => ({
+      ...v,
+      title: (EN && v.title_en) ? v.title_en : v.title,
+      desc: (EN && v.description_en) ? v.description_en : v.description,
+      location: (EN && v.location_en) ? v.location_en : v.location,
+    }));
+    const roleOk = s.role && (s.role !== 'Другое' || !!s.roleOther.trim());
+    const req = [s.name.trim(), emailOk(s.email), roleOk, s.exp, s.consent];
     const progress = Math.round(req.filter(Boolean).length / req.length * 100) + '%';
     const errs = [];
     if (!s.name.trim()) errs.push('имя');
     if (!emailOk(s.email)) errs.push('почту');
-    if (!s.role) errs.push('направление');
+    if (!roleOk) errs.push('направление');
     if (!s.exp) errs.push('опыт');
     if (!s.consent) errs.push('согласие');
     const field = (k, label, type, ph, ac, required, errText) => ({
@@ -260,6 +301,26 @@ class Component extends DCLogic {
     const seg = on => ({ bg: on ? ACC : 'transparent', ink: on ? '#0B0710' : '#B09CA6' });
     return {
       cols: wide ? '340px minmax(0,1fr)' : 'minmax(0,1fr)', asidePos: wide ? 'sticky' : 'static',
+      /* Открытые вакансии приходят из админки; нет ни одной — блока нет. */
+      hasVacancies: vacancies.length > 0,
+      vacancies: vacancies.map(v => ({
+        title: v.title,
+        meta: [v.role, v.level, (v.formats || []).join(' / '), v.location].filter(Boolean).join(' · '),
+        desc: v.desc,
+        /* Отклик на конкретную вакансию: подставляем направление и ведём к анкете. */
+        apply: () => {
+          const known = ROLES.includes(v.role);
+          this.setState({ role: known ? v.role : 'Другое', roleOther: known ? '' : (v.role || v.title) });
+          const box = document.getElementById('form');
+          if (box) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        },
+      })),
+
+      /* Тексты шапки правятся в админке, без неё остаётся написанное в вёрстке. */
+      eyebrow: ILLU.txt('career_eyebrow', 'Карьера в Illuminator'),
+      title: ILLU.txt('career_title', 'Зажигайте миры'),
+      titleAccent: ILLU.txt('career_title_accent', 'вместе с нами'),
+      lead: ILLU.txt('career_lead', 'Нет подходящей вакансии? Расскажите о себе — мы читаем каждый отклик и возвращаемся с ответом в течение 5 рабочих дней.'),
       process: [
         { n: '1', t: 'Отклик', d: 'Читаем каждую анкету — ответим в течение 5 рабочих дней.' },
         { n: '2', t: 'Знакомство', d: '30 минут онлайн с командой направления.' },
@@ -267,7 +328,7 @@ class Component extends DCLogic {
         { n: '4', t: 'Оффер', d: 'Финальная встреча и предложение.' }
       ],
       sent: s.sent, formOn: !s.sent, firstName: s.name.trim().split(' ')[0] || '', email: s.email,
-      reset: () => this.setState({ sent: false, tried: false, name: '', email: '', contact: '', city: '', role: '', level: '', exp: '', formats: [], salary: '', link: '', file: null, about: '', consent: false, netErr: '' }),
+      reset: () => this.setState({ sent: false, tried: false, name: '', email: '', contact: '', city: '', role: '', roleOther: '', level: '', exp: '', formats: [], salary: '', link: '', file: null, about: '', consent: false, netErr: '' }),
       progress,
       contactFields: [
         field('name', 'Имя и фамилия', 'text', 'Анна Смирнова', 'name', true, 'Укажите имя'),
@@ -276,7 +337,12 @@ class Component extends DCLogic {
         field('city', 'Город / часовой пояс', 'text', 'Москва, UTC+3', 'address-level2', false, '')
       ],
       roles: ROLES.map(r => chip(s.role === r, { label: r, pick: () => this.setState({ role: r }) })),
-      roleErr: t && !s.role,
+      /* «Другое» без расшифровки ничего не говорит — спрашиваем, что именно. */
+      roleOther: s.role === 'Другое',
+      roleOtherValue: s.roleOther,
+      roleOtherLine: t && s.role === 'Другое' && !s.roleOther.trim() ? ACC : '#2B1F35',
+      onRoleOther: e => this.setState({ roleOther: e.target.value }),
+      roleErr: t && !roleOk,
       levels: LEVELS.map(l => ({ label: l, ...seg(s.level === l), pick: () => this.setState({ level: s.level === l ? '' : l }) })),
       exps: EXPS.map(l => ({ label: l === 'Нет' || l === '5+' ? l : l, ...seg(s.exp === l), pick: () => this.setState({ exp: l }) })),
       expLine: t && !s.exp ? ACC : '#2B1F35',
