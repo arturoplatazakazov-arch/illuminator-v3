@@ -272,7 +272,7 @@ document.addEventListener('DOMContentLoaded',function(){fix(document);});})();
         <span style="position:absolute;left:0;top:0;width:100%;color:#988490;">{{ hintText }}</span>
       </div>
       <div style="display:flex;gap:22px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:6px;">
-        <button onClick="{{ onAgeYes }}" style="font-family:'Geologica';font-style:normal;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:13px 28px;border:none;background:#D8126E;color:#FFFFFF;cursor:pointer;border-radius:999px;" style-hover="background:#FFFFFF;">Мне есть 18</button>
+        <button onClick="{{ onAgeYes }}" style="font-family:'Geologica';font-style:normal;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:13px 28px;border:none;background:#D8126E;color:#FFFFFF;cursor:pointer;border-radius:999px;" style-hover="background:#FFFFFF;color:#0B0710;">Мне есть 18</button>
         <button onClick="{{ onAgeNo }}" style="font-family:'Ysabeau Office';font-size:13px;background:none;border:none;color:#8E7A86;cursor:pointer;text-decoration:underline;text-underline-offset:3px;">Мне нет 18</button>
       </div>
     </div>
@@ -556,7 +556,7 @@ document.addEventListener('DOMContentLoaded',function(){fix(document);});})();
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <input value="{{ rmEmail }}" onInput="{{ onRmEmail }}" placeholder="E-mail — сообщим первыми" aria-label="E-mail для уведомления о релизе" style="flex:1 1 220px;min-width:0;padding:16px 18px;border:1px solid {{ rmLine }};background:#130C19;color:#F6ECE6;font-family:'Ysabeau Office';font-size:15px;outline:none;border-radius:999px;" style-focus="border-color:#F21C7C;">
-            <button onClick="{{ onRmSub }}" style="font-family:'Geologica';font-style:normal;font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;flex:1 0 auto;padding:16px 28px;border:none;cursor:pointer;background:{{ rmBtnBg }};color:#000;border-radius:999px;" style-hover="background:#FFFFFF;">{{ rmBtn }}</button>
+            <button onClick="{{ onRmSub }}" style="font-family:'Geologica';font-style:normal;font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;flex:1 0 auto;padding:16px 28px;border:none;cursor:pointer;background:{{ rmBtnBg }};color:#000;border-radius:999px;" style-hover="background:#FFFFFF;color:#0B0710;">{{ rmBtn }}</button>
           </div>
           <sc-if value="{{ rmNote }}" hint-placeholder-val="{{ '' }}">
             <div role="alert" style="font-size:13px;color:#FFD8C6;margin-top:10px;">{{ rmNote }}</div>
@@ -637,7 +637,7 @@ document.addEventListener('DOMContentLoaded',function(){fix(document);});})();
       <p style="font-size:16px;color:#C2AFB7;margin:18px auto 0;max-width:46ch;">{{ contactLead }}</p>
       <div style="display:flex;gap:10px;justify-content:center;margin-top:32px;flex-wrap:wrap;">
         <input value="{{ cEmail }}" onInput="{{ onCEmail }}" placeholder="Ваш e-mail" aria-label="Ваш e-mail для связи" style="width:300px;max-width:100%;padding:17px 22px;border:1px solid {{ cLine }};background:rgba(10,10,10,.85);color:#F6ECE6;font-family:'Ysabeau Office';font-size:15px;outline:none;border-radius:999px;" style-focus="border-color:#F21C7C;">
-        <button onClick="{{ onContact }}" style="font-family:'Geologica';font-style:normal;font-size:16px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:17px 36px;border:none;cursor:pointer;background:#D8126E;color:#FFFFFF;border-radius:999px;" style-hover="background:#FFFFFF;">{{ contactLabel }}</button>
+        <button onClick="{{ onContact }}" style="font-family:'Geologica';font-style:normal;font-size:16px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:17px 36px;border:none;cursor:pointer;background:#D8126E;color:#FFFFFF;border-radius:999px;" style-hover="background:#FFFFFF;color:#0B0710;">{{ contactLabel }}</button>
       </div>
       <sc-if value="{{ cErr }}" hint-placeholder-val="{{ false }}">
         <div role="alert" style="font-size:13px;color:#FFD8C6;margin-top:12px;">Проверьте адрес почты.</div>
@@ -708,7 +708,7 @@ document.addEventListener('DOMContentLoaded',function(){fix(document);});})();
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:#8E7A86;">Волатильность
           <div style="display:flex;gap:4px;"><sc-for list="{{ mg.segs }}" as="sg" hint-placeholder-count="5"><img src="assets/brand4/spark.svg" alt="" style="width:19px;height:19px;display:block;opacity:{{ sg.op }};filter:{{ sg.f }};"></sc-for></div>
         </div>
-        <button onClick="{{ requestDemo }}" style="margin-top:6px;font-family:'Geologica';font-style:normal;font-size:16px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:17px 28px;border:none;cursor:pointer;background:#D8126E;color:#FFFFFF;border-radius:999px;" style-hover="background:#FFFFFF;">{{ demoLabel }}</button>
+        <button onClick="{{ requestDemo }}" style="margin-top:6px;font-family:'Geologica';font-style:normal;font-size:16px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:17px 28px;border:none;cursor:pointer;background:#D8126E;color:#FFFFFF;border-radius:999px;" style-hover="background:#FFFFFF;color:#0B0710;">{{ demoLabel }}</button>
         <a href="{{ mg.page }}" style="text-align:center;font-family:'Geologica';font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:15px 28px;border:1px solid #3A2B46;color:#F6ECE6;border-radius:999px;" style-hover="border-color:#F21C7C;">Страница игры и демо →</a>
       </div>
       <button onClick="{{ closeModal }}" aria-label="Закрыть" style="position:absolute;top:14px;right:14px;width:44px;height:44px;border:1px solid #3A2B46;background:rgba(11,7,16,.85);color:#FFFFFF;cursor:pointer;font-size:18px;border-radius:999px;" style-hover="border-color:#F21C7C;">✕</button>
@@ -1295,7 +1295,14 @@ class Component extends DCLogic {
           }
         }, 'FREE SPINS 7'),
         grid(kids),
-        E('div', { key: 'c', style: Object.assign({}, chip, { left: GW - 76, top: GH + 10, animation: 'chippop 4.2s ease-in-out infinite' }) }, 'HOLD & WIN'));
+        /* Под сеткой, по центру — как надпись «FREE SPINS» сверху. С прежними
+           координатами плашка ложилась поверх нижнего ряда и обрезалась краем. */
+        E('div', {
+          key: 'c', style: Object.assign({}, chip, {
+            left: '50%', top: 30 + GH + 12, transform: 'translateX(-50%)',
+            animation: 'chippop 4.2s ease-in-out infinite'
+          })
+        }, 'HOLD & WIN'));
     }
 
     /* 03 Три горшка копят прогресс, все три за бонус дают Grand */
