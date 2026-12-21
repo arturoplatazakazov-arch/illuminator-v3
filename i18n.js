@@ -89,7 +89,11 @@
     while ((node = tw.nextNode())) list.push(node);
     list.forEach(function (n) {
       var v = tr(n.nodeValue);
-      if (v !== null) n.nodeValue = v;
+      if (v === null) return;
+      /* Русский оригинал держим на самом узле: по нему возвращаемся обратно,
+         не перезагружая страницу. Узел уберут — уйдёт вместе с ним. */
+      n.__illuRu = n.nodeValue;
+      n.nodeValue = v;
     });
 
     var all = root.querySelectorAll ? root.querySelectorAll('*') : [];
@@ -100,9 +104,30 @@
         var v = el.getAttribute(a);
         if (!v) return;
         var t = tr(v);
-        if (t !== null) el.setAttribute(a, t);
+        if (t === null) return;
+        el.__illuRuAttrs = el.__illuRuAttrs || {};
+        el.__illuRuAttrs[a] = v;
+        el.setAttribute(a, t);
       });
     });
+  }
+
+  /* Возврат на русский: ставим обратно то, что запомнили при переводе. */
+  function restore() {
+    var tw = d.createTreeWalker(d.body, NodeFilter.SHOW_TEXT, null);
+    var node, list = [];
+    while ((node = tw.nextNode())) list.push(node);
+    list.forEach(function (n) {
+      if (n.__illuRu === undefined) return;
+      n.nodeValue = n.__illuRu;
+      delete n.__illuRu;
+    });
+    Array.prototype.forEach.call(d.querySelectorAll('*'), function (el) {
+      if (!el.__illuRuAttrs) return;
+      Object.keys(el.__illuRuAttrs).forEach(function (a) { el.setAttribute(a, el.__illuRuAttrs[a]); });
+      delete el.__illuRuAttrs;
+    });
+    if (titleRu !== null) { d.title = titleRu; titleRu = null; }
   }
 
   /*
@@ -130,24 +155,35 @@
     });
   }
 
+  var titleRu = null;
+
   function apply() {
     d.documentElement.lang = lang;
     markSwitch();
+    syncLinks();
     if (lang === 'ru') return;
     walk(d.body);
     var title = tr(d.title);
-    if (title !== null) d.title = title;
-    keepLang();
+    if (title !== null) {
+      if (titleRu === null) titleRu = d.title;
+      d.title = title;
+    }
   }
 
-  /* Ссылки внутри сайта уводили бы обратно на русский адрес. */
-  function keepLang() {
-    if (lang === 'ru') return;
+  /*
+   * Ссылки внутри сайта должны вести на страницу того же языка: иначе переход
+   * возвращал бы на русский. На русском метку, наоборот, убираем.
+   */
+  function syncLinks() {
     Array.prototype.forEach.call(d.querySelectorAll('a[href]'), function (a) {
       var href = a.getAttribute('href');
       if (!href || href[0] === '#' || /^(https?:|mailto:|tel:|javascript:)/i.test(href)) return;
-      if (/[?&]lang=/.test(href)) return;
-      a.setAttribute('href', href + (href.indexOf('?') === -1 ? '?' : '&') + 'lang=en');
+      var clean = href.replace(/([?&])lang=[a-z]*&?/, '$1').replace(/[?&]$/, '');
+      if (lang === 'ru') {
+        if (clean !== href) a.setAttribute('href', clean);
+        return;
+      }
+      a.setAttribute('href', clean + (clean.indexOf('?') === -1 ? '?' : '&') + 'lang=en');
     });
   }
 
@@ -171,17 +207,41 @@
         });
         /* Перерисовка могла заменить и уже переведённые узлы — и ссылки. */
         walk(d.body);
-        keepLang();
+        syncLinks();
       });
     }).observe(d.documentElement, { childList: true, subtree: true, characterData: true });
   }
 
+  /*
+   * Переключаем прямо на странице. Перезагрузка возвращала бы заставку и
+   * заново тянула всё содержимое — ради смены подписей это слишком дорого.
+   * Адрес правим без перехода, чтобы ссылкой поделились уже на нужном языке
+   * и сервер собрал для неё правильные теги.
+   */
   function set(next) {
     if (LANGS.indexOf(next) === -1 || next === lang) return;
-    try { localStorage.setItem(KEY, next); } catch (e) { /* ничего */ }
+    lang = next;
+    w.ILLU_LANG.now = lang;
+    try { localStorage.setItem(KEY, lang); } catch (e) { /* ничего */ }
+
     var u = new URL(location.href);
-    u.searchParams.set('lang', next);
-    location.href = u.toString();
+    if (lang === 'ru') u.searchParams.delete('lang'); else u.searchParams.set('lang', lang);
+    try { history.replaceState(null, '', u.toString()); } catch (e) { /* ничего */ }
+
+    if (lang === 'ru') restore();
+    /* Заголовок вкладки собирает сервер; он же кладёт рядом подпись на втором
+       языке — просто меняем их местами. */
+    var alt = d.querySelector('meta[name="illu-title-alt"]');
+    if (alt && alt.content) {
+      var was = d.title;
+      d.title = alt.content;
+      alt.content = was;
+      titleRu = null;
+    }
+    apply();
+    /* Тексты из базы приходят на обоих языках сразу — страницам остаётся
+       перерисоваться с нужным полем. */
+    if (typeof w.ILLU_RELANG === 'function') w.ILLU_RELANG();
   }
 
   w.ILLU_LANG = {

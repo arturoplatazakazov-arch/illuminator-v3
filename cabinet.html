@@ -420,6 +420,20 @@ class Component extends DCLogic {
     setTimeout(() => document.querySelectorAll('[data-sec]').forEach(el => this._io.observe(el)), 200);
   }
   /* Каталог кабинета — тот же, что на главной: берём его из API, если он есть. */
+  /* Каталог из ответа сервера. Отдельным методом, потому что при смене языка
+     его раскладывают заново — с теми же данными, но другим полем. */
+  applyGames(d) {
+    if (!Array.isArray(d.games) || !d.games.length) return;
+    /* На английской версии берём «_en», пустое поле — остаётся русское. */
+    const EN = !!(window.ILLU_LANG && ILLU_LANG.now === 'en');
+    GAMES = d.games.map(g => ({
+      id: g.slug, name: (EN && g.name_en) ? g.name_en : g.name,
+      mech: g.mech, rtp: g.rtp, vol: VOL_RU[g.volatility] || 'средняя',
+      grid: g.grid, max: g.max_win, soon: (g.tags || []).includes('soon')
+    }));
+    for (const g of d.games) COVERS[g.slug] = g.cover_landscape;
+    this.setState({ now: Date.now() });
+  }
   async loadContent() {
     if (!API) return;
     try {
@@ -429,16 +443,9 @@ class Component extends DCLogic {
       /* Тексты шапки берём до проверки каталога: они приходят тем же ответом. */
       ILLU.settings = d.settings || {};
       this.setState({ now: Date.now() });
-      if (!Array.isArray(d.games) || !d.games.length) return;
-      /* На английской версии берём «_en», пустое поле — остаётся русское. */
-      const EN = !!(window.ILLU_LANG && ILLU_LANG.now === 'en');
-      GAMES = d.games.map(g => ({
-        id: g.slug, name: (EN && g.name_en) ? g.name_en : g.name,
-        mech: g.mech, rtp: g.rtp, vol: VOL_RU[g.volatility] || 'средняя',
-        grid: g.grid, max: g.max_win, soon: (g.tags || []).includes('soon')
-      }));
-      for (const g of d.games) COVERS[g.slug] = g.cover_landscape;
-      this.setState({ now: Date.now() });
+      /* Смена языка на месте: раскладываем тот же ответ заново. */
+      window.ILLU_RELANG = () => { this.applyGames(d); this.setState({ langTick: Date.now() }); };
+      this.applyGames(d);
     } catch { /* сервер молчит — остаётся каталог, зашитый в страницу */ }
   }
 

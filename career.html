@@ -238,6 +238,8 @@ class Component extends DCLogic {
     requestAnimationFrame(this._rs);
     /* Каталог тут не нужен, но в том же ответе приходят тексты шапки. */
     ILLU.load().then(() => this.setState({ loaded: true }));
+    /* Смена языка на месте: раскладываем тот же ответ заново и перерисовываемся. */
+    window.ILLU_RELANG = () => { ILLU.relang(); this.setState({ langTick: Date.now() }); };
   }
   componentWillUnmount() { window.removeEventListener('resize', this._rs); }
   setFile(f) {

@@ -822,7 +822,11 @@ async function apiSend(path, body) {
 
 /* Переносит ответ API в те же поля, которыми страница пользовалась до бэкенда,
    чтобы ни одна карточка не знала, откуда взялись данные. */
+/* Последний ответ сервера: при смене языка раскладываем его заново. */
+let LAST_CONTENT = null;
+
 function applyContent(d) {
+  LAST_CONTENT = d;
   /* На английской версии берём поле «_en», а если оно пустое — русское:
      пустой абзац хуже непереведённого. */
   const EN = !!(window.ILLU_LANG && ILLU_LANG.now === 'en');
@@ -1085,6 +1089,11 @@ class Component extends DCLogic {
       const data = await r.json();
       applyContent(data);
       this.setState({ contentFrom: 'api', siteSettings: data.settings || {} });
+      /* Смена языка на месте: тот же ответ, разложенный заново. */
+      window.ILLU_RELANG = () => {
+        if (LAST_CONTENT) applyContent(LAST_CONTENT);
+        this.setState({ langTick: Date.now() });
+      };
     } catch {
       /* сервер недоступен — остаётся каталог, зашитый в страницу */
     }

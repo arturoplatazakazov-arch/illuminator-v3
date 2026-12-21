@@ -269,6 +269,8 @@ class Component extends DCLogic {
     /* На телефоне смысла открывать десктопный вид нет — сразу мобильный. */
     if (window.innerWidth < 760) this.setState({ device: 'mob' });
     ILLU.load().then(() => this.setState({ ready: true }));
+    /* Смена языка на месте: раскладываем тот же ответ заново и перерисовываемся. */
+    window.ILLU_RELANG = () => { ILLU.relang(); this.setState({ langTick: Date.now() }); };
   }
   componentWillUnmount() { window.removeEventListener('resize', this._rs); }
 

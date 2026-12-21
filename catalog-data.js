@@ -106,7 +106,13 @@
 
     /* Ответ сервера переносим в те же поля, которыми страницы пользовались до
        бэкенда: ни одна карточка не знает, откуда взялись данные. */
+    /* Последний ответ сервера. Нужен, чтобы при смене языка разложить его
+       заново — вместо перезагрузки страницы. */
+    _last: null,
+    relang: function () { if (w.ILLU._last) w.ILLU.apply(w.ILLU._last); },
+
     apply: function (d) {
+      w.ILLU._last = d;
       if (Array.isArray(d.games) && d.games.length) {
         w.ILLU.games = d.games.map(function (g) {
           var L = w.ILLU.pickLang;
