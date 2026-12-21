@@ -105,6 +105,18 @@
     });
   }
 
+  /*
+   * Нажатие ловим на документе, а не вешаем обработчик на кнопку: шапку
+   * перерисовывает шаблонизатор страницы, и обработчик, повешенный на узел,
+   * пропал бы вместе с ним. Атрибут onclick в разметке он тоже не пропускает.
+   */
+  d.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest && e.target.closest('#lang-switch button');
+    if (!b) return;
+    e.preventDefault();
+    set((b.getAttribute('data-lang') || b.textContent || '').trim().toLowerCase());
+  });
+
   /* Активный язык в переключателе подсвечиваем здесь, чтобы разметка в пяти
      шапках осталась одинаковой и ничего не знала про текущий язык. */
   function markSwitch() {
@@ -139,15 +151,20 @@
     });
   }
 
-  /* Страницы перерисовываются после загрузки данных — ловим и новые куски. */
+  /*
+   * Страницы перерисовываются после загрузки данных. Следим и на русском:
+   * подсветку активного языка иначе стирало бы вместе с шапкой.
+   */
   function watch() {
-    if (lang === 'ru' || !w.MutationObserver) return;
+    if (!w.MutationObserver) return;
     var pending = false;
     new MutationObserver(function (list) {
       if (pending) return;
       pending = true;
       requestAnimationFrame(function () {
         pending = false;
+        markSwitch();
+        if (lang === 'ru') return;
         list.forEach(function (m) {
           Array.prototype.forEach.call(m.addedNodes, walk);
           if (m.type === 'characterData') walk(m.target);

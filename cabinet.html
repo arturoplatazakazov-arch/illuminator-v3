@@ -48,11 +48,11 @@ document.addEventListener('DOMContentLoaded',function(){fix(document);});})();
 
   <header data-screen-label="Шапка кабинета" style="position:sticky;top:0;z-index:50;background:rgba(11,7,16,.92);backdrop-filter:blur(14px);border-bottom:1px solid #241830;">
     <div style="max-width:1360px;margin:0 auto;display:flex;align-items:center;gap:22px;padding:16px clamp(18px,4vw,40px);">
-      <a href="index.html" style="display:flex;align-items:center;flex:none;"><img src="assets/brand4/logo_color_anim_tight.svg" alt="illuminator" style="height:40px;width:auto;display:block;"></a>
+      <a href="./" style="display:flex;align-items:center;flex:none;"><img src="assets/brand4/logo_color_anim_tight.svg" alt="illuminator" style="height:40px;width:auto;display:block;"></a>
       <span style="font-family:'Geologica';font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#A8949F;border-left:1px solid #2B1F35;padding-left:20px;">Кабинет оператора</span>
       <div style="margin-left:auto;display:flex;gap:10px;align-items:center;">
-        <div style="display:flex;align-items:center;gap:2px;flex:none;border:1px solid #2B1F35;border-radius:999px;padding:2px;" id="lang-switch"><button type="button" onclick="ILLU_LANG.set('ru')" style="border:none;cursor:pointer;font-family:'Geologica';font-size:11px;font-weight:600;letter-spacing:.08em;padding:6px 10px;border-radius:999px;background:transparent;color:#A8949F;">RU</button><button type="button" onclick="ILLU_LANG.set('en')" style="border:none;cursor:pointer;font-family:'Geologica';font-size:11px;font-weight:600;letter-spacing:.08em;padding:6px 10px;border-radius:999px;background:transparent;color:#A8949F;">EN</button></div>
-        <a href="index.html" style="font-size:13px;font-weight:600;color:#A8949F;padding:10px 14px;" style-hover="color:#FFFFFF;">← На сайт</a>
+        <div style="display:flex;align-items:center;gap:2px;flex:none;border:1px solid #2B1F35;border-radius:999px;padding:2px;" id="lang-switch"><button type="button" data-lang="ru" style="border:none;cursor:pointer;font-family:'Geologica';font-size:11px;font-weight:600;letter-spacing:.08em;padding:6px 10px;border-radius:999px;background:transparent;color:#A8949F;">RU</button><button type="button" data-lang="en" style="border:none;cursor:pointer;font-family:'Geologica';font-size:11px;font-weight:600;letter-spacing:.08em;padding:6px 10px;border-radius:999px;background:transparent;color:#A8949F;">EN</button></div>
+        <a href="./" style="font-size:13px;font-weight:600;color:#A8949F;padding:10px 14px;" style-hover="color:#FFFFFF;">← На сайт</a>
         <a href="#contacts" style="font-family:'Geologica';font-style:normal;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:11px 24px;background:#D8126E;color:#FFFFFF;border-radius:999px;" style-hover="background:#FFFFFF;color:#000;">Контакты</a>
       </div>
     </div>
@@ -361,7 +361,7 @@ document.addEventListener('DOMContentLoaded',function(){fix(document);});})();
         </div>
       </div>
       <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:24px;">
-        <a href="index.html" style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;padding:10px 16px;border:1px solid #3A2B46;color:#F6ECE6;" style-hover="border-color:#F21C7C;color:#FFFFFF;"><span style="width:7px;height:7px;background:#F21C7C;transform:rotate(45deg);"></span>Показать заставку</a>
+        <a href="./?intro=1" style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;padding:10px 16px;border:1px solid #3A2B46;color:#F6ECE6;" style-hover="border-color:#F21C7C;color:#FFFFFF;"><span style="width:7px;height:7px;background:#F21C7C;transform:rotate(45deg);"></span>Показать заставку</a>
         <span style="margin-left:auto;font-family:'Geologica';font-size:11px;letter-spacing:.08em;color:#9A8692;">© 2026 Illuminator</span>
       </div>
     </div>
@@ -624,9 +624,9 @@ class Component extends DCLogic {
         this.showToast('Открываем почтовое приложение…');
       },
       footCols: [
-        { title: 'Игры', links: [{ label: 'Каталог', href: 'index.html#catalog' }, { label: 'Механики', href: 'index.html#mechanics' }, { label: 'Роадмап', href: 'index.html#roadmap' }] },
+        { title: 'Игры', links: [{ label: 'Каталог', href: './#catalog' }, { label: 'Механики', href: './#mechanics' }, { label: 'Роадмап', href: './#roadmap' }] },
         { title: 'Операторам', links: [{ label: 'Подключение', href: '#connect' }, { label: 'Ассеты', href: '#assets' }, { label: 'Спецификация', href: '#spec' }] },
-        { title: 'Студия', links: [{ label: 'О нас', href: 'index.html#hero' }, { label: 'Пресса', href: '#contacts' }, { label: 'Карьера', href: 'career.html' }, { label: 'Контакты', href: '#contacts' }] },
+        { title: 'Студия', links: [{ label: 'О нас', href: './#hero' }, { label: 'Пресса', href: '#contacts' }, { label: 'Карьера', href: 'career' }, { label: 'Контакты', href: '#contacts' }] },
         { title: 'Правовое', links: [{ label: 'Политика конфиденциальности', href: '#' }, { label: 'Условия использования', href: '#' }, { label: 'Ответственная игра', href: '#' }] }
       ],
       toastOn: !!s.toast, toast: s.toast

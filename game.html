@@ -38,9 +38,9 @@
 
   <header data-screen-label="Шапка" style="position:sticky;top:0;z-index:50;background:rgba(11,7,16,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #241830;">
     <div style="max-width:1320px;margin:0 auto;display:flex;align-items:center;gap:22px;padding:12px clamp(18px,4vw,40px);">
-      <a href="index.html" style="display:flex;flex:none;"><img src="assets/brand4/logo_color_anim_tight.svg" alt="illuminator" style="height:42px;width:auto;display:block;"></a>
+      <a href="./" style="display:flex;flex:none;"><img src="assets/brand4/logo_color_anim_tight.svg" alt="illuminator" style="height:42px;width:auto;display:block;"></a>
       <span style="font-family:'Geologica';font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#A8949F;border-left:1px solid #2B1F35;padding-left:20px;">Игра</span>
-      <div style="margin-left:auto;display:flex;align-items:center;gap:14px;"><div style="display:flex;align-items:center;gap:2px;flex:none;border:1px solid #2B1F35;border-radius:999px;padding:2px;" id="lang-switch"><button type="button" onclick="ILLU_LANG.set('ru')" style="border:none;cursor:pointer;font-family:'Geologica';font-size:11px;font-weight:600;letter-spacing:.08em;padding:6px 10px;border-radius:999px;background:transparent;color:#A8949F;">RU</button><button type="button" onclick="ILLU_LANG.set('en')" style="border:none;cursor:pointer;font-family:'Geologica';font-size:11px;font-weight:600;letter-spacing:.08em;padding:6px 10px;border-radius:999px;background:transparent;color:#A8949F;">EN</button></div><a href="games.html" style="font-size:13px;font-weight:600;color:#A8949F;padding:10px 4px;" style-hover="color:#FFFFFF;">← Все игры</a></div>
+      <div style="margin-left:auto;display:flex;align-items:center;gap:14px;"><div style="display:flex;align-items:center;gap:2px;flex:none;border:1px solid #2B1F35;border-radius:999px;padding:2px;" id="lang-switch"><button type="button" data-lang="ru" style="border:none;cursor:pointer;font-family:'Geologica';font-size:11px;font-weight:600;letter-spacing:.08em;padding:6px 10px;border-radius:999px;background:transparent;color:#A8949F;">RU</button><button type="button" data-lang="en" style="border:none;cursor:pointer;font-family:'Geologica';font-size:11px;font-weight:600;letter-spacing:.08em;padding:6px 10px;border-radius:999px;background:transparent;color:#A8949F;">EN</button></div><a href="games" style="font-size:13px;font-weight:600;color:#A8949F;padding:10px 4px;" style-hover="color:#FFFFFF;">← Все игры</a></div>
     </div>
   </header>
 
@@ -48,8 +48,8 @@
   <div>
     <section data-screen-label="Игра — заголовок" style="position:relative;max-width:1320px;margin:0 auto;padding:26px clamp(18px,4vw,40px) 0;">
       <nav aria-label="Хлебные крошки" style="display:flex;align-items:center;gap:10px;font-size:13px;color:#8E7A86;">
-        <a href="index.html" style="color:#8E7A86;" style-hover="color:#FFFFFF;">Главная</a><span>/</span>
-        <a href="games.html" style="color:#8E7A86;" style-hover="color:#FFFFFF;">Игры</a><span>/</span>
+        <a href="./" style="color:#8E7A86;" style-hover="color:#FFFFFF;">Главная</a><span>/</span>
+        <a href="games" style="color:#8E7A86;" style-hover="color:#FFFFFF;">Игры</a><span>/</span>
         <span style="color:#C2AFB7;">{{ g.name }}</span>
       </nav>
       <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:26px;flex-wrap:wrap;margin-top:22px;">
@@ -63,8 +63,8 @@
           <h1 style="font-family:'Geologica';font-weight:300;letter-spacing:-.02em;font-size:clamp(38px,5.4vw,76px);line-height:1.02;margin:14px 0 0;color:#FFFFFF;">{{ g.name }}</h1>
         </div>
         <div style="display:flex;gap:12px;flex-wrap:wrap;">
-          <a href="index.html#contact" style="font-family:'Geologica';font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:16px 26px;background:#D8126E;color:#FFFFFF;border-radius:999px;" style-hover="background:#FFFFFF;color:#0B0710;">Запросить интеграцию</a>
-          <a href="cabinet.html" style="font-family:'Geologica';font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:16px 26px;border:1px solid #3A2B46;color:#F6ECE6;border-radius:999px;" style-hover="border-color:#F21C7C;">Материалы</a>
+          <a href="./#contact" style="font-family:'Geologica';font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:16px 26px;background:#D8126E;color:#FFFFFF;border-radius:999px;" style-hover="background:#FFFFFF;color:#0B0710;">Запросить интеграцию</a>
+          <a href="cabinet" style="font-family:'Geologica';font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:16px 26px;border:1px solid #3A2B46;color:#F6ECE6;border-radius:999px;" style-hover="border-color:#F21C7C;">Материалы</a>
         </div>
       </div>
     </section>
@@ -112,7 +112,7 @@
                         <img src="assets/brand4/mark_color.svg" alt="" style="width:52px;opacity:.5;animation:glowpulse 3.4s ease-in-out infinite;">
                         <div style="font-family:'Geologica';font-weight:300;font-size:26px;color:#FFFFFF;">Демо готовится</div>
                         <p style="font-size:14px;color:#B09CA6;margin:0;max-width:40ch;line-height:1.55;">Игра выходит {{ g.release }}. Операторам сборку открываем раньше — напишите нам, и мы дадим доступ к стенду.</p>
-                        <a href="index.html#contact" style="margin-top:4px;font-size:13px;font-weight:600;padding:12px 22px;border:1px solid #3A2B46;color:#F6ECE6;border-radius:999px;" style-hover="border-color:#F21C7C;">Запросить доступ</a>
+                        <a href="./#contact" style="margin-top:4px;font-size:13px;font-weight:600;padding:12px 22px;border:1px solid #3A2B46;color:#F6ECE6;border-radius:999px;" style-hover="border-color:#F21C7C;">Запросить доступ</a>
                       </div>
                     </sc-if>
                     <sc-if value="{{ hasDemo }}" hint-placeholder-val="{{ true }}">
@@ -211,7 +211,7 @@
     <section data-screen-label="Игра — другие" style="position:relative;max-width:1320px;margin:0 auto;padding:72px clamp(18px,4vw,40px) 96px;">
       <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;">
         <h2 style="font-family:'Geologica';font-weight:300;letter-spacing:-.02em;font-size:clamp(26px,3vw,38px);line-height:1.1;margin:0;color:#FFFFFF;">Другие игры</h2>
-        <a href="games.html" style="font-size:14px;font-weight:600;">Весь каталог →</a>
+        <a href="games" style="font-size:14px;font-weight:600;">Весь каталог →</a>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px;margin-top:26px;">
         <sc-for list="{{ more }}" as="m" hint-placeholder-count="4">
@@ -235,7 +235,7 @@
       <img src="assets/brand4/mark_color.svg" alt="" style="width:56px;opacity:.35;filter:grayscale(1);">
       <h1 style="font-family:'Geologica';font-weight:300;font-size:clamp(30px,4vw,48px);color:#FFFFFF;margin:10px 0 0;">Такой игры у нас нет</h1>
       <p style="font-size:15px;color:#B09CA6;margin:0;max-width:44ch;line-height:1.6;">Возможно, её переименовали или ссылка устарела. Посмотрите каталог — там все игры студии.</p>
-      <a href="games.html" style="margin-top:10px;font-family:'Geologica';font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:15px 28px;background:#D8126E;color:#FFFFFF;border-radius:999px;" style-hover="background:#FFFFFF;color:#0B0710;">В каталог</a>
+      <a href="games" style="margin-top:10px;font-family:'Geologica';font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:15px 28px;background:#D8126E;color:#FFFFFF;border-radius:999px;" style-hover="background:#FFFFFF;color:#0B0710;">В каталог</a>
     </section>
   </sc-if>
 
@@ -243,10 +243,10 @@
     <div style="max-width:1320px;margin:0 auto;padding:30px clamp(18px,4vw,40px);display:flex;align-items:center;gap:28px;flex-wrap:wrap;">
       <img src="assets/brand4/logo_color_tight.svg" alt="illuminator" style="height:34px;width:auto;">
       <nav style="display:flex;gap:22px;flex-wrap:wrap;font-size:13px;">
-        <a href="games.html" style="color:#A8949F;" style-hover="color:#FFFFFF;">Игры</a>
-        <a href="cabinet.html" style="color:#A8949F;" style-hover="color:#FFFFFF;">Кабинет оператора</a>
-        <a href="career.html" style="color:#A8949F;" style-hover="color:#FFFFFF;">Карьера</a>
-        <a href="index.html#contact" style="color:#A8949F;" style-hover="color:#FFFFFF;">Контакты</a>
+        <a href="games" style="color:#A8949F;" style-hover="color:#FFFFFF;">Игры</a>
+        <a href="cabinet" style="color:#A8949F;" style-hover="color:#FFFFFF;">Кабинет оператора</a>
+        <a href="career" style="color:#A8949F;" style-hover="color:#FFFFFF;">Карьера</a>
+        <a href="./#contact" style="color:#A8949F;" style-hover="color:#FFFFFF;">Контакты</a>
       </nav>
       <span style="font-family:'Geologica';font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9A8692;">18+ · Играйте ответственно</span>
       <span style="margin-left:auto;font-family:'Geologica';font-size:11px;letter-spacing:.08em;color:#9A8692;">© 2026 Illuminator</span>
@@ -318,7 +318,7 @@ class Component extends DCLogic {
     ].filter(k => on(k[0])).map(k => ({
       t: k[1], d: k[2],
       /* Файл загружен — ведём прямо на него, иначе в кабинет оператора. */
-      href: k[3] ? ILLU.media(k[3]) : 'cabinet.html',
+      href: k[3] ? ILLU.media(k[3]) : 'cabinet',
       target: k[3] ? '_blank' : '',
       mark: k[3] ? ' ↗' : ''
     }));
@@ -334,7 +334,7 @@ class Component extends DCLogic {
     const more = ILLU.games.filter(x => x.id !== g.id)
       .sort((a, b) => (b.mech === g.mech) - (a.mech === g.mech))
       .slice(0, 4)
-      .map(x => ({ name: x.name, mech: short(x.mech), rtp: x.rtp, land: ILLU.land(x), href: 'game.html?g=' + encodeURIComponent(x.id) }));
+      .map(x => ({ name: x.name, mech: short(x.mech), rtp: x.rtp, land: ILLU.land(x), href: 'game?g=' + encodeURIComponent(x.id) }));
 
     return {
       found: !!hit,
@@ -343,7 +343,7 @@ class Component extends DCLogic {
         name: g.name, desc: g.desc, release: g.release, grid: g.grid,
         mech: short(g.mech), mechFull: g.mech,
         mechAbout: ILLU.mechAbout[g.mech] || 'Собственная механика Illuminator.',
-        mechHref: 'games.html?mech=' + encodeURIComponent(g.mech),
+        mechHref: 'games?mech=' + encodeURIComponent(g.mech),
         badge: soon ? 'Скоро' : g.tags.includes('new') ? 'Новинка' : '',
         badgeBg: soon ? '#FFFFFF' : ACC
       },
@@ -374,7 +374,7 @@ class Component extends DCLogic {
       cursor: hasDemo ? 'pointer' : 'default',
       toolOp: hasDemo ? 1 : 0.4,
       newTabOn: hasDemo ? 'inline-block' : 'none',
-      playHref: g.play || 'games.html',
+      playHref: g.play || 'games',
       poster: mob ? ILLU.port(g) : ILLU.land(g),
       launch: () => this.setState({ launched: true }),
       reload: () => { if (hasDemo) this.reload(); },

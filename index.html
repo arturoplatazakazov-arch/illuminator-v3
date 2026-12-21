@@ -300,9 +300,9 @@ document.addEventListener('DOMContentLoaded',function(){fix(document);});})();
         </nav>
       </sc-if>
       <div style="display:flex;align-items:center;gap:12px;margin-left:auto;">
-        <div style="display:flex;align-items:center;gap:2px;flex:none;border:1px solid #2B1F35;border-radius:999px;padding:2px;" id="lang-switch"><button type="button" onclick="ILLU_LANG.set('ru')" style="border:none;cursor:pointer;font-family:'Geologica';font-size:11px;font-weight:600;letter-spacing:.08em;padding:6px 10px;border-radius:999px;background:transparent;color:#A8949F;">RU</button><button type="button" onclick="ILLU_LANG.set('en')" style="border:none;cursor:pointer;font-family:'Geologica';font-size:11px;font-weight:600;letter-spacing:.08em;padding:6px 10px;border-radius:999px;background:transparent;color:#A8949F;">EN</button></div>
+        <div style="display:flex;align-items:center;gap:2px;flex:none;border:1px solid #2B1F35;border-radius:999px;padding:2px;" id="lang-switch"><button type="button" data-lang="ru" style="border:none;cursor:pointer;font-family:'Geologica';font-size:11px;font-weight:600;letter-spacing:.08em;padding:6px 10px;border-radius:999px;background:transparent;color:#A8949F;">RU</button><button type="button" data-lang="en" style="border:none;cursor:pointer;font-family:'Geologica';font-size:11px;font-weight:600;letter-spacing:.08em;padding:6px 10px;border-radius:999px;background:transparent;color:#A8949F;">EN</button></div>
         <sc-if value="{{ showCabinet }}" hint-placeholder-val="{{ true }}">
-          <a href="cabinet.html" style="font-family:'Geologica';font-style:normal;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:11px 24px;background:#D8126E;color:#FFFFFF;border-radius:999px;" style-hover="background:#FFFFFF;color:#000;">Кабинет</a>
+          <a href="cabinet" style="font-family:'Geologica';font-style:normal;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:11px 24px;background:#D8126E;color:#FFFFFF;border-radius:999px;" style-hover="background:#FFFFFF;color:#000;">Кабинет</a>
         </sc-if>
         <sc-if value="{{ showBurger }}" hint-placeholder-val="{{ false }}">
           <button onClick="{{ toggleMenu }}" aria-label="Меню" style="width:44px;height:44px;border:1px solid #2B1F35;background:#130C19;color:#FFFFFF;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;border-radius:999px;">{{ burgerIcon }}</button>
@@ -316,7 +316,7 @@ document.addEventListener('DOMContentLoaded',function(){fix(document);});})();
         </sc-for>
         <sc-if value="{{ cabinetInMenu }}" hint-placeholder-val="{{ false }}">
           <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
-            <a href="cabinet.html" onClick="{{ closeMenu }}" style="font-family:'Geologica';font-style:normal;font-size:15px;font-weight:600;text-transform:uppercase;padding:14px 26px;background:#D8126E;color:#FFFFFF;border-radius:999px;">Кабинет</a>
+            <a href="cabinet" onClick="{{ closeMenu }}" style="font-family:'Geologica';font-style:normal;font-size:15px;font-weight:600;text-transform:uppercase;padding:14px 26px;background:#D8126E;color:#FFFFFF;border-radius:999px;">Кабинет</a>
           </div>
         </sc-if>
       </div>
@@ -451,7 +451,7 @@ document.addEventListener('DOMContentLoaded',function(){fix(document);});})();
           <span style="color:#9A8692;">⌕</span>
           <input value="{{ query }}" onInput="{{ onSearch }}" placeholder="Поиск по названию" aria-label="Поиск игры по названию" style="flex:1;min-width:0;background:transparent;border:none;outline:none;color:#F6ECE6;font-family:'Ysabeau Office';font-size:14px;padding:14px 0;">
         </div>
-        <a href="games.html" style="font-size:14px;font-weight:600;padding:14px 0;white-space:nowrap;">{{ catLink }}</a>
+        <a href="games" style="font-size:14px;font-weight:600;padding:14px 0;white-space:nowrap;">{{ catLink }}</a>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:28px;">
         <sc-for list="{{ filters }}" as="f" hint-placeholder-count="4">
@@ -579,7 +579,7 @@ document.addEventListener('DOMContentLoaded',function(){fix(document);});})();
     </div>
   <section id="career" data-screen-label="06b Карьера" style="position:relative;z-index:1;overflow:hidden;border-top:1px solid #241830;padding:56px 0 88px;">
     <div style="margin:0 -40px;transform:rotate(-2deg);background:#F21C7C;padding:18px 0;overflow:hidden;box-shadow:0 0 60px rgba(242,28,124,.35);">
-      <a href="career.html" aria-label="Открытые направления — перейти в Карьеру" style="display:block;">
+      <a href="career" aria-label="Открытые направления — перейти в Карьеру" style="display:block;">
         <div style="display:flex;gap:32px;width:max-content;animation:heromarq 40s linear infinite;">
           <span style="display:flex;align-items:center;gap:32px;font-family:'Geologica';font-style:normal;font-weight:300;text-transform:none;letter-spacing:-.015em;font-size:clamp(22px,3vw,40px);line-height:1;color:#0B0710;white-space:nowrap;">Game Design<span style="width:12px;height:12px;background:#0B0710;transform:rotate(45deg);"></span></span>
           <span style="display:flex;align-items:center;gap:32px;font-family:'Geologica';font-style:normal;font-weight:300;text-transform:none;letter-spacing:-.015em;font-size:clamp(22px,3vw,40px);line-height:1;color:#0B0710;white-space:nowrap;">Game Math<span style="width:12px;height:12px;background:#0B0710;transform:rotate(45deg);"></span></span>
@@ -609,13 +609,13 @@ document.addEventListener('DOMContentLoaded',function(){fix(document);});})();
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <button onClick="{{ carPrev }}" class="carr" aria-label="Предыдущее направление">←</button>
           <button onClick="{{ carNext }}" class="carr" aria-label="Следующее направление">→</button>
-        <a href="career.html" style="display:flex;align-items:center;gap:10px;padding:14px 22px;border:1px solid #F21C7C;color:#F21C7C;font-family:'Geologica';font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;" style-hover="background:#D8126E;color:#FFFFFF;">{{ careerLink }} <span>→</span></a>
+        <a href="career" style="display:flex;align-items:center;gap:10px;padding:14px 22px;border:1px solid #F21C7C;color:#F21C7C;font-family:'Geologica';font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;" style-hover="background:#D8126E;color:#FFFFFF;">{{ careerLink }} <span>→</span></a>
         </div>
       </div>
       <div onMouseEnter="{{ carEnter }}" onMouseLeave="{{ carLeave }}" style="overflow:hidden;padding:9px 0;margin:27px 0 -9px;">
        <div style="display:flex;gap:20px;align-items:stretch;transform:{{ carTx }};transition:{{ carTr }};will-change:transform;">
         <sc-for list="{{ careers }}" as="c" hint-placeholder-count="6">
-         <a class="ccard" href="career.html" style="flex:0 0 {{ carW }};position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;gap:13px;padding:22px 24px;min-height:184px;background:{{ c.bg }};border:1px solid {{ c.line }};color:{{ c.ink }};transition:transform .3s,border-color .3s;" style-hover="transform:translateY(-4px);border-color:#F21C7C;">
+         <a class="ccard" href="career" style="flex:0 0 {{ carW }};position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;gap:13px;padding:22px 24px;min-height:184px;background:{{ c.bg }};border:1px solid {{ c.line }};color:{{ c.ink }};transition:transform .3s,border-color .3s;" style-hover="transform:translateY(-4px);border-color:#F21C7C;">
            {{ c.fx }}
            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;">
              <span style="font-family:'Geologica';font-size:12px;font-weight:700;letter-spacing:.14em;color:{{ c.numInk }};">{{ c.num }}</span>
@@ -675,9 +675,9 @@ document.addEventListener('DOMContentLoaded',function(){fix(document);});})();
     <div style="max-width:1320px;margin:0 auto;padding:30px clamp(18px,4vw,40px);display:flex;align-items:center;gap:28px;flex-wrap:wrap;">
       <img src="assets/brand4/logo_color_tight.svg" alt="illuminator" style="height:34px;width:auto;">
       <nav style="display:flex;gap:22px;flex-wrap:wrap;font-size:13px;">
-        <a href="games.html" style="color:#A8949F;" style-hover="color:#FFFFFF;">Игры</a>
-        <a href="cabinet.html" style="color:#A8949F;" style-hover="color:#FFFFFF;">Кабинет оператора</a>
-        <a href="career.html" style="color:#A8949F;" style-hover="color:#FFFFFF;">Карьера</a>
+        <a href="games" style="color:#A8949F;" style-hover="color:#FFFFFF;">Игры</a>
+        <a href="cabinet" style="color:#A8949F;" style-hover="color:#FFFFFF;">Кабинет оператора</a>
+        <a href="career" style="color:#A8949F;" style-hover="color:#FFFFFF;">Карьера</a>
         <a href="#contact" style="color:#A8949F;" style-hover="color:#FFFFFF;">Контакты</a>
       </nav>
       <span style="font-family:'Geologica';font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9A8692;">18+ · Играйте ответственно</span>
@@ -796,6 +796,18 @@ const VIDEO = id => mediaUrl(COVERS[id] && COVERS[id].v) || `assets/video/${id}.
 
 const API = window.ILLUMINATOR_API ? window.ILLUMINATOR_API.replace(/\/$/, '') + '/api/v1' : '';
 
+/* Возраст подтверждают один раз: после перезагрузки заставка не возвращается.
+   Отказ не запоминаем — иначе человек, нажавший «нет» по ошибке, остался бы
+   с заглушкой навсегда. Адрес ?intro=1 показывает заставку снова. */
+const ADULT_KEY = 'illu_adult';
+const adultOk = () => {
+  try {
+    if (new URLSearchParams(location.search).get('intro') === '1') return false;
+    return localStorage.getItem(ADULT_KEY) === '1';
+  } catch (e) { return false; }
+};
+const rememberAdult = () => { try { localStorage.setItem(ADULT_KEY, '1'); } catch (e) { /* приватный режим */ } };
+
 async function apiSend(path, body) {
   if (!API) throw new Error('Отправка пока не подключена — напишите нам на почту.');
   const r = await fetch(API + path, {
@@ -865,7 +877,7 @@ const pad2 = n => String(n).padStart(2, '0');
 const plural = (n, a, b, c) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? a : m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20) ? b : c; };
 
 class Component extends DCLogic {
-  state = { W: window.innerWidth, H: window.innerHeight, stage: 'closed', spin: 0, scrape: 0, burst: 0, power: 0, denied: false,
+  state = { W: window.innerWidth, H: window.innerHeight, stage: adultOk() ? 'done' : 'closed', spin: 0, scrape: 0, burst: 0, power: 0, denied: false,
     menuOpen: false, scrolled: false, heroIdx: 0, filter: 'all', mech: 'all', query: '', openId: null, demoSent: false, mechIdx: 0, mechSnap: false, carIdx: 0, carSnap: false, rayTop: '160px',
     now: Date.now(), rvTouched: false, rmEmail: '', rmSent: false, rmErr: false, cEmail: '', cSent: false, cErr: false, rmNote: '', cNote: '', demoNote: '', contentFrom: 'file', siteSettings: {} };
   bgRef = React.createRef();
@@ -1400,7 +1412,11 @@ class Component extends DCLogic {
       onWheel: e => { if (e.deltaY > 6) this.step(); },
       onTouchStart: e => { this._ty = e.touches[0].clientY; },
       onTouchEnd: e => { const dy = this._ty - e.changedTouches[0].clientY; if (dy > 30) this.step(); },
-      onAgeYes: () => { if (pv !== 'live') return; if (this.state.stage === 'closed') { this.setState({ stage: 'open' }); setTimeout(() => this.enter(), 650); } else this.enter(); },
+      onAgeYes: () => {
+        if (pv !== 'live') return;
+        rememberAdult();
+        if (this.state.stage === 'closed') { this.setState({ stage: 'open' }); setTimeout(() => this.enter(), 650); } else this.enter();
+      },
       onAgeNo: () => this.setState({ denied: true }),
       onBackToGate: () => this.setState({ denied: false })
     };
@@ -1422,8 +1438,8 @@ class Component extends DCLogic {
     const segs = v => [1, 2, 3, 4, 5].map(i => ({ op: i <= v ? 1 : 0.28, f: i <= v ? 'none' : 'grayscale(1) brightness(.55)' }));
 
     const navItems = ops
-      ? [{ label: 'Механики', href: '#mechanics' }, { label: 'Каталог', href: 'games.html' }, { label: 'Скоро', href: '#roadmap' }, { label: 'Контакты', href: '#contact' }, { label: 'Карьера', href: 'career.html' }]
-      : [{ label: 'Механики', href: '#mechanics' }, { label: 'Игры', href: 'games.html' }, { label: 'Скоро', href: '#roadmap' }, { label: 'Контакты', href: '#contact' }, { label: 'Карьера', href: 'career.html' }];
+      ? [{ label: 'Механики', href: '#mechanics' }, { label: 'Каталог', href: 'games' }, { label: 'Скоро', href: '#roadmap' }, { label: 'Контакты', href: '#contact' }, { label: 'Карьера', href: 'career' }]
+      : [{ label: 'Механики', href: '#mechanics' }, { label: 'Игры', href: 'games' }, { label: 'Скоро', href: '#roadmap' }, { label: 'Контакты', href: '#contact' }, { label: 'Карьера', href: 'career' }];
 
 
     /* Слайды задаются в админке списком кодов игр; пусто — берём первые три. */
@@ -1563,7 +1579,7 @@ class Component extends DCLogic {
       query: s.query, onSearch: e => this.setState({ query: e.target.value }),
       filters, mechFilters, catalog, catalogEmpty: catalog.length === 0,
       resetCatalog: () => this.setState({ query: '', filter: 'all', mech: 'all' }),
-      modalOn: !!s.openId, mg: { ...og, land: LAND(og.id), slotBig: 'cat4big-' + og.id, segs: segs(og.vol), hasVideo: vidOn, video: VIDEO(og.id), page: 'game.html?g=' + encodeURIComponent(og.id) }, mvRef: this.mvRef,
+      modalOn: !!s.openId, mg: { ...og, land: LAND(og.id), slotBig: 'cat4big-' + og.id, segs: segs(og.vol), hasVideo: vidOn, video: VIDEO(og.id), page: 'game?g=' + encodeURIComponent(og.id) }, mvRef: this.mvRef,
       closeModal: () => this.setState({ openId: null }), stop: e => e.stopPropagation(),
       requestDemo: () => {
         this.setState({ demoSent: true, demoNote: '' });
